@@ -1,4 +1,4 @@
-"""Publish the "Windows on ARM: the ready-made fixes" page from data/upstream-fixes.json (build_upstream_fixes.py,
+"""Publish the "Windows on ARM: where the top Python packages stand" page from data/upstream-fixes.json (build_upstream_fixes.py,
 refreshed weekly by upstream-fixes.yml) and the build lab's data/builds.json.
 
     python3 scripts/build_windows_arm.py data/upstream-fixes.json data/builds.json data/coverage.json _site
@@ -20,17 +20,18 @@ import sys
 from pathlib import Path
 
 if __package__:  # imported as scripts.build_windows_arm (the tests)
-    from . import build_campaigns, build_pages, build_platform_pages, build_upstream_fixes
+    from . import build_campaigns, build_pages, build_platform_pages, build_upstream_fixes, record_proofs
 else:
     import build_campaigns
     import build_pages
     import build_platform_pages
     import build_upstream_fixes
+    import record_proofs
 
 BASE = build_pages.BASE_URL
 URL = f"{BASE}platforms/windows-arm/"
 ROOT = "../../"
-TITLE = "Windows on ARM: the ready-made fixes"
+TITLE = "Windows on ARM: where the top Python packages stand"
 STATUSES = build_upstream_fixes.STATUSES
 # The badge colour of each status, from the site's result colours.
 BADGES = {
@@ -176,7 +177,85 @@ def _builder(record: dict) -> str:
     return text
 
 
-def _table(records: list[dict], page_names: set[str]) -> str:
+def open_prs(record: dict) -> list[int]:
+    """The numbers of the open pull requests about Windows on ARM linked from a package's row."""
+    numbers = []
+    for r in build_upstream_fixes.open_pull_requests(record.get("related")):
+        match = re.search(r"/pull/(\d+)$", str(r.get("url") or ""))
+        if match:
+            numbers.append(int(match.group(1)))
+    return numbers
+
+
+def proofs_for(record: dict, proofs: list[dict]) -> list[dict]:
+    """The proof runs that speak for this row: one per open PR linked from it, and the newest on its default branch."""
+    repo = str(record.get("repo") or "").lower()
+    if not repo:
+        return []
+    mine = [p for p in proofs if p["repo"].lower() == repo]
+    out = [p for p in mine if p["pr"] in open_prs(record)]
+    branch = sorted((p for p in mine if p["pr"] is None), key=lambda p: (p["date"], p["run_id"]))
+    return sorted(out, key=lambda p: p["pr"]) + branch[-1:]
+
+
+SETTINGS = (
+    "the project's own cibuildwheel settings (pyproject, cibuildwheel.toml and the CIBW_ variables in its workflow; "
+    "other workflow steps aren't run)"
+)
+
+
+def proof_words(proof: dict) -> str:
+    """What a proof run reported, in a few words. A failed build is evidence about the project's cibuildwheel
+    settings run on their own (its workflow may set things up first), so it never says the PR or project fails."""
+    if proof.get("note") == "subfolder":
+        return "not tested: the package is in a subfolder"
+    if proof["outcome"] == "tests failed":
+        return "built, but its test step failed on ARM64"
+    if proof["outcome"] == "built":
+        if proof["tests_passed"]:
+            count = re.search(r"(\d+) passed", proof.get("tests_summary") or "")
+            return "built, and its own tests passed" + (f" ({count.group(1)} passed)" if count else "")
+        if proof["tests_ran"]:
+            return "built, but its test step failed on ARM64"
+        if any(name.startswith("CIBW_TEST") for name in proof.get("skipped_env") or []):
+            return "built; tests not run (its test-command uses a workflow expression we can't evaluate)"
+        return "built; tests not run (no test-command found in its pyproject, cibuildwheel.toml or workflow)"
+    return "didn't build with its cibuildwheel settings alone"
+
+
+def _proof_cell(record: dict, proofs: list[dict]) -> str:
+    e = html.escape
+    lines = []
+    for proof in proofs_for(record, proofs):
+        where = f"PR #{proof['pr']}" if proof["pr"] else f"default branch at {proof['sha'][:7]}"
+        lines.append(
+            f'<span class="lab-line">{e(where)}: {e(proof_words(proof))} ({_link(proof["run_url"], "run")}, '
+            f"{e(proof['date'][:10])})</span>"
+        )
+    return "".join(lines) or "–"
+
+
+def built_prs(records: list[dict], proofs: list[dict]) -> tuple[int, int, int]:
+    """For the packages whose status is "open PR upstream": (how many, how many have a linked open PR whose proof
+    built, how many have one whose proof built and passed the project's own tests)."""
+    proposed = [r for r in records if r["status"] == "proposed"]
+    built = passed = 0
+    for record in proposed:
+        mine = [p for p in proofs_for(record, proofs) if p["pr"] and p["outcome"] == "built"]
+        built += bool(mine)
+        passed += any(p["tests_passed"] for p in mine)
+    return len(proposed), built, passed
+
+
+def verified_prs(records: list[dict], proofs: list[dict]) -> tuple[int, int]:
+    """(open Windows on ARM pull requests linked on the page whose proof built and passed the project's own tests,
+    open Windows on ARM pull requests linked on the page)."""
+    linked = {(str(r.get("repo") or "").lower(), n) for r in records if r.get("repo") for n in open_prs(r)}
+    passed = {(p["repo"].lower(), p["pr"]) for p in proofs if p["pr"] and p["outcome"] == "built" and p["tests_passed"]}
+    return len(linked & passed), len(linked)
+
+
+def _table(records: list[dict], page_names: set[str], proofs: list[dict] | None = None) -> str:
     e = html.escape
     order = list(STATUSES)
     rows = sorted(records, key=lambda r: (order.index(r["status"]), r["rank"]))
@@ -188,13 +267,16 @@ def _table(records: list[dict], page_names: set[str]) -> str:
             f'<td>{_name(r["name"], page_names)} <span class="ver">{e(r["version"])}</span></td>'
             f"<td>{repo}</td><td>{_builder(r)}</td>"
             f'<td><span class="status {BADGES[r["status"]]}">{e(STATUSES[r["status"]])}</span></td>'
-            f"<td>{_lab_cell(r)}</td><td>{_change_cell(r)}</td></tr>"
+            f"<td>{_lab_cell(r)}</td>"
+            + (f"<td>{_proof_cell(r, proofs)}</td>" if proofs else "")
+            + f"<td>{_change_cell(r)}</td></tr>"
         )
     return (
         f"{build_campaigns.table_open('Packages with a Windows x64 wheel and no Windows on ARM wheel', 'caption-fixes', 'matrix fixes')}"
         '<thead><tr><th scope="col">Rank</th><th scope="col">Package</th><th scope="col">Repo</th>'
         '<th scope="col">Builder</th><th scope="col">Status</th><th scope="col">Build lab on windows-11-arm</th>'
-        '<th scope="col">The change</th></tr></thead>'
+        + ('<th scope="col">Proof on windows-11-arm</th>' if proofs else "")
+        + '<th scope="col">The change</th></tr></thead>'
         "<tbody>" + "".join(body) + "</tbody></table></div>"
     )
 
@@ -299,16 +381,36 @@ def _method(data: dict) -> str:
     )
 
 
-def page(data: dict, lab: dict[str, dict[str, dict]], page_names: set[str]) -> str:
+def _verified_note(records: list[dict], proofs: list[dict]) -> str:
+    verified, linked = verified_prs(records, proofs)
+    if not linked or not proofs:
+        return ""
+    return (
+        f'<p class="note"><strong>{verified:,} of the {linked:,} open Windows on ARM pull requests</strong> linked '
+        "here built and passed the project's own tests on a real windows-11-arm runner, as the run reported "
+        '(<a href="#proofs">how</a>).</p>'
+    )
+
+
+def page(data: dict, lab: dict[str, dict[str, dict]], page_names: set[str], proofs: list[dict] | None = None) -> str:
     e = html.escape
+    proofs = proofs or []
     records = [build_upstream_fixes.add_lab(dict(r), lab) for r in data["packages"]]
     counts = build_upstream_fixes.counts(records)
     diffs = sum(r["change"] == "diff" for r in records)
+    proposed, built, passed = built_prs(records, proofs)
+    lead = ""
+    if proposed:
+        lead = f"{proposed:,} {'has' if proposed == 1 else 'have'} an open pull request that adds it"
+        if built:
+            lead += (f"; {built:,} of those {'builds' if built == 1 else 'build'} on a real windows-11-arm runner "
+                     f"with {SETTINGS}, and {passed:,} of those {'passes its' if passed == 1 else 'pass their'} own "
+                     "tests there, as the run reported")  # fmt: skip
+        lead += ". "
     lede = (
         f"{data['candidates']:,} compiled packages in PyPI's top 5,000 ship a Windows x64 wheel but no Windows on ARM "
-        f"one. For the top {len(records):,}: how each builds its wheels, the change that adds win_arm64, and whether "
-        f"it builds on GitHub's windows-11-arm runner. {diffs:,} {'has' if diffs == 1 else 'have'} a diff, "
-        f"and {counts['proposed']:,} already {'has' if counts['proposed'] == 1 else 'have'} an open pull request for it."
+        f"one. Of the top {len(records):,}, {lead}For each: how it builds its wheels, the change that adds win_arm64 "
+        f"({diffs:,} {'has' if diffs == 1 else 'have'} a diff), and the build evidence from windows-11-arm."
     )
     fetched = str(data.get("fetched") or data["generated"])[:10]
     meta = (f'<p class="meta">From the maintainers\' repos as of {e(fetched)} and the build lab\'s results as of '
@@ -318,16 +420,42 @@ def page(data: dict, lab: dict[str, dict[str, dict]], page_names: set[str]) -> s
         + _stats(counts)
         + '<p class="note">Out of the top '
         + f"{len(records):,} by downloads. Each row says what to change: a diff where the change is a clean "
-        + "insertion, otherwise in words, with the upstream pull requests to look at first.</p></section>"
+        + "insertion, otherwise in words, with the upstream pull requests to look at first.</p>"
+        + _verified_note(records, proofs)
+        + "</section>"
         + _maintainers()
         + '<section aria-labelledby="packages"><h2 id="packages">The packages</h2>'
-        + _table(records, page_names)
+        + _table(records, page_names, proofs)
         + "</section>"
         + _method(data)
+        + _proofs_method()
         + f'<p><a href="{ROOT}platforms/win-arm64/">Windows ARM64 today</a>, from the nightly scan · '
         + f'<a href="{ROOT}platforms/">Wheel coverage by platform</a></p>'
     )
     return build_platform_pages._page(TITLE, lede, meta, content, URL, ROOT)
+
+
+def _proofs_method() -> str:
+    return (
+        '<section aria-labelledby="proofs"><h2 id="proofs">How a proof is run</h2>'
+        "<p>A proof runs cibuildwheel with <code>--archs ARM64</code> on GitHub's windows-11-arm runner, in the "
+        "wheelgap tracker's "
+        '<a href="https://github.com/wheelgap/tracker/blob/main/.github/workflows/upstream-proof.yml">Upstream proof '
+        f"workflow</a>, with {SETTINGS}. Those variables come from the one workflow job that runs cibuildwheel (the "
+        "workflow's, the job's and that step's <code>env</code>, in that order); a value that uses a workflow "
+        "expression can't be evaluated there, so it's left out and named. The build selection stays CPython 3.13 "
+        "and 3.14, and the architecture ARM64. It runs at one commit: on the project's default branch, or the head "
+        "of an open pull request (the workflow checks the commit is that pull request's head).</p>"
+        "<p>The project's own build and test code runs in the job that writes the result, so a result is what the "
+        "run reported, not something checked independently. That's why only runs given a single project are "
+        "recorded, so no project's result can speak for another; each is checked against the run's plan and the "
+        "runner's own log of the checkout before it's added to "
+        f'<a href="{ROOT}data/upstream-proofs.json">data/upstream-proofs.json</a>.</p>'
+        "<p>What a pass means: at that commit, the wheels built and the project's own tests passed, for CPython 3.13 "
+        "and 3.14 only. It doesn't review the pull request's code, and a later commit isn't covered. A build that "
+        "fails may need steps the project's workflow runs before cibuildwheel, which a proof doesn't run.</p>"
+        "</section>"
+    )
 
 
 def lab_updated(lab: dict[str, dict[str, dict]]) -> str:
@@ -335,7 +463,21 @@ def lab_updated(lab: dict[str, dict[str, dict]]) -> str:
     return max(dates) if dates else ""
 
 
-def build(fixes_path: Path, builds_path: Path, coverage_path: Path, site: Path) -> Path:
+def read_proofs(path: Path | None) -> list[dict]:
+    """data/upstream-proofs.json's records (record_proofs.py), or [] with a warning when it can't be used."""
+    if path is None or not path.is_file():
+        return []
+    data = build_upstream_fixes.read_json(path)
+    problems = record_proofs.check(data) if data is not None else ["not a readable JSON file"]
+    if problems:
+        print(f"::warning::build_windows_arm: {path.name} isn't usable ({problems[0]}), so the page shows no proofs")
+        return []
+    return data["proofs"]
+
+
+def build(
+    fixes_path: Path, builds_path: Path, coverage_path: Path, site: Path, proofs_path: Path | None = None
+) -> Path:
     data = build_upstream_fixes.read_json(fixes_path)
     problems = build_upstream_fixes.check(data) if data is not None else ["not a readable JSON file"]
     if problems:
@@ -349,13 +491,21 @@ def build(fixes_path: Path, builds_path: Path, coverage_path: Path, site: Path) 
     out = site / "platforms" / "windows-arm"
     out.mkdir(parents=True, exist_ok=True)
     path = out / "index.html"
-    path.write_text(page(data, lab, page_names), encoding="utf-8")
+    path.write_text(page(data, lab, page_names, read_proofs(proofs_path)), encoding="utf-8")
     build_campaigns.add_to_sitemap(site, [URL])
     return path
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 5:
-        sys.exit("usage: build_windows_arm.py UPSTREAM_FIXES BUILDS COVERAGE SITE")
-    written = build(Path(sys.argv[1]), Path(sys.argv[2]), Path(sys.argv[3]), Path(sys.argv[4]))
+    args = sys.argv[1:]
+    proofs_arg = None
+    if "--proofs" in args:
+        at = args.index("--proofs")
+        if at + 1 >= len(args):
+            sys.exit("build_windows_arm: --proofs needs a path")
+        proofs_arg = Path(args[at + 1])
+        del args[at : at + 2]
+    if len(args) != 4:
+        sys.exit("usage: build_windows_arm.py UPSTREAM_FIXES BUILDS COVERAGE SITE [--proofs UPSTREAM_PROOFS]")
+    written = build(Path(args[0]), Path(args[1]), Path(args[2]), Path(args[3]), proofs_arg)
     print(f"windows on arm fixes: wrote {written}")
