@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-11-28",
+ "updated": "2026-11-29",
  "targets": {
   "3.14 win-arm64": {
    "runner": "windows-11-arm",
@@ -28,6 +28,28 @@
   }
  },
  "results": [
+  {
+   "schema": 1,
+   "name": "aiokafka",
+   "version": "0.15.0",
+   "target": "3.14 musl-aarch64",
+   "runner": "ubuntu-24.04-arm",
+   "python": "3.14.10",
+   "outcome": "built",
+   "seconds": 10,
+   "wheel": "cp314-cp314-linux_aarch64",
+   "extensions": 0,
+   "import": "ok",
+   "gil": null,
+   "gil_module": null,
+   "reason": null,
+   "excerpt": "",
+   "toolchains": [
+    "gcc"
+   ],
+   "date": "2026-11-29",
+   "log": "https://github.com/wheelgap/tracker/actions/runs/46269267654"
+  },
   {
    "schema": 1,
    "name": "aiokafka",
@@ -199,6 +221,81 @@
    ],
    "date": "2026-11-20",
    "log": "https://github.com/wheelgap/tracker/actions/runs/44829506310"
+  },
+  {
+   "schema": 1,
+   "name": "autobahn",
+   "version": "26.11.2",
+   "target": "3.15 linux-x86_64",
+   "runner": "ubuntu-24.04",
+   "python": "3.15.2",
+   "outcome": "built",
+   "seconds": 10,
+   "wheel": "cp315-cp315-linux_x86_64",
+   "extensions": 2,
+   "import": "ok",
+   "gil": null,
+   "gil_module": null,
+   "reason": null,
+   "excerpt": "",
+   "toolchains": [
+    "rustc",
+    "cargo",
+    "gcc",
+    "cmake"
+   ],
+   "date": "2026-11-29",
+   "log": "https://github.com/wheelgap/tracker/actions/runs/46269267654"
+  },
+  {
+   "schema": 1,
+   "name": "autobahn",
+   "version": "26.11.2",
+   "target": "3.15 win-amd64",
+   "runner": "windows-2025",
+   "python": "3.15.2",
+   "outcome": "built",
+   "seconds": 24,
+   "wheel": "cp315-cp315-win_amd64",
+   "extensions": 2,
+   "import": "ok",
+   "gil": null,
+   "gil_module": null,
+   "reason": null,
+   "excerpt": "",
+   "toolchains": [
+    "rustc",
+    "cargo",
+    "gcc",
+    "cmake"
+   ],
+   "date": "2026-11-29",
+   "log": "https://github.com/wheelgap/tracker/actions/runs/46269267654"
+  },
+  {
+   "schema": 1,
+   "name": "avro-python3",
+   "version": "1.10.2",
+   "target": "3.15 linux-x86_64",
+   "runner": "ubuntu-24.04",
+   "python": "3.15.2",
+   "outcome": "built",
+   "seconds": 5,
+   "wheel": "py3-none-any",
+   "extensions": 0,
+   "import": "ok",
+   "gil": null,
+   "gil_module": null,
+   "reason": null,
+   "excerpt": "",
+   "toolchains": [
+    "rustc",
+    "cargo",
+    "gcc",
+    "cmake"
+   ],
+   "date": "2026-11-29",
+   "log": "https://github.com/wheelgap/tracker/actions/runs/46269267654"
   },
   {
    "schema": 1,
@@ -785,7 +882,7 @@
   {
    "schema": 1,
    "name": "claude-agent-sdk",
-   "version": "0.2.187",
+   "version": "0.2.189",
    "target": "3.14 musl-aarch64",
    "runner": "ubuntu-24.04-arm",
    "python": "3.14.10",
@@ -801,13 +898,13 @@
    "toolchains": [
     "gcc"
    ],
-   "date": "2026-11-22",
-   "log": "https://github.com/wheelgap/tracker/actions/runs/45024448352"
+   "date": "2026-11-29",
+   "log": "https://github.com/wheelgap/tracker/actions/runs/46269267654"
   },
   {
    "schema": 1,
    "name": "claude-agent-sdk",
-   "version": "0.2.187",
+   "version": "0.2.189",
    "target": "3.14 win-arm64",
    "runner": "windows-11-arm",
    "python": "3.14.10",
@@ -826,18 +923,18 @@
     "gcc",
     "cmake"
    ],
-   "date": "2026-11-22",
-   "log": "https://github.com/wheelgap/tracker/actions/runs/45024448352"
+   "date": "2026-11-29",
+   "log": "https://github.com/wheelgap/tracker/actions/runs/46269267654"
   },
   {
    "schema": 1,
    "name": "claude-agent-sdk",
-   "version": "0.2.187",
+   "version": "0.2.189",
    "target": "3.14t win-arm64",
    "runner": "windows-11-arm",
    "python": "3.14.10t",
    "outcome": "built",
-   "seconds": 5,
+   "seconds": 6,
    "wheel": "py3-none-any",
    "extensions": 0,
    "import": "deps-failed",
@@ -851,8 +948,8 @@
     "gcc",
     "cmake"
    ],
-   "date": "2026-11-22",
-   "log": "https://github.com/wheelgap/tracker/actions/runs/45024448352"
+   "date": "2026-11-29",
+   "log": "https://github.com/wheelgap/tracker/actions/runs/46269267654"
   },
   {
    "schema": 1,
@@ -1050,6 +1147,56 @@
    ],
    "date": "2026-11-22",
    "log": "https://github.com/wheelgap/tracker/actions/runs/45024448352"
+  },
+  {
+   "schema": 1,
+   "name": "crcmod",
+   "version": "1.7",
+   "target": "3.15 linux-x86_64",
+   "runner": "ubuntu-24.04",
+   "python": "3.15.2",
+   "outcome": "built",
+   "seconds": 10,
+   "wheel": "cp315-cp315-linux_x86_64",
+   "extensions": 1,
+   "import": "ok",
+   "gil": null,
+   "gil_module": null,
+   "reason": null,
+   "excerpt": "",
+   "toolchains": [
+    "rustc",
+    "cargo",
+    "gcc",
+    "cmake"
+   ],
+   "date": "2026-11-29",
+   "log": "https://github.com/wheelgap/tracker/actions/runs/46269267654"
+  },
+  {
+   "schema": 1,
+   "name": "crcmod",
+   "version": "1.7",
+   "target": "3.15 win-amd64",
+   "runner": "windows-2025",
+   "python": "3.15.2",
+   "outcome": "built",
+   "seconds": 17,
+   "wheel": "cp315-cp315-win_amd64",
+   "extensions": 1,
+   "import": "ok",
+   "gil": null,
+   "gil_module": null,
+   "reason": null,
+   "excerpt": "",
+   "toolchains": [
+    "rustc",
+    "cargo",
+    "gcc",
+    "cmake"
+   ],
+   "date": "2026-11-29",
+   "log": "https://github.com/wheelgap/tracker/actions/runs/46269267654"
   },
   {
    "schema": 1,
@@ -2336,12 +2483,12 @@
   {
    "schema": 1,
    "name": "grpcio",
-   "version": "1.85.3",
+   "version": "1.85.4",
    "target": "3.14 win-arm64",
    "runner": "windows-11-arm",
    "python": "3.14.10",
    "outcome": "failed",
-   "seconds": 44,
+   "seconds": 50,
    "wheel": null,
    "extensions": null,
    "import": null,
@@ -2355,18 +2502,18 @@
     "gcc",
     "cmake"
    ],
-   "date": "2026-11-22",
-   "log": "https://github.com/wheelgap/tracker/actions/runs/45024448352"
+   "date": "2026-11-29",
+   "log": "https://github.com/wheelgap/tracker/actions/runs/46269267654"
   },
   {
    "schema": 1,
    "name": "grpcio",
-   "version": "1.85.3",
+   "version": "1.85.4",
    "target": "3.14t linux-x86_64",
    "runner": "ubuntu-24.04",
    "python": "3.14.10t",
    "outcome": "built",
-   "seconds": 1042,
+   "seconds": 906,
    "wheel": "cp314-cp314t-linux_x86_64",
    "extensions": 1,
    "import": "ok",
@@ -2380,18 +2527,18 @@
     "gcc",
     "cmake"
    ],
-   "date": "2026-11-22",
-   "log": "https://github.com/wheelgap/tracker/actions/runs/45024448352"
+   "date": "2026-11-29",
+   "log": "https://github.com/wheelgap/tracker/actions/runs/46269267654"
   },
   {
    "schema": 1,
    "name": "grpcio",
-   "version": "1.85.3",
+   "version": "1.85.4",
    "target": "3.14t win-arm64",
    "runner": "windows-11-arm",
    "python": "3.14.10t",
    "outcome": "failed",
-   "seconds": 25,
+   "seconds": 37,
    "wheel": null,
    "extensions": null,
    "import": null,
@@ -2405,18 +2552,18 @@
     "gcc",
     "cmake"
    ],
-   "date": "2026-11-22",
-   "log": "https://github.com/wheelgap/tracker/actions/runs/45024448352"
+   "date": "2026-11-29",
+   "log": "https://github.com/wheelgap/tracker/actions/runs/46269267654"
   },
   {
    "schema": 1,
    "name": "grpcio-tools",
-   "version": "1.85.3",
+   "version": "1.85.4",
    "target": "3.14 win-arm64",
    "runner": "windows-11-arm",
    "python": "3.14.10",
    "outcome": "failed",
-   "seconds": 32,
+   "seconds": 30,
    "wheel": null,
    "extensions": null,
    "import": null,
@@ -2430,18 +2577,18 @@
     "gcc",
     "cmake"
    ],
-   "date": "2026-11-22",
-   "log": "https://github.com/wheelgap/tracker/actions/runs/45024448352"
+   "date": "2026-11-29",
+   "log": "https://github.com/wheelgap/tracker/actions/runs/46269267654"
   },
   {
    "schema": 1,
    "name": "grpcio-tools",
-   "version": "1.85.3",
+   "version": "1.85.4",
    "target": "3.14t linux-x86_64",
    "runner": "ubuntu-24.04",
    "python": "3.14.10t",
    "outcome": "built",
-   "seconds": 251,
+   "seconds": 249,
    "wheel": "cp314-cp314t-linux_x86_64",
    "extensions": 1,
    "import": "ok",
@@ -2455,13 +2602,13 @@
     "gcc",
     "cmake"
    ],
-   "date": "2026-11-22",
-   "log": "https://github.com/wheelgap/tracker/actions/runs/45024448352"
+   "date": "2026-11-29",
+   "log": "https://github.com/wheelgap/tracker/actions/runs/46269267654"
   },
   {
    "schema": 1,
    "name": "grpcio-tools",
-   "version": "1.85.3",
+   "version": "1.85.4",
    "target": "3.14t win-arm64",
    "runner": "windows-11-arm",
    "python": "3.14.10t",
@@ -2480,8 +2627,8 @@
     "gcc",
     "cmake"
    ],
-   "date": "2026-11-22",
-   "log": "https://github.com/wheelgap/tracker/actions/runs/45024448352"
+   "date": "2026-11-29",
+   "log": "https://github.com/wheelgap/tracker/actions/runs/46269267654"
   },
   {
    "schema": 1,
@@ -2582,13 +2729,63 @@
   },
   {
    "schema": 1,
+   "name": "http-ece",
+   "version": "1.2.1",
+   "target": "3.15 linux-x86_64",
+   "runner": "ubuntu-24.04",
+   "python": "3.15.2",
+   "outcome": "built",
+   "seconds": 6,
+   "wheel": "py2.py3-none-any",
+   "extensions": 0,
+   "import": "ok",
+   "gil": null,
+   "gil_module": null,
+   "reason": null,
+   "excerpt": "",
+   "toolchains": [
+    "rustc",
+    "cargo",
+    "gcc",
+    "cmake"
+   ],
+   "date": "2026-11-29",
+   "log": "https://github.com/wheelgap/tracker/actions/runs/46269267654"
+  },
+  {
+   "schema": 1,
+   "name": "http-ece",
+   "version": "1.2.1",
+   "target": "3.15 win-amd64",
+   "runner": "windows-2025",
+   "python": "3.15.2",
+   "outcome": "built",
+   "seconds": 6,
+   "wheel": "py2.py3-none-any",
+   "extensions": 0,
+   "import": "ok",
+   "gil": null,
+   "gil_module": null,
+   "reason": null,
+   "excerpt": "",
+   "toolchains": [
+    "rustc",
+    "cargo",
+    "gcc",
+    "cmake"
+   ],
+   "date": "2026-11-29",
+   "log": "https://github.com/wheelgap/tracker/actions/runs/46269267654"
+  },
+  {
+   "schema": 1,
    "name": "hypothesis",
-   "version": "6.170.17",
+   "version": "6.170.24",
    "target": "3.14t win-arm64",
    "runner": "windows-11-arm",
    "python": "3.14.10t",
    "outcome": "built",
-   "seconds": 53,
+   "seconds": 56,
    "wheel": "cp314-cp314t-win_arm64",
    "extensions": 1,
    "import": "ok",
@@ -2602,13 +2799,13 @@
     "gcc",
     "cmake"
    ],
-   "date": "2026-11-22",
-   "log": "https://github.com/wheelgap/tracker/actions/runs/45024448352"
+   "date": "2026-11-29",
+   "log": "https://github.com/wheelgap/tracker/actions/runs/46269267654"
   },
   {
    "schema": 1,
    "name": "imageio-ffmpeg",
-   "version": "0.8.1",
+   "version": "0.8.2",
    "target": "3.14 musl-aarch64",
    "runner": "ubuntu-24.04-arm",
    "python": "3.14.10",
@@ -2624,8 +2821,8 @@
    "toolchains": [
     "gcc"
    ],
-   "date": "2026-11-15",
-   "log": "https://github.com/wheelgap/tracker/actions/runs/43743579096"
+   "date": "2026-11-29",
+   "log": "https://github.com/wheelgap/tracker/actions/runs/46269267654"
   },
   {
    "schema": 1,
@@ -2651,6 +2848,31 @@
    ],
    "date": "2026-11-22",
    "log": "https://github.com/wheelgap/tracker/actions/runs/45024448352"
+  },
+  {
+   "schema": 1,
+   "name": "inflate64",
+   "version": "1.0.4",
+   "target": "3.15 win-amd64",
+   "runner": "windows-2025",
+   "python": "3.15.2",
+   "outcome": "built",
+   "seconds": 21,
+   "wheel": "cp315-cp315-win_amd64",
+   "extensions": 1,
+   "import": "ok",
+   "gil": null,
+   "gil_module": null,
+   "reason": null,
+   "excerpt": "",
+   "toolchains": [
+    "rustc",
+    "cargo",
+    "gcc",
+    "cmake"
+   ],
+   "date": "2026-11-29",
+   "log": "https://github.com/wheelgap/tracker/actions/runs/46269267654"
   },
   {
    "schema": 1,
@@ -2875,6 +3097,53 @@
    "schema": 1,
    "name": "langdetect",
    "version": "1.0.9",
+   "target": "3.14 musl-aarch64",
+   "runner": "ubuntu-24.04-arm",
+   "python": "3.14.10",
+   "outcome": "built",
+   "seconds": 4,
+   "wheel": "py3-none-any",
+   "extensions": 0,
+   "import": "ok",
+   "gil": null,
+   "gil_module": null,
+   "reason": null,
+   "excerpt": "",
+   "toolchains": [
+    "gcc"
+   ],
+   "date": "2026-11-29",
+   "log": "https://github.com/wheelgap/tracker/actions/runs/46269267654"
+  },
+  {
+   "schema": 1,
+   "name": "langdetect",
+   "version": "1.0.9",
+   "target": "3.14 win-arm64",
+   "runner": "windows-11-arm",
+   "python": "3.14.10",
+   "outcome": "built",
+   "seconds": 8,
+   "wheel": "py3-none-any",
+   "extensions": 0,
+   "import": "ok",
+   "gil": null,
+   "gil_module": null,
+   "reason": null,
+   "excerpt": "",
+   "toolchains": [
+    "rustc",
+    "cargo",
+    "gcc",
+    "cmake"
+   ],
+   "date": "2026-11-29",
+   "log": "https://github.com/wheelgap/tracker/actions/runs/46269267654"
+  },
+  {
+   "schema": 1,
+   "name": "langdetect",
+   "version": "1.0.9",
    "target": "3.15 linux-x86_64",
    "runner": "ubuntu-24.04",
    "python": "3.15.2",
@@ -2996,12 +3265,12 @@
   {
    "schema": 1,
    "name": "litellm",
-   "version": "1.110.2",
+   "version": "1.111.1",
    "target": "3.14 win-arm64",
    "runner": "windows-11-arm",
    "python": "3.14.10",
    "outcome": "built",
-   "seconds": 1055,
+   "seconds": 1391,
    "wheel": "cp310-abi3-win_arm64",
    "extensions": 1,
    "import": "ok",
@@ -3015,18 +3284,18 @@
     "gcc",
     "cmake"
    ],
-   "date": "2026-11-22",
-   "log": "https://github.com/wheelgap/tracker/actions/runs/45024448352"
+   "date": "2026-11-29",
+   "log": "https://github.com/wheelgap/tracker/actions/runs/46269267654"
   },
   {
    "schema": 1,
    "name": "litellm",
-   "version": "1.110.2",
+   "version": "1.111.1",
    "target": "3.14t linux-x86_64",
    "runner": "ubuntu-24.04",
    "python": "3.14.10t",
    "outcome": "built",
-   "seconds": 557,
+   "seconds": 663,
    "wheel": "cp314-cp314t-linux_x86_64",
    "extensions": 1,
    "import": "ok",
@@ -3040,18 +3309,18 @@
     "gcc",
     "cmake"
    ],
-   "date": "2026-11-22",
-   "log": "https://github.com/wheelgap/tracker/actions/runs/45024448352"
+   "date": "2026-11-29",
+   "log": "https://github.com/wheelgap/tracker/actions/runs/46269267654"
   },
   {
    "schema": 1,
    "name": "litellm",
-   "version": "1.110.2",
+   "version": "1.111.1",
    "target": "3.14t win-arm64",
    "runner": "windows-11-arm",
    "python": "3.14.10t",
    "outcome": "built",
-   "seconds": 1032,
+   "seconds": 1348,
    "wheel": "cp314-cp314t-win_arm64",
    "extensions": 1,
    "import": "ok",
@@ -3065,8 +3334,8 @@
     "gcc",
     "cmake"
    ],
-   "date": "2026-11-22",
-   "log": "https://github.com/wheelgap/tracker/actions/runs/45024448352"
+   "date": "2026-11-29",
+   "log": "https://github.com/wheelgap/tracker/actions/runs/46269267654"
   },
   {
    "schema": 1,
@@ -3362,12 +3631,12 @@
   {
    "schema": 1,
    "name": "memray",
-   "version": "1.20.0",
+   "version": "1.21.0",
    "target": "3.15 win-amd64",
    "runner": "windows-2025",
    "python": "3.15.2",
    "outcome": "failed",
-   "seconds": 25,
+   "seconds": 24,
    "wheel": null,
    "extensions": null,
    "import": null,
@@ -3381,8 +3650,8 @@
     "gcc",
     "cmake"
    ],
-   "date": "2026-11-22",
-   "log": "https://github.com/wheelgap/tracker/actions/runs/45024448352"
+   "date": "2026-11-29",
+   "log": "https://github.com/wheelgap/tracker/actions/runs/46269267654"
   },
   {
    "schema": 1,
@@ -3893,6 +4162,31 @@
   },
   {
    "schema": 1,
+   "name": "openai-whisper",
+   "version": "20250625",
+   "target": "3.15 linux-x86_64",
+   "runner": "ubuntu-24.04",
+   "python": "3.15.2",
+   "outcome": "built",
+   "seconds": 6,
+   "wheel": "py3-none-any",
+   "extensions": 0,
+   "import": "ok",
+   "gil": null,
+   "gil_module": null,
+   "reason": null,
+   "excerpt": "",
+   "toolchains": [
+    "rustc",
+    "cargo",
+    "gcc",
+    "cmake"
+   ],
+   "date": "2026-11-29",
+   "log": "https://github.com/wheelgap/tracker/actions/runs/46269267654"
+  },
+  {
+   "schema": 1,
    "name": "opencv-python",
    "version": "5.1.0.95",
    "target": "3.14 musl-aarch64",
@@ -4088,12 +4382,12 @@
   {
    "schema": 1,
    "name": "oracledb",
-   "version": "26.1.0",
+   "version": "26.2.0",
    "target": "3.14t linux-x86_64",
    "runner": "ubuntu-24.04",
    "python": "3.14.10t",
    "outcome": "built",
-   "seconds": 158,
+   "seconds": 207,
    "wheel": "cp314-cp314t-linux_x86_64",
    "extensions": 4,
    "import": "ok",
@@ -4107,18 +4401,18 @@
     "gcc",
     "cmake"
    ],
-   "date": "2026-11-15",
-   "log": "https://github.com/wheelgap/tracker/actions/runs/43743579096"
+   "date": "2026-11-29",
+   "log": "https://github.com/wheelgap/tracker/actions/runs/46269267654"
   },
   {
    "schema": 1,
    "name": "oracledb",
-   "version": "26.1.0",
+   "version": "26.2.0",
    "target": "3.14t win-arm64",
    "runner": "windows-11-arm",
    "python": "3.14.10t",
    "outcome": "built",
-   "seconds": 92,
+   "seconds": 94,
    "wheel": "cp314-cp314t-win_arm64",
    "extensions": 4,
    "import": "deps-failed",
@@ -4132,8 +4426,8 @@
     "gcc",
     "cmake"
    ],
-   "date": "2026-11-15",
-   "log": "https://github.com/wheelgap/tracker/actions/runs/43743579096"
+   "date": "2026-11-29",
+   "log": "https://github.com/wheelgap/tracker/actions/runs/46269267654"
   },
   {
    "schema": 1,
@@ -4433,6 +4727,31 @@
    "schema": 1,
    "name": "patchelf",
    "version": "0.19.3.0",
+   "target": "3.14 win-arm64",
+   "runner": "windows-11-arm",
+   "python": "3.14.10",
+   "outcome": "failed",
+   "seconds": 47,
+   "wheel": null,
+   "extensions": null,
+   "import": null,
+   "gil": null,
+   "gil_module": null,
+   "reason": "compile error",
+   "excerpt": "*** CMake build failed | note: This error originates from a subprocess, and is likely not a problem with pip. | ERROR: Failed building wheel for patchelf | ERROR: Failed to build one or more wheels",
+   "toolchains": [
+    "rustc",
+    "cargo",
+    "gcc",
+    "cmake"
+   ],
+   "date": "2026-11-29",
+   "log": "https://github.com/wheelgap/tracker/actions/runs/46269267654"
+  },
+  {
+   "schema": 1,
+   "name": "patchelf",
+   "version": "0.19.3.0",
    "target": "3.15 win-amd64",
    "runner": "windows-2025",
    "python": "3.15.2",
@@ -4554,12 +4873,12 @@
   {
    "schema": 1,
    "name": "polars-runtime-32",
-   "version": "2.1.0",
+   "version": "2.2.0",
    "target": "3.14t linux-x86_64",
    "runner": "ubuntu-24.04",
    "python": "3.14.10t",
    "outcome": "built",
-   "seconds": 1027,
+   "seconds": 975,
    "wheel": "cp314-cp314t-linux_x86_64",
    "extensions": 1,
    "import": "ok",
@@ -4573,18 +4892,18 @@
     "gcc",
     "cmake"
    ],
-   "date": "2026-11-15",
-   "log": "https://github.com/wheelgap/tracker/actions/runs/43743579096"
+   "date": "2026-11-29",
+   "log": "https://github.com/wheelgap/tracker/actions/runs/46269267654"
   },
   {
    "schema": 1,
    "name": "polars-runtime-32",
-   "version": "2.1.0",
+   "version": "2.2.0",
    "target": "3.14t win-arm64",
    "runner": "windows-11-arm",
    "python": "3.14.10t",
    "outcome": "built",
-   "seconds": 1570,
+   "seconds": 1617,
    "wheel": "cp314-cp314t-win_arm64",
    "extensions": 1,
    "import": "ok",
@@ -4598,8 +4917,58 @@
     "gcc",
     "cmake"
    ],
-   "date": "2026-11-15",
-   "log": "https://github.com/wheelgap/tracker/actions/runs/43743579096"
+   "date": "2026-11-29",
+   "log": "https://github.com/wheelgap/tracker/actions/runs/46269267654"
+  },
+  {
+   "schema": 1,
+   "name": "protobuf3-to-dict",
+   "version": "0.1.5",
+   "target": "3.15 linux-x86_64",
+   "runner": "ubuntu-24.04",
+   "python": "3.15.2",
+   "outcome": "built",
+   "seconds": 7,
+   "wheel": "py3-none-any",
+   "extensions": 0,
+   "import": "ok",
+   "gil": null,
+   "gil_module": null,
+   "reason": null,
+   "excerpt": "",
+   "toolchains": [
+    "rustc",
+    "cargo",
+    "gcc",
+    "cmake"
+   ],
+   "date": "2026-11-29",
+   "log": "https://github.com/wheelgap/tracker/actions/runs/46269267654"
+  },
+  {
+   "schema": 1,
+   "name": "protobuf3-to-dict",
+   "version": "0.1.5",
+   "target": "3.15 win-amd64",
+   "runner": "windows-2025",
+   "python": "3.15.2",
+   "outcome": "built",
+   "seconds": 7,
+   "wheel": "py3-none-any",
+   "extensions": 0,
+   "import": "ok",
+   "gil": null,
+   "gil_module": null,
+   "reason": null,
+   "excerpt": "",
+   "toolchains": [
+    "rustc",
+    "cargo",
+    "gcc",
+    "cmake"
+   ],
+   "date": "2026-11-29",
+   "log": "https://github.com/wheelgap/tracker/actions/runs/46269267654"
   },
   {
    "schema": 1,
@@ -5125,6 +5494,31 @@
   },
   {
    "schema": 1,
+   "name": "pybcj",
+   "version": "1.0.8",
+   "target": "3.15 win-amd64",
+   "runner": "windows-2025",
+   "python": "3.15.2",
+   "outcome": "built",
+   "seconds": 22,
+   "wheel": "cp315-cp315-win_amd64",
+   "extensions": 1,
+   "import": "ok",
+   "gil": null,
+   "gil_module": null,
+   "reason": null,
+   "excerpt": "",
+   "toolchains": [
+    "rustc",
+    "cargo",
+    "gcc",
+    "cmake"
+   ],
+   "date": "2026-11-29",
+   "log": "https://github.com/wheelgap/tracker/actions/runs/46269267654"
+  },
+  {
+   "schema": 1,
    "name": "pyclipper",
    "version": "1.4.0",
    "target": "3.14 musl-aarch64",
@@ -5269,6 +5663,56 @@
    ],
    "date": "2026-11-20",
    "log": "https://github.com/wheelgap/tracker/actions/runs/44829506310"
+  },
+  {
+   "schema": 1,
+   "name": "pycrypto",
+   "version": "2.6.1",
+   "target": "3.15 linux-x86_64",
+   "runner": "ubuntu-24.04",
+   "python": "3.15.2",
+   "outcome": "failed",
+   "seconds": 6,
+   "wheel": null,
+   "extensions": null,
+   "import": null,
+   "gil": null,
+   "gil_module": null,
+   "reason": "needs a system library",
+   "excerpt": "rame-pointer', '-Isrc/', '-I/usr/include/', '-I/opt/hostedtoolcache/Python/3.15.2/x64/include/python3.15', '-c', 'src/_fastmath.c', '-o', 'build/temp.linux-x86_64-cpython-315/src/_fastmath.o'] returned non-zero exit status 1. | note: This error originates from a subprocess, and is likely not a problem with pip. | ERROR: Failed building wheel for pycrypto | ERROR: Failed to build one or more wheels",
+   "toolchains": [
+    "rustc",
+    "cargo",
+    "gcc",
+    "cmake"
+   ],
+   "date": "2026-11-29",
+   "log": "https://github.com/wheelgap/tracker/actions/runs/46269267654"
+  },
+  {
+   "schema": 1,
+   "name": "pycrypto",
+   "version": "2.6.1",
+   "target": "3.15 win-amd64",
+   "runner": "windows-2025",
+   "python": "3.15.2",
+   "outcome": "failed",
+   "seconds": 18,
+   "wheel": null,
+   "extensions": null,
+   "import": null,
+   "gil": null,
+   "gil_module": null,
+   "reason": "compile error",
+   "excerpt": "lude\\\\10.0.26100.0\\\\\\\\cppwinrt', '-IC:\\\\Program Files (x86)\\\\Windows Kits\\\\NETFXSDK\\\\4.8.1\\\\include\\\\um', '/Tcsrc/winrand.c', '/Fobuild\\\\temp.win-amd64-cpython-315\\\\Release\\\\src\\\\winrand.obj'] returned non-zero exit status 2. | note: This error originates from a subprocess, and is likely not a problem with pip. | ERROR: Failed building wheel for pycrypto | ERROR: Failed to build one or more wheels",
+   "toolchains": [
+    "rustc",
+    "cargo",
+    "gcc",
+    "cmake"
+   ],
+   "date": "2026-11-29",
+   "log": "https://github.com/wheelgap/tracker/actions/runs/46269267654"
   },
   {
    "schema": 1,
@@ -5495,7 +5939,7 @@
   {
    "schema": 1,
    "name": "pymongo",
-   "version": "4.20.1",
+   "version": "4.20.2",
    "target": "3.14 musl-aarch64",
    "runner": "ubuntu-24.04-arm",
    "python": "3.14.10",
@@ -5511,35 +5955,35 @@
    "toolchains": [
     "gcc"
    ],
-   "date": "2026-11-22",
-   "log": "https://github.com/wheelgap/tracker/actions/runs/45024448352"
+   "date": "2026-11-29",
+   "log": "https://github.com/wheelgap/tracker/actions/runs/46269267654"
   },
   {
    "schema": 1,
    "name": "pymupdf",
-   "version": "2.1",
+   "version": "2.2",
    "target": "3.14 musl-aarch64",
    "runner": "ubuntu-24.04-arm",
    "python": "3.14.10",
    "outcome": "failed",
-   "seconds": 233,
+   "seconds": 224,
    "wheel": null,
    "extensions": null,
    "import": null,
    "gil": null,
    "gil_module": null,
    "reason": "needs a system library",
-   "excerpt": "030e0000-release: && ls -l /tmp/pip-wheel-te2_a2pc/pymupdf_3903dc00e92443b5a4106340f25ee626/mupdf-1.28.6-source/build/aarch64-shared-tesseract-bsymbolic-Py_LIMITED_API_0x030e0000-release' returned non-zero exit status 1. | note: This error originates from a subprocess, and is likely not a problem with pip. | error: metadata-generation-failed | ? Encountered error while generating package metadata.",
+   "excerpt": "030e0000-release: && ls -l /tmp/pip-wheel-_xp1_jvw/pymupdf_1ca463be844345f1abca37a5cc5f6a5b/mupdf-1.28.6-source/build/aarch64-shared-tesseract-bsymbolic-Py_LIMITED_API_0x030e0000-release' returned non-zero exit status 1. | note: This error originates from a subprocess, and is likely not a problem with pip. | error: metadata-generation-failed | ? Encountered error while generating package metadata.",
    "toolchains": [
     "gcc"
    ],
-   "date": "2026-11-15",
-   "log": "https://github.com/wheelgap/tracker/actions/runs/43743579096"
+   "date": "2026-11-29",
+   "log": "https://github.com/wheelgap/tracker/actions/runs/46269267654"
   },
   {
    "schema": 1,
    "name": "pymupdf",
-   "version": "2.1",
+   "version": "2.2",
    "target": "3.14 win-arm64",
    "runner": "windows-11-arm",
    "python": "3.14.10",
@@ -5558,13 +6002,13 @@
     "gcc",
     "cmake"
    ],
-   "date": "2026-11-15",
-   "log": "https://github.com/wheelgap/tracker/actions/runs/43743579096"
+   "date": "2026-11-29",
+   "log": "https://github.com/wheelgap/tracker/actions/runs/46269267654"
   },
   {
    "schema": 1,
    "name": "pymupdf",
-   "version": "2.1",
+   "version": "2.2",
    "target": "3.14t linux-x86_64",
    "runner": "ubuntu-24.04",
    "python": "3.14.10t",
@@ -5583,18 +6027,18 @@
     "gcc",
     "cmake"
    ],
-   "date": "2026-11-15",
-   "log": "https://github.com/wheelgap/tracker/actions/runs/43743579096"
+   "date": "2026-11-29",
+   "log": "https://github.com/wheelgap/tracker/actions/runs/46269267654"
   },
   {
    "schema": 1,
    "name": "pymupdf",
-   "version": "2.1",
+   "version": "2.2",
    "target": "3.14t win-arm64",
    "runner": "windows-11-arm",
    "python": "3.14.10t",
    "outcome": "failed",
-   "seconds": 11,
+   "seconds": 14,
    "wheel": null,
    "extensions": null,
    "import": null,
@@ -5608,8 +6052,30 @@
     "gcc",
     "cmake"
    ],
-   "date": "2026-11-15",
-   "log": "https://github.com/wheelgap/tracker/actions/runs/43743579096"
+   "date": "2026-11-29",
+   "log": "https://github.com/wheelgap/tracker/actions/runs/46269267654"
+  },
+  {
+   "schema": 1,
+   "name": "pyogrio",
+   "version": "0.13.0",
+   "target": "3.14 musl-aarch64",
+   "runner": "ubuntu-24.04-arm",
+   "python": "3.14.10",
+   "outcome": "failed",
+   "seconds": 5,
+   "wheel": null,
+   "extensions": null,
+   "import": null,
+   "gil": null,
+   "gil_module": null,
+   "reason": "compile error",
+   "excerpt": "FileNotFoundError: [Errno 2] No such file or directory: 'gdal-config' | note: This error originates from a subprocess, and is likely not a problem with pip. | error: metadata-generation-failed | ? Encountered error while generating package metadata.",
+   "toolchains": [
+    "gcc"
+   ],
+   "date": "2026-11-29",
+   "log": "https://github.com/wheelgap/tracker/actions/runs/46269267654"
   },
   {
    "schema": 1,
@@ -5663,6 +6129,81 @@
   },
   {
    "schema": 1,
+   "name": "pyppmd",
+   "version": "1.3.1",
+   "target": "3.15 win-amd64",
+   "runner": "windows-2025",
+   "python": "3.15.2",
+   "outcome": "built",
+   "seconds": 17,
+   "wheel": "cp315-cp315-win_amd64",
+   "extensions": 1,
+   "import": "ok",
+   "gil": null,
+   "gil_module": null,
+   "reason": null,
+   "excerpt": "",
+   "toolchains": [
+    "rustc",
+    "cargo",
+    "gcc",
+    "cmake"
+   ],
+   "date": "2026-11-29",
+   "log": "https://github.com/wheelgap/tracker/actions/runs/46269267654"
+  },
+  {
+   "schema": 1,
+   "name": "pyroscope-io",
+   "version": "1.4.0",
+   "target": "3.14 win-arm64",
+   "runner": "windows-11-arm",
+   "python": "3.14.10",
+   "outcome": "failed",
+   "seconds": 175,
+   "wheel": null,
+   "extensions": null,
+   "import": null,
+   "gil": null,
+   "gil_module": null,
+   "reason": "compile error",
+   "excerpt": "error: `cargo rustc --lib --message-format=json-render-diagnostics --manifest-path rust\\Cargo.toml --release -v --features pyo3/extension-module --locked --crate-type cdylib` failed with code 101 | note: This error originates from a subprocess, and is likely not a problem with pip. | ERROR: Failed building wheel for pyroscope-io | ERROR: Failed to build one or more wheels",
+   "toolchains": [
+    "rustc",
+    "cargo",
+    "gcc",
+    "cmake"
+   ],
+   "date": "2026-11-29",
+   "log": "https://github.com/wheelgap/tracker/actions/runs/46269267654"
+  },
+  {
+   "schema": 1,
+   "name": "pyroscope-io",
+   "version": "1.4.0",
+   "target": "3.14t linux-x86_64",
+   "runner": "ubuntu-24.04",
+   "python": "3.14.10t",
+   "outcome": "failed",
+   "seconds": 2,
+   "wheel": null,
+   "extensions": null,
+   "import": null,
+   "gil": null,
+   "gil_module": null,
+   "reason": "compile error",
+   "excerpt": "error: subprocess-exited-with-error | ? Getting requirements to build wheel did not run successfully. | note: This error originates from a subprocess, and is likely not a problem with pip. | ERROR: Failed to build 'pyroscope-io' when getting requirements to build wheel",
+   "toolchains": [
+    "rustc",
+    "cargo",
+    "gcc",
+    "cmake"
+   ],
+   "date": "2026-11-29",
+   "log": "https://github.com/wheelgap/tracker/actions/runs/46269267654"
+  },
+  {
+   "schema": 1,
    "name": "pyroscope-io",
    "version": "1.4.0",
    "target": "3.15 linux-x86_64",
@@ -5710,6 +6251,53 @@
    ],
    "date": "2026-11-22",
    "log": "https://github.com/wheelgap/tracker/actions/runs/45024448352"
+  },
+  {
+   "schema": 1,
+   "name": "pysftp",
+   "version": "0.2.9",
+   "target": "3.14 musl-aarch64",
+   "runner": "ubuntu-24.04-arm",
+   "python": "3.14.10",
+   "outcome": "built",
+   "seconds": 3,
+   "wheel": "py3-none-any",
+   "extensions": 0,
+   "import": "failed",
+   "gil": null,
+   "gil_module": null,
+   "reason": null,
+   "excerpt": "ImportError: cannot import name 'DSSKey' from 'paramiko' (/usr/local/lib/python3.14/site-packages/paramiko/__init__.py). Did you mean: 'RSAKey'?",
+   "toolchains": [
+    "gcc"
+   ],
+   "date": "2026-11-29",
+   "log": "https://github.com/wheelgap/tracker/actions/runs/46269267654"
+  },
+  {
+   "schema": 1,
+   "name": "pysftp",
+   "version": "0.2.9",
+   "target": "3.14 win-arm64",
+   "runner": "windows-11-arm",
+   "python": "3.14.10",
+   "outcome": "built",
+   "seconds": 8,
+   "wheel": "py3-none-any",
+   "extensions": 0,
+   "import": "deps-failed",
+   "gil": null,
+   "gil_module": null,
+   "reason": null,
+   "excerpt": "",
+   "toolchains": [
+    "rustc",
+    "cargo",
+    "gcc",
+    "cmake"
+   ],
+   "date": "2026-11-29",
+   "log": "https://github.com/wheelgap/tracker/actions/runs/46269267654"
   },
   {
    "schema": 1,
@@ -6281,6 +6869,31 @@
    "schema": 1,
    "name": "ratelimit",
    "version": "2.2.1",
+   "target": "3.14t win-arm64",
+   "runner": "windows-11-arm",
+   "python": "3.14.10t",
+   "outcome": "built",
+   "seconds": 5,
+   "wheel": "py3-none-any",
+   "extensions": 0,
+   "import": "ok",
+   "gil": null,
+   "gil_module": null,
+   "reason": null,
+   "excerpt": "",
+   "toolchains": [
+    "rustc",
+    "cargo",
+    "gcc",
+    "cmake"
+   ],
+   "date": "2026-11-29",
+   "log": "https://github.com/wheelgap/tracker/actions/runs/46269267654"
+  },
+  {
+   "schema": 1,
+   "name": "ratelimit",
+   "version": "2.2.1",
    "target": "3.15 linux-x86_64",
    "runner": "ubuntu-24.04",
    "python": "3.15.2",
@@ -6326,6 +6939,31 @@
    ],
    "date": "2026-11-22",
    "log": "https://github.com/wheelgap/tracker/actions/runs/45024448352"
+  },
+  {
+   "schema": 1,
+   "name": "red-black-tree-mod",
+   "version": "1.22",
+   "target": "3.15 linux-x86_64",
+   "runner": "ubuntu-24.04",
+   "python": "3.15.2",
+   "outcome": "built",
+   "seconds": 4,
+   "wheel": "py3-none-any",
+   "extensions": 0,
+   "import": "ok",
+   "gil": null,
+   "gil_module": null,
+   "reason": null,
+   "excerpt": "",
+   "toolchains": [
+    "rustc",
+    "cargo",
+    "gcc",
+    "cmake"
+   ],
+   "date": "2026-11-29",
+   "log": "https://github.com/wheelgap/tracker/actions/runs/46269267654"
   },
   {
    "schema": 1,
@@ -6721,12 +7359,34 @@
   {
    "schema": 1,
    "name": "soxr",
-   "version": "1.1.0",
+   "version": "1.2.0",
+   "target": "3.14 musl-aarch64",
+   "runner": "ubuntu-24.04-arm",
+   "python": "3.14.10",
+   "outcome": "built",
+   "seconds": 17,
+   "wheel": "cp312-abi3-linux_aarch64",
+   "extensions": 1,
+   "import": "ok",
+   "gil": null,
+   "gil_module": null,
+   "reason": null,
+   "excerpt": "",
+   "toolchains": [
+    "gcc"
+   ],
+   "date": "2026-11-29",
+   "log": "https://github.com/wheelgap/tracker/actions/runs/46269267654"
+  },
+  {
+   "schema": 1,
+   "name": "soxr",
+   "version": "1.2.0",
    "target": "3.14 win-arm64",
    "runner": "windows-11-arm",
    "python": "3.14.10",
    "outcome": "built",
-   "seconds": 80,
+   "seconds": 74,
    "wheel": "cp312-abi3-win_arm64",
    "extensions": 1,
    "import": "ok",
@@ -6740,8 +7400,8 @@
     "gcc",
     "cmake"
    ],
-   "date": "2026-11-22",
-   "log": "https://github.com/wheelgap/tracker/actions/runs/45024448352"
+   "date": "2026-11-29",
+   "log": "https://github.com/wheelgap/tracker/actions/runs/46269267654"
   },
   {
    "schema": 1,
@@ -6965,12 +7625,12 @@
   {
    "schema": 1,
    "name": "temporalio",
-   "version": "1.36.1",
+   "version": "1.37.0",
    "target": "3.14 win-arm64",
    "runner": "windows-11-arm",
    "python": "3.14.10",
    "outcome": "failed",
-   "seconds": 128,
+   "seconds": 144,
    "wheel": null,
    "extensions": null,
    "import": null,
@@ -6984,18 +7644,18 @@
     "gcc",
     "cmake"
    ],
-   "date": "2026-11-15",
-   "log": "https://github.com/wheelgap/tracker/actions/runs/43743579096"
+   "date": "2026-11-29",
+   "log": "https://github.com/wheelgap/tracker/actions/runs/46269267654"
   },
   {
    "schema": 1,
    "name": "temporalio",
-   "version": "1.36.1",
+   "version": "1.37.0",
    "target": "3.14t linux-x86_64",
    "runner": "ubuntu-24.04",
    "python": "3.14.10t",
    "outcome": "failed",
-   "seconds": 61,
+   "seconds": 48,
    "wheel": null,
    "extensions": null,
    "import": null,
@@ -7009,18 +7669,18 @@
     "gcc",
     "cmake"
    ],
-   "date": "2026-11-15",
-   "log": "https://github.com/wheelgap/tracker/actions/runs/43743579096"
+   "date": "2026-11-29",
+   "log": "https://github.com/wheelgap/tracker/actions/runs/46269267654"
   },
   {
    "schema": 1,
    "name": "temporalio",
-   "version": "1.36.1",
+   "version": "1.37.0",
    "target": "3.14t win-arm64",
    "runner": "windows-11-arm",
    "python": "3.14.10t",
    "outcome": "failed",
-   "seconds": 128,
+   "seconds": 142,
    "wheel": null,
    "extensions": null,
    "import": null,
@@ -7034,8 +7694,8 @@
     "gcc",
     "cmake"
    ],
-   "date": "2026-11-15",
-   "log": "https://github.com/wheelgap/tracker/actions/runs/43743579096"
+   "date": "2026-11-29",
+   "log": "https://github.com/wheelgap/tracker/actions/runs/46269267654"
   },
   {
    "schema": 1,
@@ -7189,6 +7849,56 @@
   },
   {
    "schema": 1,
+   "name": "thriftpy2",
+   "version": "0.7.2",
+   "target": "3.15 linux-x86_64",
+   "runner": "ubuntu-24.04",
+   "python": "3.15.2",
+   "outcome": "built",
+   "seconds": 28,
+   "wheel": "cp315-cp315-linux_x86_64",
+   "extensions": 6,
+   "import": "ok",
+   "gil": null,
+   "gil_module": null,
+   "reason": null,
+   "excerpt": "",
+   "toolchains": [
+    "rustc",
+    "cargo",
+    "gcc",
+    "cmake"
+   ],
+   "date": "2026-11-29",
+   "log": "https://github.com/wheelgap/tracker/actions/runs/46269267654"
+  },
+  {
+   "schema": 1,
+   "name": "thriftpy2",
+   "version": "0.7.2",
+   "target": "3.15 win-amd64",
+   "runner": "windows-2025",
+   "python": "3.15.2",
+   "outcome": "built",
+   "seconds": 30,
+   "wheel": "cp315-cp315-win_amd64",
+   "extensions": 6,
+   "import": "ok",
+   "gil": null,
+   "gil_module": null,
+   "reason": null,
+   "excerpt": "",
+   "toolchains": [
+    "rustc",
+    "cargo",
+    "gcc",
+    "cmake"
+   ],
+   "date": "2026-11-29",
+   "log": "https://github.com/wheelgap/tracker/actions/runs/46269267654"
+  },
+  {
+   "schema": 1,
    "name": "tiktoken",
    "version": "0.14.0",
    "target": "3.14 win-arm64",
@@ -7265,7 +7975,7 @@
   {
    "schema": 1,
    "name": "tree-sitter",
-   "version": "0.26.1",
+   "version": "0.27.0",
    "target": "3.14 musl-aarch64",
    "runner": "ubuntu-24.04-arm",
    "python": "3.14.10",
@@ -7281,13 +7991,13 @@
    "toolchains": [
     "gcc"
    ],
-   "date": "2026-11-20",
-   "log": "https://github.com/wheelgap/tracker/actions/runs/44829506310"
+   "date": "2026-11-29",
+   "log": "https://github.com/wheelgap/tracker/actions/runs/46269267654"
   },
   {
    "schema": 1,
    "name": "tree-sitter",
-   "version": "0.26.1",
+   "version": "0.27.0",
    "target": "3.14t linux-x86_64",
    "runner": "ubuntu-24.04",
    "python": "3.14.10t",
@@ -7306,18 +8016,18 @@
     "gcc",
     "cmake"
    ],
-   "date": "2026-11-20",
-   "log": "https://github.com/wheelgap/tracker/actions/runs/44829506310"
+   "date": "2026-11-29",
+   "log": "https://github.com/wheelgap/tracker/actions/runs/46269267654"
   },
   {
    "schema": 1,
    "name": "tree-sitter",
-   "version": "0.26.1",
+   "version": "0.27.0",
    "target": "3.14t win-arm64",
    "runner": "windows-11-arm",
    "python": "3.14.10t",
    "outcome": "built",
-   "seconds": 25,
+   "seconds": 21,
    "wheel": "cp314-cp314t-win_arm64",
    "extensions": 1,
    "import": "ok",
@@ -7331,8 +8041,8 @@
     "gcc",
     "cmake"
    ],
-   "date": "2026-11-20",
-   "log": "https://github.com/wheelgap/tracker/actions/runs/44829506310"
+   "date": "2026-11-29",
+   "log": "https://github.com/wheelgap/tracker/actions/runs/46269267654"
   },
   {
    "schema": 1,
@@ -7408,6 +8118,78 @@
    ],
    "date": "2026-11-22",
    "log": "https://github.com/wheelgap/tracker/actions/runs/45024448352"
+  },
+  {
+   "schema": 1,
+   "name": "tree-sitter-python",
+   "version": "0.25.0",
+   "target": "3.14t linux-x86_64",
+   "runner": "ubuntu-24.04",
+   "python": "3.14.10t",
+   "outcome": "built",
+   "seconds": 3,
+   "wheel": "cp310-abi3-linux_x86_64",
+   "extensions": 1,
+   "import": "deps-failed",
+   "gil": null,
+   "gil_module": null,
+   "reason": null,
+   "excerpt": "",
+   "toolchains": [
+    "rustc",
+    "cargo",
+    "gcc",
+    "cmake"
+   ],
+   "date": "2026-11-29",
+   "log": "https://github.com/wheelgap/tracker/actions/runs/46269267654"
+  },
+  {
+   "schema": 1,
+   "name": "tree-sitter-typescript",
+   "version": "0.23.2",
+   "target": "3.14 musl-aarch64",
+   "runner": "ubuntu-24.04-arm",
+   "python": "3.14.10",
+   "outcome": "failed",
+   "seconds": 4,
+   "wheel": null,
+   "extensions": null,
+   "import": null,
+   "gil": null,
+   "gil_module": null,
+   "reason": "needs a system library",
+   "excerpt": "-Itypescript/src', '-I/usr/local/include/python3.14', '-c', 'tsx/src/parser.c', '-o', 'build/temp.linux-aarch64-cpython-314/tsx/src/parser.o', '-std=c11', '-fvisibility=hidden']' returned non-zero exit status 1. | note: This error originates from a subprocess, and is likely not a problem with pip. | ERROR: Failed building wheel for tree-sitter-typescript | ERROR: Failed to build one or more wheels",
+   "toolchains": [
+    "gcc"
+   ],
+   "date": "2026-11-29",
+   "log": "https://github.com/wheelgap/tracker/actions/runs/46269267654"
+  },
+  {
+   "schema": 1,
+   "name": "tree-sitter-typescript",
+   "version": "0.23.2",
+   "target": "3.14t linux-x86_64",
+   "runner": "ubuntu-24.04",
+   "python": "3.14.10t",
+   "outcome": "failed",
+   "seconds": 5,
+   "wheel": null,
+   "extensions": null,
+   "import": null,
+   "gil": null,
+   "gil_module": null,
+   "reason": "compile error",
+   "excerpt": "dings/python/tree_sitter_typescript/binding.c', '-o', 'build/temp.linux-x86_64-cpython-314t/bindings/python/tree_sitter_typescript/binding.o', '-std=c11', '-fvisibility=hidden']' returned non-zero exit status 1. | note: This error originates from a subprocess, and is likely not a problem with pip. | ERROR: Failed building wheel for tree-sitter-typescript | ERROR: Failed to build one or more wheels",
+   "toolchains": [
+    "rustc",
+    "cargo",
+    "gcc",
+    "cmake"
+   ],
+   "date": "2026-11-29",
+   "log": "https://github.com/wheelgap/tracker/actions/runs/46269267654"
   },
   {
    "schema": 1,
