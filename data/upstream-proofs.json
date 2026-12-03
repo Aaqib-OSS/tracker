@@ -50,7 +50,8 @@
    "workflow_job": null,
    "workflow_env_applied": [],
    "skipped_env": [],
-   "workflow_note": "several jobs run cibuildwheel (pypi-build-artifacts.yml:pypi-build-artifacts, svn-build-artifacts.yml:svn-build-artifacts), so none of their settings were applied"
+   "workflow_note": "several jobs run cibuildwheel (pypi-build-artifacts.yml:pypi-build-artifacts, svn-build-artifacts.yml:svn-build-artifacts), so none of their settings were applied",
+   "pr_state": "closed"
   },
   {
    "key": "cvxpy/cvxpy#3564",
