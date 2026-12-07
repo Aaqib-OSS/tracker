@@ -761,16 +761,18 @@ test("the workflow panel renders and copies the checked release, and clears stal
   assert.match(section[1], /Save this as <code>\.github\/workflows\/wheelgap\.yml<\/code>/);
   assert.match(section[1], /<pre><code id="workflow-yaml"><\/code><\/pre>/);
   assert.match(section[1], /<button type="button" class="action" id="copy-workflow">Copy workflow<\/button>/);
+  assert.match(section[1], /<a class="action" id="add-workflow" href="" target="_blank" rel="noopener" hidden>Add it to OWNER\/REPO<\/a>/);
 
   const source = read("check.mjs");
-  const functions = ["notCheckedCount", "renderNext", "hideResultSections", "render", "copy"].map((name) => {
+  const functions = ["notCheckedCount", "workflowBranch", "renderNext", "hideResultSections", "render", "copy"].map((name) => {
     const found = source.match(new RegExp(`^(?:async )?function ${name}\\(.*?^}$`, "ms"));
     assert.ok(found, name);
     return found[0];
   }).join("\n");
   const ready = source.match(/^function onWorkerMessage\(\{ data \}\) \{.*?^}$/ms);
   const handler = source.match(/^\$\("copy-workflow"\)\.onclick = .*;$/m);
-  assert.ok(ready && handler, "the actual ready and copy handlers are used");
+  const branches = source.match(/^const editorBranches = new Map\(\);$/m);
+  assert.ok(ready && handler && branches, "the actual ready and copy handlers, and the branch lookups' cache, are used");
   const ids = new Set([...html.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]));
   const made = new Map();
   const $ = (id) => {
@@ -783,7 +785,7 @@ test("the workflow panel renders and copies the checked release, and clears stal
     return made.get(id);
   };
   const state = {
-    repo: { owner: "o", name: "r" }, plan: { lockfiles: [{ path: "uv.lock" }] },
+    repo: { owner: "o", name: "r" }, ref: "HEAD", plan: { lockfiles: [{ path: "uv.lock" }] },
     pythons: ["3.14", "3.14t"], platforms: ["linux-x86_64", "win-arm64"],
     result: {
       lockfile: "uv.lock", packages: 2, rows: [], private: [], outside_lock: [], config_index_url: false,
@@ -794,15 +796,27 @@ test("the workflow panel renders and copies the checked release, and clears stal
   };
   const copied = [];
   const timers = [];
+  // GitHub's API, stood in: the repo names its default branch, refs/heads/ has one branch, and anything else is a 404.
+  const lookups = [];
+  const answers = {
+    "https://api.github.com/repos/o/r": { full_name: "o/r", default_branch: "trunk" },
+    "https://api.github.com/repos/o/r/git/ref/heads/feature/ci": { ref: "refs/heads/feature/ci" },
+  };
+  const fetch = async (url, options) => {
+    lookups.push([url, options.headers.Accept]);
+    if (url.includes("/down/")) throw new TypeError("Failed to fetch");
+    return url in answers ? { ok: true, json: async () => answers[url] } : { ok: false, status: 404, json: async () => ({}) };
+  };
+  const settle = () => new Promise((resolve) => setImmediate(resolve));
   const env = {
-    ...checkLogic, $, state, el: () => ({}),
+    ...checkLogic, $, state, el: () => ({}), fetch,
     renderVerdict() {}, renderSetup() {}, renderTargets() {}, renderTable() {},
     navigator: { clipboard: { async writeText(text) { copied.push(text); } } },
     setTimeout: (fn) => { timers.push(fn); },
     status: () => assert.fail("copy should succeed"),
   };
   const view = new Function(...Object.keys(env),
-    `let wheelgapVersion = null; ${ready[0]}\n${functions}\n${handler[0]}\nreturn { renderNext, render, onWorkerMessage };`,
+    `let wheelgapVersion = null; ${branches[0]}\n${ready[0]}\n${functions}\n${handler[0]}\nreturn { renderNext, render, onWorkerMessage };`,
   )(...Object.values(env));
   const { renderNext, onWorkerMessage } = view;
   const version = read("worker.mjs").match(/^export const WHEELGAP = "wheelgap==([^"]+)";$/m)[1];
@@ -811,6 +825,20 @@ test("the workflow panel renders and copies the checked release, and clears stal
   assert.equal($("workflow").hidden, false);
   const yaml = checkLogic.workflowYaml(state.result, state.pythons, state.platforms, version);
   assert.equal($("workflow-yaml").textContent, yaml);
+  const add = $("add-workflow");
+  // Hidden until GitHub names the default branch (/new/HEAD is a 404), then shown with it, from one lookup.
+  assert.equal(add.hidden, true);
+  await settle();
+  assert.deepEqual(lookups, [["https://api.github.com/repos/o/r", "application/vnd.github+json"]]);
+  assert.equal(add.hidden, false);
+  assert.equal(add.textContent, "Add it to o/r");
+  const editor = new URL(add.href);
+  assert.equal(editor.origin + editor.pathname, "https://github.com/o/r/new/trunk");
+  assert.equal(editor.searchParams.get("filename"), ".github/workflows/wheelgap.yml");
+  assert.equal(editor.searchParams.get("value"), yaml);
+  renderNext();
+  assert.equal(add.hidden, false);
+  assert.equal(lookups.length, 1, "the branch is looked up once per repo and ref");
   const button = $("copy-workflow");
   button.textContent = "Copy workflow";
   await button.onclick({ currentTarget: button });
@@ -822,20 +850,22 @@ test("the workflow panel renders and copies the checked release, and clears stal
   const unavailable = [];
   state.result.lockfile = "my app/uv.lock";
   renderNext();
-  unavailable.push({ reason: "space in path", hidden: $("workflow").hidden, text: $("workflow-yaml").textContent });
+  unavailable.push({ reason: "space in path", hidden: $("workflow").hidden, text: $("workflow-yaml").textContent, add: $("add-workflow").hidden });
   assert.equal($("cli").textContent, checkLogic.cliCommand(state.result, state.pythons, state.platforms));
   state.result.lockfile = "uv.lock";
   onWorkerMessage({ data: { type: "ready", wheelgap: null } });
   renderNext();
-  unavailable.push({ reason: "version not available", hidden: $("workflow").hidden, text: $("workflow-yaml").textContent });
+  unavailable.push({ reason: "version not available", hidden: $("workflow").hidden, text: $("workflow-yaml").textContent, add: $("add-workflow").hidden });
   assert.deepEqual(unavailable, [
-    { reason: "space in path", hidden: true, text: "" },
-    { reason: "version not available", hidden: true, text: "" },
+    { reason: "space in path", hidden: true, text: "", add: true },
+    { reason: "version not available", hidden: true, text: "", add: true },
   ]);
   onWorkerMessage({ data: { type: "ready", wheelgap: version } });
   renderNext();
   assert.equal($("workflow").hidden, false);
   assert.equal($("workflow-yaml").textContent, yaml);
+  assert.equal($("add-workflow").hidden, false);
+  assert.equal($("add-workflow").textContent, "Add it to o/r");
 
   for (const [lockfile, flags] of [
     ["requirements.txt", { includes: true, config_index_url: false }],
@@ -872,6 +902,31 @@ test("the workflow panel renders and copies the checked release, and clears stal
   assert.equal($("workflow-yaml").textContent, updated);
   await button.onclick({ currentTarget: button });
   assert.deepEqual(copied, [yaml, updated], "copy reads the latest displayed text");
+  // A ref the check ran on: a branch the API confirms gets the link on that branch; a tag or a SHA (404) never does,
+  // nor does any ref when the lookup fails.
+  for (const [ref, branch] of [["feature/ci", "feature/ci"], ["v1.2.0", null], ["0123abcd", null]]) {
+    state.ref = ref;
+    renderNext();
+    assert.equal(add.hidden, true, ref);
+    await settle();
+    assert.equal(lookups.at(-1)[0], `https://api.github.com/repos/o/r/git/ref/heads/${ref}`);
+    assert.equal(add.hidden, branch === null, ref);
+    if (branch) assert.equal(new URL(add.href).pathname, "/o/r/new/feature%2Fci");
+    renderNext(); // and stays so: a 404 isn't looked up again
+    assert.equal(add.hidden, branch === null, ref);
+  }
+  const seen = lookups.length;
+  renderNext();
+  assert.equal(lookups.length, seen);
+  state.ref = "HEAD";
+  state.repo = { owner: "down", name: "r" };
+  renderNext();
+  await settle();
+  assert.equal(lookups.at(-1)[0], "https://api.github.com/repos/down/r");
+  assert.equal(add.hidden, true, "a failed lookup keeps it hidden");
+  assert.equal($("workflow").hidden, false, "the copy button is still offered");
+  state.repo = { owner: "o", name: "r" };
+
   // render() returns before renderNext() when every package was left private; hideResultSections must clear too.
   state.result.packages = 0;
   state.result.private = ["internal-package"];
@@ -926,14 +981,14 @@ test("a clean verdict offers the README badge in the verdict card and hides it f
     };
     const fns = new Function(
       "$", "state", "el", "headline", "verdictText", "nextSection", "nextSteps", "sortPythons", "missedText", "cliCommand", "badgeMarkdown",
-      "pickLockfile", "autoPick", "privatePyprojectReason", "privateText", "shareText", "copy", "location", "targetOutsideLock", "environmentsText", "workflowYaml", "wheelgapVersion", "directOnly",
+      "pickLockfile", "autoPick", "privatePyprojectReason", "privateText", "shareText", "copy", "location", "targetOutsideLock", "environmentsText", "workflowYaml", "workflowEditorUrl", "wheelgapVersion", "directOnly",
       `${nc[0]}\n${rv[0]}\n${rn[0]}\n${countedSrc[0]}\n${shareSrc[0]}\nreturn { renderVerdict, renderNext };`,
     )(
       element, state, () => ({}), checkLogic.headline, checkLogic.verdictText, checkLogic.nextSection, checkLogic.nextSteps, checkLogic.sortPythons,
       checkLogic.missedText, checkLogic.cliCommand, checkLogic.badgeMarkdown, checkLogic.pickLockfile, checkLogic.autoPick,
       checkLogic.privatePyprojectReason, checkLogic.privateText, checkLogic.shareText,
       (button, text) => { button.copiedText = text; }, { href: "https://wheelgap.github.io/tracker/check/?repo=o/r" },
-      checkLogic.targetOutsideLock, checkLogic.environmentsText, checkLogic.workflowYaml, "9.8.7", checkLogic.directOnly,
+      checkLogic.targetOutsideLock, checkLogic.environmentsText, checkLogic.workflowYaml, checkLogic.workflowEditorUrl, "9.8.7", checkLogic.directOnly,
     );
     fns.renderVerdict();
     fns.renderNext();
