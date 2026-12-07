@@ -641,6 +641,32 @@ def read_gap_wheels(path: Path | None, status_path: Path | None = None) -> dict[
     return wheels
 
 
+def load_python315_blockers(path: Path) -> dict[str, list[dict]]:
+    """Map each package that really blocks a project in the Python 3.15 data to the projects it blocks, most-starred
+    first. A blocker with `fixed_in` is left out: a newer release of it has the wheel and the project's pin is what's
+    in the way, so its page shouldn't say the package blocks anything. A missing file, an unreadable one, or one that
+    fails build_python315_page.check() reads as no blockers, so the package pages still build."""
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    if __package__:  # imported as scripts.build_pages (the tests)
+        from . import build_python315_page
+    else:  # run as python scripts/build_pages.py
+        import build_python315_page
+    if build_python315_page.check(data):
+        return {}
+    blockers: dict[str, list[dict]] = {}
+    for project in data["projects"]:
+        if False not in project["py315"].values():  # installs from wheels on every target checked
+            continue
+        for name in {canonical(b["package"]) for b in project["blockers"] if b["fixed_in"] is None}:
+            blockers.setdefault(name, []).append(project)
+    for projects in blockers.values():
+        projects.sort(key=lambda project: project["stars"], reverse=True)
+    return blockers
+
+
 def format_target(label: str) -> str:
     """'3.14 win-arm64' -> 'Windows ARM64, Python 3.14' (a coverage.json target label)."""
     python, platform = label.split(" ", 1)
@@ -700,6 +726,7 @@ def page(
     page_names: set[str] | None = None,
     gap_wheels: dict[tuple[str, str, str], str] | None = None,
     dropped: list[int] | None = None,
+    python315_blockers: dict[str, list[dict]] | None = None,
 ) -> str:
     """The package's page. notes are its notes from notes/ (stale ones are left out here);
     note_file says whether notes/<name>.toml exists, so "Add a note" opens the editor instead.
@@ -708,7 +735,9 @@ def page(
     build_badges writes badge/<name>-tree.json, so the page shows its snippet too.
     builds holds the package's build lab results; changes is its entry from changes_by_package.
     gap_wheels maps (canonical name, version, target) to each available wheel's status (read_gap_wheels).
-    dropped, when given, collects how many malformed `way_out` and `install` entries the page left out."""
+    dropped, when given, collects how many malformed `way_out` and `install` entries the page left out.
+    python315_blockers maps each package that really blocks a project on Python 3.15 (no release with the wheel) to
+    the projects it blocks, most-starred first (load_python315_blockers)."""
     found = found or {}
     bundled = pyodide_locks.bundled(package, scan["targets"], found)
     way_out, bad = clean_way_out(package.get("way_out", {}))
@@ -785,6 +814,20 @@ def page(
     campaign_line = (
         f'      <p class="sub">Campaigns: {" · ".join(campaign_links)}.</p>\n' if campaign_links else ""
     )
+    python315_line = ""
+    if python315_blockers:
+        blocked = python315_blockers.get(canonical(name), [])
+        if blocked:
+            links = [
+                f'<a href="../../python-3.15/p/{e(project["repo"], quote=True)}/">{e(project["name"])}</a>'
+                for project in blocked[:5]
+            ]
+            if len(blocked) > 5:
+                links.append(f"{len(blocked) - 5} more")
+            python315_line = (
+                f'\n    <p class="sub">On <a href="../../python-3.15/">Python 3.15</a> it blocks '
+                f"{len(blocked)} of GitHub's most-starred Python projects: {join_names(links)}.</p>"
+            )
     slug = quote(canonical(name), safe="")
     badge_md = (
         f"[![wheels](https://img.shields.io/endpoint?url={BASE_URL}badge/{slug}.json)]"
@@ -892,7 +935,7 @@ def page(
 {build_campaigns.site_header("../../")}
   <header class="wrap" id="page_content">
     <h1>{e(heading)}</h1>
-    <p>{e(summary)}</p>
+    <p>{e(summary)}</p>{python315_line}
     <p class="meta">From the wheelgap {e(str(scan["wheelgap"]))} scan of {e(str(scan["generated"])[:10])}.</p>
 {answer}  </header>
   <main class="wrap">
@@ -941,6 +984,7 @@ def build(
     notes = check_notes.load(notes_dir, scan) if notes_dir is not None else {}
     lab = build_lookup.lab_results(builds_path)
     gap_wheels = read_gap_wheels(gap_wheels_path, gap_status_path)
+    python315_blockers = load_python315_blockers(coverage_path.parent / "python-3.15-projects.json")
     python = newest_non_free_threaded(scan["targets"])
     found = pyodide_locks.releases(scan, root)
     changes_path = changes_path or coverage_path.parent / "changes.json"
@@ -1004,6 +1048,7 @@ def build(
             page_names=seen,
             gap_wheels=gap_wheels,
             dropped=dropped,
+            python315_blockers=python315_blockers,
         )
         (out / "index.html").write_text(text, encoding="utf-8")
     if dropped:
