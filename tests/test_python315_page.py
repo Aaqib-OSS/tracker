@@ -743,3 +743,113 @@ def test_a_blocked_card_with_room_says_where_gap_wheels_get_it_installing():
     assert easyocr["lines"][1] == "Installs today on Linux with wheelgap's gap wheels"  # with_gap_wheels: linux-x86_64
     docling = page_mod.project_card(data, by_repo(data, "docling-project/docling"), ranks)
     assert docling["lines"][1] == "1 of them has a Python 3.15 wheel in a newer release"  # no room: line 2 is taken
+
+
+# data/python-3.15-upstream.json: the waiting packages' upstream issues, linked from the page (#314).
+UPSTREAM_DATA = ROOT / "data" / "python-3.15-upstream.json"
+
+
+def upstream_entry(upstream="owner/repo#1", url="https://github.com/owner/repo/issues/1", state="open", checked="2026-12-07"):
+    return {"upstream": upstream, "url": url, "state": state, "checked": checked}
+
+
+# The packages #314 asked about: each is linked or confirmed to have no upstream issue about 3.15 wheels.
+ISSUE_314 = {"onnxruntime", "h5py", "ray", "tensorflow", "fastuuid", "pyclipper", "dukpy", "quadrants", "outlines-core",
+             "windows-curses"}  # fmt: skip
+
+
+def test_the_committed_upstream_file_passes_its_check():
+    upstream = json.loads(UPSTREAM_DATA.read_text(encoding="utf-8"))
+    assert page_mod.check_upstream(upstream) == []
+    linked, none_found = set(upstream["packages"]), set(upstream["none_found"])
+    assert not linked & none_found
+    assert ISSUE_314 <= linked | none_found, f"neither linked nor confirmed: {sorted(ISSUE_314 - linked - none_found)}"
+    # And nothing listed that the page no longer waits on (a release with the wheel, or a project that now installs).
+    data = json.loads(DATA.read_text(encoding="utf-8"))
+    waiting = {b["package"] for p in data["projects"] if False in p["py315"].values() for b in p["blockers"] if b["fixed_in"] is None}
+    assert linked | none_found <= waiting, f"no longer waiting: {sorted((linked | none_found) - waiting)}"
+
+
+@pytest.mark.parametrize(
+    ("change", "problem"),
+    [
+        (lambda e: e.update(url="https://github.com/login?return_to=/owner/repo/issues/1"), "url isn't https://github.com/"),
+        (lambda e: e.update(url="https://example.com/owner/repo/issues/1"), "url isn't https://github.com/"),
+        (lambda e: e.update(url="javascript:alert(1)"), "url isn't https://github.com/"),
+        (lambda e: e.update(url="https://github.com/owner/repo/issues/1#x"), "url isn't https://github.com/"),
+        (lambda e: e.update(url="https://github.com/owner/repo/discussions/1"), "url isn't https://github.com/"),
+        (lambda e: e.update(url="https://github.com/other/repo/issues/1"), "isn't the issue or pull request upstream names"),
+        (lambda e: e.update(url="https://github.com/owner/repo/pull/2"), "isn't the issue or pull request upstream names"),
+        (lambda e: e.update(upstream="owner/repo"), "upstream isn't an OWNER/NAME#number"),
+        (lambda e: e.update(upstream="../x#1"), "upstream isn't an OWNER/NAME#number"),
+        (lambda e: e.update(upstream="<b>/x#1"), "upstream isn't an OWNER/NAME#number"),
+        (lambda e: e.update(state="merged"), "state isn't open or closed"),
+        (lambda e: e.update(checked="7 Dec"), "checked isn't a YYYY-MM-DD date"),
+    ],
+)  # fmt: skip
+def test_check_upstream_refuses_other_links(change, problem):
+    entry = upstream_entry()
+    change(entry)
+    problems = page_mod.check_upstream({"schema": 1, "generated": "2026-12-07", "packages": {"x": entry}, "none_found": []})
+    assert any(problem in p for p in problems), problems
+
+
+def test_check_upstream_takes_an_issue_or_a_pull_request_in_any_case():
+    for url in ("https://github.com/owner/repo/issues/1", "https://github.com/owner/repo/pull/1",
+                "https://github.com/Owner/Repo/issues/1"):  # fmt: skip
+        doc = {"schema": 1, "generated": "2026-12-07", "packages": {"x": upstream_entry(url=url)}, "none_found": []}
+        assert page_mod.check_upstream(doc) == [], url
+
+
+def test_the_page_links_the_waiting_packages_upstream_issues():
+    data = sample()
+    page_mod.UPSTREAM = {"onnxruntime": upstream_entry(url="https://github.com/microsoft/onnxruntime/issues/33271")}
+    try:
+        out = page_mod.page(data)
+        blocked = out.split('id="caption-blocked"')[1].split("</table>")[0]
+        row = blocked.split(">onnx/user-a<")[1].split("</tr>")[0]
+        assert (
+            'Waiting on onnxruntime: no Python 3.15 wheel yet '
+            '(<a href="https://github.com/microsoft/onnxruntime/issues/33271">upstream: owner/repo#1</a>)' in row
+        )
+        # A blocker with a release that has the wheel stays a pin, not a wait, so no link.
+        row = blocked.split(">pin/pandas<")[1].split("</tr>")[0]
+        assert "upstream:" not in row
+        packages = out.split('id="caption-packages"')[1].split("</table>")[0]
+        assert packages.count("upstream: owner/repo#1") == 1
+        assert "No: waiting on its maintainers (<a href=" in packages
+        project = page_mod.project_page(data, by_repo(data, "onnx/user-a"))
+        assert project.count("upstream: owner/repo#1") == 1
+    finally:
+        page_mod.UPSTREAM = {}
+
+
+@pytest.mark.parametrize("content", ["not json", json.dumps({"packages": {"onnxruntime": 3}})])
+def test_a_bad_upstream_file_warns_and_the_page_builds_without_links(tmp_path, capsys, content):
+    path = tmp_path / "python-3.15-projects.json"
+    path.write_text(json.dumps(sample()), encoding="utf-8")
+    (tmp_path / "python-3.15-upstream.json").write_text(content, encoding="utf-8")
+    try:
+        out = page_mod.build(path, tmp_path / "site").read_text(encoding="utf-8")
+    finally:
+        page_mod.UPSTREAM = {}
+    assert "upstream:" not in out and "Waiting on onnxruntime: no Python 3.15 wheel yet" in out
+    err = capsys.readouterr().err
+    assert err.startswith("::warning::build_python315_page:") and "no upstream links" in err
+
+
+def test_the_build_loads_the_upstream_file_and_links_without_it_changes_nothing(tmp_path):
+    path = tmp_path / "python-3.15-projects.json"
+    path.write_text(json.dumps(sample()), encoding="utf-8")
+    (tmp_path / "python-3.15-upstream.json").write_text(
+        json.dumps({"schema": 1, "generated": "2026-12-07", "none_found": [],
+                    "packages": {"onnxruntime": upstream_entry()}}), encoding="utf-8")
+    out = page_mod.build(path, tmp_path / "site").read_text(encoding="utf-8")
+    assert "upstream: owner/repo#1" in out
+    page_mod.UPSTREAM = {}
+    try:  # without the file the page builds exactly as before
+        (tmp_path / "python-3.15-upstream.json").unlink()
+        out = page_mod.build(path, tmp_path / "site").read_text(encoding="utf-8")
+        assert "upstream:" not in out
+    finally:
+        page_mod.UPSTREAM = {}
