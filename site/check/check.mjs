@@ -7,6 +7,7 @@ import {
   fixFor, rowsFor, headline, cliCommand, packageCliCommand, fixPrompt, verdictText, armVerdictText, shareText, nextSteps, validRef, labVerdict, labFor, canonicalName, gapWheelFor,
   gapWheelTitle, gapWheelsNote, gapWheelFixText, withoutUnreadable, unreadableReason, privatePyprojectReason, tileText, missedText, privateText, badgeMarkdown, fixLinks,
   notCheckedTail, targetOutsideLock, environmentsText, nextSection, workflowYaml, NESTED_DEPTH,
+  NEWEST_PYTHON, CARD, NAVY, AMBER, pythonCard, cardAlt, cardLayout, cardFilename, postTexts, postLinks, shareUrls, directOnly,
 } from "./check-logic.mjs";
 
 const $ = (id) => document.getElementById(id);
@@ -25,7 +26,8 @@ const SHOWN = 60;
 const LAB_SHORT = { works: "builds ✓", gil: "builds, GIL on", pure: "builds, pure Python", unsupported: "unsupported here", partial: "no compiled part", broken: "builds, won't load", fails: "won't build", slow: "too slow" };
 const LAB_LOOKUPS = 120;
 
-// The tracker's build lab results for the gap rows' packages, from its own per-package files (same origin). Only rows
+// The tracker's build lab results (and PyPI download ranks, for the share card) for the gap rows' packages, from its own
+// per-package files (same origin). Only rows
 // the driver marked as PyPI packages (`lookup`): a private index's package name never leaves the browser, here too.
 async function loadLab(result) {
   const names = [...new Set(result.rows.filter((r) => r.gaps.length && r.lookup).map((r) => canonicalName(r.name)))]
@@ -39,7 +41,7 @@ async function loadLab(result) {
         const r = await fetch(new URL(`../data/packages/${n}.json`, location.href));
         if (r.ok) {
           const doc = await r.json();
-          state.lab[n] = { ok: true, builds: doc.builds ?? [], issues_url: doc.issues_url ?? null };
+          state.lab[n] = { ok: true, builds: doc.builds ?? [], issues_url: doc.issues_url ?? null, rank: Number.isInteger(doc.rank) ? doc.rank : null };
         } else {
           state.lab[n] = { ok: false, builds: [], issues_url: null };
         }
@@ -49,7 +51,10 @@ async function loadLab(result) {
     }
   };
   await Promise.all(Array.from({ length: 6 }, lane));
-  if (state.result === result) renderTable();
+  if (state.result === result) {
+    renderTable();
+    if (typeof renderShareCard === "function") renderShareCard(); // the share card names the best-known blockers first
+  }
 }
 const FIX_TEXT = {
   all: (f) => `→ ${f.text}`,
@@ -173,6 +178,7 @@ function onWorkerMessage({ data }) {
     state.fixes = data.fixes;
     state.fixesDone = true;
     renderTable();
+    if (typeof renderShareCard === "function") renderShareCard(); // its "newer release" line and the post's verb
   }
 }
 
@@ -419,6 +425,7 @@ function hideResultSections(hidden, keepSetup = false) {
     $("workflow").hidden = true;
     $("workflow-yaml").textContent = "";
     $("verdict").closest("section").classList.remove("clean");
+    $("py-card").hidden = true;
   }
   for (const id of ["targets-title", "gaps-title", "next-title"]) $(id).closest("section").hidden = hidden;
   $("setup-title").closest("section").hidden = hidden && !keepSetup;
@@ -428,6 +435,7 @@ function hideResultSections(hidden, keepSetup = false) {
 function render() {
   hideResultSections(false);
   renderVerdict();
+  if (typeof renderShareCard === "function") renderShareCard();
   renderSetup();
   // No package checked: hide empty bars, unless the targets' ? marks need to explain undecidable environments.
   if (state.result.packages === 0 && !Object.keys(state.result.unknown_environments || {}).length) return hideResultSections(true, true);
@@ -500,8 +508,7 @@ function renderVerdict() {
   if (skipped.length) {
     alerts.push(el("p", { class: "alert", text: `Not checked, since they aren't from PyPI (the project itself, or path, Git and workspace packages): ${some(skipped)}.` }));
   }
-  const base = r.lockfile.split("/").pop();
-  if (!privateReason && r.looked_up && (base === "pyproject.toml" || base.startsWith("requirements"))) {
+  if (!privateReason && directOnly(r)) {
     alerts.push(el("p", { class: "alert", text: `${r.lockfile} is checked for its direct requirements, as uvx wheelgap ${r.lockfile} does; uvx wheelgap --deps ${r.lockfile} on the command line checks the whole dependency tree.` }));
   }
   $("alerts").replaceChildren(...alerts);
@@ -722,6 +729,141 @@ function renderNext() {
   }
   $("caveats").replaceChildren(...caveats.map((c) => el("li", { text: c })));
 }
+
+// The share card (pythonCard()): drawn on a canvas in the site's link-preview look (scripts/share_cards.py), with the
+// system's own fonts, since the page loads none. Every text on it is drawn with fillText, never put in the page as HTML.
+const CARD_FONTS = {
+  bold: "bold {size}px system-ui, -apple-system, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+  regular: "{size}px system-ui, -apple-system, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+  mono: "{size}px ui-monospace, \"SF Mono\", SFMono-Regular, Menlo, Consolas, \"Liberation Mono\", monospace",
+  "mono-bold": "bold {size}px ui-monospace, \"SF Mono\", SFMono-Regular, Menlo, Consolas, \"Liberation Mono\", monospace",
+};
+// site/favicon.svg's wheel and gap, in its 64-unit box.
+const LOGO_WHEEL = "M56.72,18.85 A28,28 0 1 1 45.15,7.28 L39.98,16.99 A17,17 0 1 0 47.01,24.02 Z";
+const LOGO_GAP = "M50.86,6.99 A28,28 0 0 1 58.41,14.54 L49.29,20.69 A17,17 0 0 0 44.71,16.11 Z";
+
+const cardFont = (kind, size) => CARD_FONTS[kind].replace("{size}", size);
+// A text's width on the card, in the fonts it's drawn with: how many blockers fit on its first line, and the layout.
+let measuring = null;
+function cardMeasure(text, kind, size) {
+  measuring ??= document.createElement("canvas").getContext("2d");
+  measuring.font = cardFont(kind, size);
+  return measuring.measureText(text).width;
+}
+
+function drawCard(card) {
+  const canvas = document.createElement("canvas");
+  canvas.width = CARD.width;
+  canvas.height = CARD.height;
+  const ctx = canvas.getContext("2d");
+  for (const op of cardLayout(card, cardMeasure)) {
+    if (op.type === "rect") {
+      ctx.fillStyle = op.colour;
+      ctx.fillRect(op.x, op.y, op.w, op.h);
+    } else if (op.type === "logo") {
+      ctx.save();
+      ctx.translate(op.x, op.y);
+      ctx.scale(op.size / 64, op.size / 64);
+      ctx.fillStyle = NAVY;
+      ctx.fill(new Path2D(LOGO_WHEEL));
+      ctx.beginPath();
+      ctx.arc(32, 32, 6, 0, 2 * Math.PI);
+      ctx.fill();
+      ctx.fillStyle = AMBER;
+      ctx.fill(new Path2D(LOGO_GAP));
+      ctx.restore();
+    } else {
+      ctx.font = cardFont(op.kind, op.size);
+      ctx.fillStyle = op.colour;
+      ctx.textBaseline = op.baseline;
+      ctx.textAlign = "left";
+      ctx.fillText(op.text, op.x, op.y);
+    }
+  }
+  return canvas;
+}
+
+// The card on the page: {key, blob (a promise of the PNG), share (navigator.share's data, once the PNG is made)}.
+// It's drawn again only when what it says, or the link its posts carry, changes.
+let shareCard = null;
+let cardDownloadUrl = null;
+const canCopyImage = () => typeof ClipboardItem === "function" && typeof navigator.clipboard?.write === "function"
+  && (typeof ClipboardItem.supports !== "function" || ClipboardItem.supports("image/png"));
+
+function renderShareCard() {
+  const r = state.result;
+  if (!r) return;
+  const repoName = `${state.repo.owner}/${state.repo.name}`;
+  // PyPI download ranks from the tracker's package files loadLab() already fetched (none for a private index's names).
+  const ranks = Object.fromEntries(Object.entries(state.lab || {}).filter(([, p]) => Number.isInteger(p.rank)).map(([n, p]) => [n, p.rank]));
+  const card = pythonCard(r, repoName, state.fixes, cardMeasure, ranks);
+  const drawn = card.kind === "blocked" || card.kind === "ready";
+  $("py-card").hidden = false;
+  $("py-card-title").textContent = `On Python ${card.python}`;
+  $("py-card-body").hidden = !drawn;
+  $("card-check").hidden = card.kind !== "unchecked";
+  $("card-check").textContent = `Check it on Python ${card.python}`;
+  $("py-card-note").textContent = card.kind === "unchecked"
+    ? `This check didn't include Python ${card.python}. Add it to see whether ${repoName} installs from wheels there, and get a card to share.`
+    : drawn ? `${card.checked ? `${card.checked}. ` : ""}Share it: each post links to this check, run again on the same Pythons and platforms.` : card.note;
+  if (!drawn) return;
+  // As the badge's link: lock= only when the file isn't the one a visit with the repo alone would check.
+  const defaultLock = state.plan ? autoPick(state.plan.lockfiles.filter((l) => !l.added), null, state.pickContext ?? {}).lock?.path ?? null : null;
+  const posts = postTexts(card, shareUrls(state.repo, r, defaultLock));
+  const links = postLinks(posts);
+  $("card-x").href = links.x;
+  $("card-bluesky").href = links.bluesky;
+  $("card-copy").hidden = !canCopyImage();
+  const key = JSON.stringify([card, posts]);
+  if (shareCard?.key === key) return;
+  const canvas = drawCard(card);
+  $("py-card-img").src = canvas.toDataURL("image/png"); // the page's CSP allows data: images, not blob: ones
+  $("py-card-img").alt = cardAlt(card);
+  const name = cardFilename(state.repo, card.python);
+  const blob = new Promise((resolve, reject) => canvas.toBlob((b) => (b ? resolve(b) : reject(new Error("no PNG"))), "image/png"));
+  blob.catch(() => {}); // said when a button needs it
+  shareCard = { key, blob, share: null };
+  $("card-download").hidden = true;
+  $("card-share").hidden = true;
+  blob.then((png) => {
+    if (shareCard?.key !== key) return;
+    if (cardDownloadUrl) URL.revokeObjectURL(cardDownloadUrl);
+    cardDownloadUrl = URL.createObjectURL(png);
+    $("card-download").href = cardDownloadUrl;
+    $("card-download").download = name;
+    $("card-download").hidden = false;
+    // Phones: the system share sheet, with the image itself. Only where it can take a file.
+    const files = [new File([png], name, { type: "image/png" })];
+    if (typeof navigator.canShare === "function" && navigator.canShare({ files })) {
+      const withText = { files, text: `${posts.bluesky.text} ${posts.bluesky.url}` }; // the link in the text, as on Bluesky
+      shareCard.share = navigator.canShare(withText) ? withText : { files };
+      $("card-share").hidden = false;
+    }
+  }, () => {});
+}
+
+$("card-check").onclick = () => { state.pythons = sortPythons([...state.pythons, NEWEST_PYTHON]); runCheck(); };
+$("card-copy").onclick = async (e) => {
+  const button = e.currentTarget;
+  try {
+    // A promise in the ClipboardItem, made in the click: Safari refuses one created after an await.
+    await navigator.clipboard.write([new ClipboardItem({ "image/png": shareCard.blob })]);
+    const old = button.textContent;
+    button.textContent = "Image copied";
+    button.classList.add("done");
+    status("Card image copied."); // said in the live status too: a screen reader doesn't read the button's new text
+    setTimeout(() => { button.textContent = old; button.classList.remove("done"); }, 1800);
+  } catch {
+    status("Couldn't copy the image: your browser blocked the clipboard. Download it instead.", true);
+  }
+};
+$("card-share").onclick = async () => {
+  try {
+    await navigator.share(shareCard.share);
+  } catch (error) {
+    if (error?.name !== "AbortError") status("Couldn't share the image. Download it instead.", true);
+  }
+};
 
 async function copy(button, text, done) {
   try {

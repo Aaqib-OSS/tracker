@@ -683,6 +683,35 @@ test("build lab results are fetched only for gap rows the driver marked as PyPI 
   assert.deepEqual(Object.keys(state.lab), ["fast-lib"]);
 });
 
+test("the package files loadLab() already fetches give the share card its ranks, and the card is redrawn with them", async () => {
+  const source = read("check.mjs").match(/^async function loadLab\(.*?^}$/ms)[0];
+  const urls = [];
+  const docs = { "fast-lib": { builds: [], rank: 12 }, odd: { builds: [], rank: "7" } };
+  const fetch = async (url) => {
+    urls.push(String(url));
+    const name = String(url).split("/").pop().replace(".json", "");
+    return name in docs ? { ok: true, json: async () => docs[name] } : { ok: false };
+  };
+  const calls = [];
+  const result = { rows: [
+    { name: "Fast_Lib", version: "2.0", gaps: ["3.15 win-amd64"], lookup: true },
+    { name: "odd", version: "1.0", gaps: ["3.15 win-amd64"], lookup: true },
+    { name: "gone", version: "1.0", gaps: ["3.15 win-amd64"], lookup: true },
+  ] };
+  const state = { lab: {}, result };
+  const loadLab = new Function("state", "fetch", "canonicalName", "LAB_LOOKUPS", "location", "renderTable", "renderShareCard", `${source}; return loadLab;`)(
+    state, fetch, checkLogic.canonicalName, 120, { href: "https://wheelgap.github.io/tracker/check/" },
+    () => calls.push("table"), () => calls.push("card"),
+  );
+  await loadLab(result);
+  assert.equal(urls.length, 3); // no request of its own: the same files as the build lab results
+  assert.deepEqual([state.lab["fast-lib"].rank, state.lab.odd.rank, state.lab.gone.rank ?? null], [12, null, null]);
+  assert.deepEqual(calls, ["table", "card"]);
+  // renderShareCard() hands pythonCard() the ranks it has, keyed by canonical name.
+  const render = read("check.mjs").match(/^function renderShareCard\(\) \{.*?^}$/ms)[0];
+  assert.match(render, /pythonCard\(r, repoName, state\.fixes, cardMeasure, ranks\)/);
+});
+
 test("the badge is a small static image on the page's own origin, offered as Markdown under the copy buttons", () => {
   const svg = read("badge.svg");
   assert.ok(Buffer.byteLength(svg) < 1500, "around 1 KB");
@@ -897,14 +926,14 @@ test("a clean verdict offers the README badge in the verdict card and hides it f
     };
     const fns = new Function(
       "$", "state", "el", "headline", "verdictText", "nextSection", "nextSteps", "sortPythons", "missedText", "cliCommand", "badgeMarkdown",
-      "pickLockfile", "autoPick", "privatePyprojectReason", "privateText", "shareText", "copy", "location", "targetOutsideLock", "environmentsText", "workflowYaml", "wheelgapVersion",
+      "pickLockfile", "autoPick", "privatePyprojectReason", "privateText", "shareText", "copy", "location", "targetOutsideLock", "environmentsText", "workflowYaml", "wheelgapVersion", "directOnly",
       `${nc[0]}\n${rv[0]}\n${rn[0]}\n${countedSrc[0]}\n${shareSrc[0]}\nreturn { renderVerdict, renderNext };`,
     )(
       element, state, () => ({}), checkLogic.headline, checkLogic.verdictText, checkLogic.nextSection, checkLogic.nextSteps, checkLogic.sortPythons,
       checkLogic.missedText, checkLogic.cliCommand, checkLogic.badgeMarkdown, checkLogic.pickLockfile, checkLogic.autoPick,
       checkLogic.privatePyprojectReason, checkLogic.privateText, checkLogic.shareText,
       (button, text) => { button.copiedText = text; }, { href: "https://wheelgap.github.io/tracker/check/?repo=o/r" },
-      checkLogic.targetOutsideLock, checkLogic.environmentsText, checkLogic.workflowYaml, "9.8.7",
+      checkLogic.targetOutsideLock, checkLogic.environmentsText, checkLogic.workflowYaml, "9.8.7", checkLogic.directOnly,
     );
     fns.renderVerdict();
     fns.renderNext();
@@ -1305,11 +1334,11 @@ test("a platform page's preset adds its targets to the repo's own, and a result 
     },
   };
   new Function(
-    "$", "state", "el", "headline", "verdictText", "armVerdictText", "environmentsText", "nextSteps", "sortPythons", "missedText", "privatePyprojectReason", "privateText", "cliCommand",
+    "$", "state", "el", "headline", "verdictText", "armVerdictText", "environmentsText", "nextSteps", "sortPythons", "missedText", "privatePyprojectReason", "privateText", "cliCommand", "directOnly",
     `${ncMatch[0]}\n${rvMatch[0]}\nrenderVerdict();`,
   )(
     elStub, armState, () => ({}), checkLogic.headline, checkLogic.verdictText, checkLogic.armVerdictText, checkLogic.environmentsText, checkLogic.nextSteps,
-    checkLogic.sortPythons, checkLogic.missedText, checkLogic.privatePyprojectReason, checkLogic.privateText, checkLogic.cliCommand,
+    checkLogic.sortPythons, checkLogic.missedText, checkLogic.privatePyprojectReason, checkLogic.privateText, checkLogic.cliCommand, checkLogic.directOnly,
   );
   assert.equal(elStub("verdict").textContent, "4 of 6 packages install on ARM as-is; these 2 would build from source or fail");
 });
@@ -1897,11 +1926,11 @@ test("renderVerdict alerts on public extra indexes and avoids --index-url advice
     };
     const renderVerdict = new Function(
       "$", "state", "el", "headline", "verdictText", "nextSteps", "sortPythons", "missedText", "privatePyprojectReason",
-      "privateText", "cliCommand", "runCheck", "environmentsText", `${nc[0]}\n${rv[0]}; return renderVerdict;`,
+      "privateText", "cliCommand", "runCheck", "environmentsText", "directOnly", `${nc[0]}\n${rv[0]}; return renderVerdict;`,
     )(
       element, state, el, checkLogic.headline, checkLogic.verdictText, checkLogic.nextSteps,
       checkLogic.sortPythons, checkLogic.missedText, checkLogic.privatePyprojectReason, checkLogic.privateText,
-      checkLogic.cliCommand, () => {}, checkLogic.environmentsText,
+      checkLogic.cliCommand, () => {}, checkLogic.environmentsText, checkLogic.directOnly,
     );
     renderVerdict();
     return element("alerts").children.map((c) => c.attrs.text);
@@ -2173,4 +2202,224 @@ test("Python only starts when the visitor is about to check: the box's first foc
   assert.deepEqual(shown, ["Starting Python…"]);
   assert.equal(typeof first.onmessage, "function");
   assert.equal(typeof first.onerror, "function");
+});
+
+// The Python 3.15 share card under the verdict (check.mjs's renderShareCard() and its buttons).
+test("the share card's section sits right under the verdict, with named buttons and links and an alt text slot", () => {
+  const html = read("index.html");
+  const out = html.slice(html.indexOf('<main class="wrap" id="out" hidden>'), html.indexOf("</main>"));
+  const section = out.match(/<section aria-labelledby="py-card-title" class="py-card" id="py-card" hidden>(.*?)<\/section>/s);
+  assert.ok(section, "the section is in the result, hidden until a result is shown");
+  assert.ok(out.indexOf('class="verdict-card"') < out.indexOf('id="py-card"'), "after the verdict");
+  assert.ok(out.indexOf('id="py-card"') < out.indexOf('aria-labelledby="setup-title"'), "before the targets");
+  assert.match(section[1], /<h2 id="py-card-title">[^<]+<\/h2>/);
+  assert.match(section[1], /<img class="py-card-img" id="py-card-img" alt="" width="1280" height="640">/);
+  // Each control's accessible name: its text, with any visually hidden part.
+  const names = Object.fromEntries([...section[1].matchAll(/<(button|a)\b[^>]*\bid="([^"]+)"[^>]*>(.*?)<\/\1>/g)].map((m) => [m[2], m[3].replace(/<[^>]+>/g, "")]));
+  assert.deepEqual(Object.keys(names).sort(), ["card-bluesky", "card-check", "card-copy", "card-download", "card-share", "card-x"]);
+  assert.equal(names["card-copy"], "Copy image");
+  assert.equal(names["card-download"], "Download image");
+  assert.equal(names["card-share"], "Share…");
+  // The two links open in a new tab, and say so to a screen reader.
+  assert.equal(names["card-x"], "Post on X (opens in a new tab)");
+  assert.equal(names["card-bluesky"], "Post on Bluesky (opens in a new tab)");
+  assert.match(section[1], /Post on X<span class="visually-hidden"> \(opens in a new tab\)<\/span><\/a>/);
+  for (const m of section[1].matchAll(/<a\b[^>]*target="_blank"[^>]*>/g)) assert.match(m[0], /rel="noopener"/);
+  // Still only the one module script: no inline script, no external one.
+  assert.deepEqual([...html.matchAll(/<script\b[^>]*>/g)].map((m) => m[0]), ['<script type="module" src="check.mjs">']);
+  // The CSP allows data: images (the preview), not blob: ones.
+  assert.match(html, /img-src 'self' data:;/);
+});
+
+function shareCardPage({ result, fixes = null, clipboard = true, canShare = null, pythons = ["3.14", "3.15"], lockfiles = [{ path: "uv.lock" }] } = {}) {
+  const source = read("check.mjs");
+  const render = source.match(/^function renderShareCard\(\) \{.*?^}$/ms)[0];
+  const canCopy = source.match(/^const canCopyImage = [\s\S]*?\);$/m)[0];
+  const handlers = ["card-check", "card-copy", "card-share"].map((id) => source.match(new RegExp(`^\\$\\("${id}"\\)\\.onclick = [\\s\\S]*?^};$`, "m"))[0]);
+  const ids = new Set([...read("index.html").matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]));
+  const made = new Map();
+  const $ = (id) => {
+    assert.ok(ids.has(id), `${id} exists in the page`);
+    if (!made.has(id)) made.set(id, {
+      hidden: true, textContent: "", href: "", src: "", alt: "", download: "", classList: { add() {}, remove() {} },
+      set innerHTML(value) { assert.fail("the share card's texts must go in as text"); },
+    });
+    return made.get(id);
+  };
+  const calls = [];
+  const state = { repo: { owner: "o", name: "r", ref: null }, result, fixes, pythons, platforms: ["linux-x86_64"], plan: { lockfiles }, pickContext: {} };
+  const drawn = [];
+  const drawCard = (card) => {
+    drawn.push(card);
+    return { toDataURL: () => "data:image/png;base64,AAAA", toBlob: (done) => done(new Blob(["png"], { type: "image/png" })) };
+  };
+  const navigator = {
+    clipboard: clipboard ? { write: async (items) => calls.push(["clipboard", items]) } : {},
+    ...(canShare ? { canShare, share: async (data) => calls.push(["share", data]) } : {}),
+  };
+  const ClipboardItem = clipboard ? class { constructor(items) { this.items = items; } } : undefined;
+  const URL = { createObjectURL: () => "blob:card", revokeObjectURL: () => {} };
+  const page = new Function(
+    "$", "state", "drawCard", "navigator", "ClipboardItem", "URL", "status", "runCheck", "sortPythons", "NEWEST_PYTHON",
+    "pythonCard", "cardAlt", "cardFilename", "postTexts", "postLinks", "shareUrls", "setTimeout", "cardMeasure", "autoPick",
+    `let shareCard = null; let cardDownloadUrl = null;\n${canCopy}\n${render}\n${handlers.join("\n")}\nreturn renderShareCard;`,
+  )(
+    $, state, drawCard, navigator, ClipboardItem, URL, (text, error) => calls.push(["status", text, error]),
+    () => calls.push(["runCheck", [...state.pythons]]), checkLogic.sortPythons, checkLogic.NEWEST_PYTHON, checkLogic.pythonCard,
+    checkLogic.cardAlt, checkLogic.cardFilename, checkLogic.postTexts, checkLogic.postLinks, checkLogic.shareUrls, () => {},
+    (text) => text.length * 18, // the canvas's measureText, stood in
+    checkLogic.autoPick,
+  );
+  return { renderShareCard: page, $, state, calls, drawn };
+}
+
+const cardTargets = (pythons) => pythons.flatMap((python) => ["linux-x86_64", "win-amd64"].map((platform) => ({ label: `${python} ${platform}`, python, platform })));
+const cardBase = (pythons, rows = []) => ({
+  lockfile: "uv.lock", packages: 4, targets: cardTargets(pythons), outside_lock: [], outside_environments: [], unknown_environments: {},
+  rows, skipped: [], skipped_kinds: [], private: [], extra_indexes: [], looked_up: false,
+  per_target: Object.fromEntries(cardTargets(pythons).map((t) => [t.label, { wheel: 4, source: 0, missing: 0, unknown: 0 }])),
+});
+
+test("a blocked result draws its card, says it in the alt text, and fills the post links", async () => {
+  const rows = [{ name: "numpy", version: "2.0", lookup: true, gaps: ["3.15 win-amd64"], unknown: [],
+    statuses: { "3.14 linux-x86_64": "wheel", "3.14 win-amd64": "wheel", "3.15 linux-x86_64": "wheel", "3.15 win-amd64": "source" } }];
+  const { renderShareCard, $, calls, drawn } = shareCardPage({ result: cardBase(["3.14", "3.15"], rows), canShare: () => true });
+  renderShareCard();
+  await new Promise((resolve) => setImmediate(resolve));
+  assert.equal($("py-card").hidden, false);
+  assert.equal($("py-card-body").hidden, false);
+  assert.equal($("card-check").hidden, true);
+  assert.equal(drawn.length, 1);
+  assert.equal(drawn[0].kind, "blocked");
+  assert.equal($("py-card-img").src, "data:image/png;base64,AAAA");
+  assert.equal($("py-card-img").alt, checkLogic.cardAlt(drawn[0]));
+  // It installs from wheels on Linux: the headline says where it can't.
+  assert.equal($("py-card-img").alt, "Python 3.15. o/r can't install from wheels on Python 3.15 on Windows x64. Blocked by numpy. wheelgap.github.io/tracker/check.");
+  // The platforms checked are on the page, beside the card.
+  assert.match($("py-card-note").textContent, /^Checked on Linux x86_64 and Windows x64\. Share it: /);
+  // uv.lock is the file a visit with the repo alone checks, so the link leaves lock= out, as the badge's does.
+  const url = "https://wheelgap.github.io/tracker/check/?repo=o/r&py=3.14,3.15&t=linux-x86_64,win-amd64";
+  assert.equal(new URL($("card-x").href).searchParams.get("url"), url);
+  const post = "o/r can't install from wheels on Python 3.15 on Windows x64 yet: blocked by numpy. Check yours:";
+  assert.equal(new URL($("card-x").href).searchParams.get("text"), post);
+  assert.equal(new URL($("card-bluesky").href).searchParams.get("text"), `${post} ${url}`);
+  assert.equal($("card-download").href, "blob:card");
+  assert.equal($("card-download").download, "wheelgap-o-r-python-3.15.png");
+  assert.equal($("card-download").hidden, false);
+  assert.equal($("card-copy").hidden, false);
+  assert.equal($("card-share").hidden, false);
+  // The same card isn't drawn again (a lab or table re-render); new fixes that change it are.
+  renderShareCard();
+  assert.equal(drawn.length, 1);
+  // Copy and share hand over the PNG itself.
+  await $("card-copy").onclick({ currentTarget: $("card-copy") });
+  assert.equal(calls[0][0], "clipboard");
+  assert.ok(calls[0][1][0].items["image/png"] instanceof Promise);
+  assert.equal($("card-copy").textContent, "Image copied");
+  assert.deepEqual(calls[1], ["status", "Card image copied.", undefined]); // the live status says it too
+  await $("card-share").onclick();
+  assert.equal(calls[2][0], "share");
+  assert.equal(calls[2][1].files[0].name, "wheelgap-o-r-python-3.15.png");
+  assert.equal(calls[2][1].files[0].type, "image/png");
+  assert.equal(calls[2][1].text, `${post} ${url}`);
+});
+
+test("the shared link keeps lock= when the file isn't the one the page picks by itself", () => {
+  const result = { ...cardBase(["3.15"]), lockfile: "backend/uv.lock" };
+  const page = shareCardPage({ result, lockfiles: [{ path: "uv.lock" }, { path: "backend/uv.lock" }] });
+  page.renderShareCard();
+  assert.equal(new URL(page.$("card-x").href).searchParams.get("url"),
+    "https://wheelgap.github.io/tracker/check/?repo=o/r&lock=backend/uv.lock&py=3.15&t=linux-x86_64,win-amd64");
+});
+
+test("the share card names the blockers the tracker ranks first", () => {
+  const statuses = (bad) => ({ "3.15 linux-x86_64": "wheel", "3.15 win-amd64": bad ? "source" : "wheel" });
+  const rows = ["alpha", "Torch"].map((name) => ({ name, version: "1", lookup: true, gaps: ["3.15 win-amd64"], unknown: [], statuses: statuses(true) }));
+  const page = shareCardPage({ result: cardBase(["3.15"], rows) });
+  page.renderShareCard();
+  assert.match(page.$("py-card-img").alt, /Blocked by alpha and Torch\./);
+  page.state.lab = { torch: { ok: true, builds: [], rank: 30 }, alpha: { ok: false, builds: [], rank: null } };
+  page.renderShareCard();
+  assert.match(page.$("py-card-img").alt, /Blocked by Torch and alpha\./);
+  assert.match(new URL(page.$("card-x").href).searchParams.get("text"), /: blocked by Torch and alpha\./);
+  assert.equal(page.drawn.length, 2);
+});
+
+test("without image clipboard or file sharing, those buttons stay hidden", async () => {
+  const { renderShareCard, $ } = shareCardPage({ result: cardBase(["3.15"]), clipboard: false, canShare: () => false });
+  renderShareCard();
+  await new Promise((resolve) => setImmediate(resolve));
+  assert.equal($("py-card-body").hidden, false); // a clean result: the ready card
+  assert.match($("py-card-img").alt, /installs from wheels on Python 3\.15/);
+  assert.equal($("card-copy").hidden, true);
+  assert.equal($("card-share").hidden, true);
+  assert.equal($("card-download").hidden, false);
+  const none = shareCardPage({ result: cardBase(["3.15"]) }); // no navigator.canShare at all (most desktops)
+  none.renderShareCard();
+  await new Promise((resolve) => setImmediate(resolve));
+  assert.equal(none.$("card-share").hidden, true);
+});
+
+test("without 3.15 in the check, the card section offers to add it; with no sure answer, it says why", () => {
+  const page = shareCardPage({ result: cardBase(["3.14"]), pythons: ["3.14"] });
+  page.renderShareCard();
+  assert.equal(page.$("py-card").hidden, false);
+  assert.equal(page.$("py-card-body").hidden, true);
+  assert.equal(page.$("card-check").hidden, false);
+  assert.equal(page.$("card-check").textContent, "Check it on Python 3.15");
+  assert.equal(page.drawn.length, 0);
+  page.$("card-check").onclick();
+  assert.deepEqual(page.calls, [["runCheck", ["3.14", "3.15"]]]);
+
+  const unknown = cardBase(["3.15"], [{ name: "mystery", version: "1", lookup: false, gaps: [], unknown: ["3.15 win-amd64"],
+    statuses: { "3.15 linux-x86_64": "wheel", "3.15 win-amd64": "unknown" } }]);
+  const none = shareCardPage({ result: unknown });
+  none.renderShareCard();
+  assert.equal(none.$("py-card-body").hidden, true);
+  assert.equal(none.$("card-check").hidden, true);
+  assert.match(none.$("py-card-note").textContent, /^No Python 3\.15 card: 1 package couldn't be checked on Python 3\.15/);
+  assert.equal(none.drawn.length, 0);
+});
+
+test("the card is drawn with the verdict and again when the fixes come in, and hidden with the result", () => {
+  const source = read("check.mjs");
+  const render = source.match(/^function render\(\) \{.*?^}$/ms)[0];
+  assert.match(render, /renderVerdict\(\);\n\s+if \(typeof renderShareCard === "function"\) renderShareCard\(\);/);
+  const message = source.match(/^function onWorkerMessage\(\{ data \}\) \{.*?^}$/ms)[0];
+  assert.match(message.slice(message.indexOf('data.type === "fixes"')), /renderShareCard\(\)/);
+  const hide = source.match(/^function hideResultSections\(.*?^}$/ms)[0];
+  assert.match(hide, /\$\("py-card"\)\.hidden = true;/);
+  // Untrusted names reach the card only through textContent, alt and fillText.
+  const card = source.slice(source.indexOf("const CARD_FONTS"), source.indexOf("async function copy("));
+  assert.doesNotMatch(card, /innerHTML|insertAdjacentHTML|outerHTML/);
+  assert.match(card, /ctx\.fillText\(op\.text, op\.x, op\.y\)/);
+  // The card's first line is fitted with the fonts it's drawn in.
+  assert.match(card, /pythonCard\(r, repoName, state\.fixes, cardMeasure, ranks\)/);
+  assert.match(card, /cardLayout\(card, cardMeasure\)/);
+});
+
+test("the verdict says a file was checked for its direct requirements whatever its requirements-file name", () => {
+  const source = read("check.mjs");
+  const fns = ["notCheckedCount", "renderVerdict"].map((name) => source.match(new RegExp(`^function ${name}\\(.*?^}$`, "ms"))[0]).join("\n");
+  const notes = (lockfile, looked_up = true) => {
+    const made = new Map();
+    const $ = (id) => {
+      if (!made.has(id)) made.set(id, { hidden: false, textContent: "", children: [], classList: { toggle() {} }, closest() { return this; }, replaceChildren(...kids) { this.children = kids; } });
+      return made.get(id);
+    };
+    const el = (tag, attrs = {}, ...kids) => ({ text: [attrs.text ?? "", ...kids.flat().map((k) => (typeof k === "string" ? k : k.text ?? ""))].join("") });
+    const state = {
+      repo: { owner: "o", name: "r" }, pythons: ["3.15"], platforms: ["linux-x86_64"], armPreset: false,
+      result: { lockfile, looked_up, packages: 2, listed: 2, targets: [{ label: "3.15 linux-x86_64", python: "3.15", platform: "linux-x86_64" }],
+        outside_lock: [], rows: [], skipped: [], private: [], extra_indexes: [] },
+    };
+    const env = { ...checkLogic, $, state, el, runCheck() {} };
+    new Function(...Object.keys(env), `${fns}; renderVerdict();`)(...Object.values(env));
+    return $("alerts").children.map((c) => c.text).filter((t) => t.includes("direct requirements"));
+  };
+  for (const file of ["requirements.txt", "requirements/prod.txt", "dev-requirements.txt", "constraints.txt", "deps.in", "pyproject.toml"]) {
+    assert.equal(notes(file).length, 1, file);
+  }
+  assert.deepEqual(notes("Pipfile.lock"), []); // looked up, but it locks the whole tree
+  assert.deepEqual(notes("uv.lock", false), []);
 });
