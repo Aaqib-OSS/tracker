@@ -69,6 +69,15 @@ CHECK = build_platform_pages.check_box(ROOT, "py=3.15", "Python 3.15", "uvx whee
 SHORT = {"linux-x86_64": "Linux", "macos-arm64": "macOS", "win-amd64": "Windows"}  # on the cards and in the posts
 
 
+AREAS = {
+    "ai": "AI and ML",
+    "web": "Web",
+    "data": "Data",
+    "devtools": "Developer tools",
+    "other": "Other",
+}
+
+
 def safe_repo(repo: object) -> bool:
     """OWNER/NAME as the project pages' folders and links use it: REPO, and neither part "." or ".." (GitHub allows
     neither), so a page can only ever be written inside python-3.15/p/."""
@@ -144,6 +153,8 @@ def check(data: object) -> list[str]:
     projects = data.get("projects")
     if not (isinstance(projects, list) and projects):
         return problems + ["projects isn't a non-empty list"]
+    # Older snapshots predate areas. A tagged snapshot cannot silently omit rows.
+    tagged = any(isinstance(p, dict) and "area" in p for p in projects)
     for i, p in enumerate(projects):
         where = f"projects[{i}]"
         if not isinstance(p, dict):
@@ -163,6 +174,8 @@ def check(data: object) -> list[str]:
             problems.append(f"{where}.downloads_last_month isn't a count")
         if not (isinstance(p.get("install"), str) and 0 < len(p["install"]) <= 200):
             problems.append(f"{where}.install isn't a short string")
+        if tagged and p.get("area") not in tuple(AREAS):
+            problems.append(f"{where}.area isn't a known project area")
         py = p.get("py315")
         # Per target: true (wheels on 3.15), false (wheels on an earlier Python, not on 3.15) or null (no wheels-only
         # install there on the earlier Pythons either, so not counted on that target).
@@ -479,11 +492,11 @@ def _commit(p: dict) -> str:
     return f"https://github.com/{p['repo']}/tree/{p['sha']}"
 
 
-def _repo(p: dict) -> str:
+def _repo(p: dict, prefix: str = "") -> str:
     """A project in the tables: its name links its own page, and the short commit the commit checked on GitHub."""
     e = html.escape
     return (
-        f'<a href="p/{e(p["repo"], quote=True)}/">{e(p["repo"])}</a> '
+        f'<a href="{prefix}p/{e(p["repo"], quote=True)}/">{e(p["repo"])}</a> '
         f'<a class="ver" href="{e(_commit(p), quote=True)}" aria-label="{e(p["repo"], quote=True)} on GitHub at the '
         f'commit checked">{e(p["sha"][:7])}</a>'
     )
@@ -568,14 +581,14 @@ def _gap_note(p: dict) -> str:
     )
 
 
-def _blocked_table(data: dict) -> str:
+def _blocked_table(data: dict, prefix: str = "") -> str:
     rows = []
     for p in sorted(blocked(data), key=lambda p: -p["stars"]):
         cells = "".join(_cell(p, t) for t in TARGETS)
         shown, more = _shown(p)
         extra = f"<br><small>and {more:,} more</small>" if more else ""
         rows.append(
-            f'<tr><th scope="row">{_repo(p)}</th><td>{p["stars"]:,}</td>'
+            f'<tr><th scope="row">{_repo(p, prefix)}</th><td>{p["stars"]:,}</td>'
             f"<td>{'<br>'.join(_blocker(b) for b in shown)}{extra}</td>{cells}"
             f"<td>{'<br>'.join(_way_out(b) for b in shown)}{_gap_note(p) if p.get('with_gap_wheels') else ''}</td></tr>"
         )
@@ -873,10 +886,10 @@ def wanted_package_page(data: dict, row: dict, preview: dict | None = None, page
     return _snapshot_page(data, title, title, summary, content, url, WANTED_PACKAGE_ROOT, preview)
 
 
-def _working_table(data: dict) -> str:
+def _working_table(data: dict, prefix: str = "") -> str:
     e = html.escape
     rows = [
-        f'<tr><th scope="row">{_repo(p)}</th><td>{p["stars"]:,}</td><td><code>{e(p["install"])}</code></td></tr>'
+        f'<tr><th scope="row">{_repo(p, prefix)}</th><td>{p["stars"]:,}</td><td><code>{e(p["install"])}</code></td></tr>'
         for p in sorted(data["projects"], key=lambda p: -p["stars"])
         if False not in p["py315"].values()
     ]
@@ -943,6 +956,37 @@ PILLS = (
     "<strong>✗ fails</strong>: pip can't install it at all, because a package has no source release either, or its "
     "Requires-Python leaves 3.15 out."
 )
+
+
+def area_navigation(current: str | None = None) -> str:
+    prefix = "../" if current else ""
+    selected = ' aria-current="page"' if current is None else ""
+    links = [f'<a href="{prefix or "./"}"{selected}>All projects</a>']
+    for area, label in AREAS.items():
+        selected = ' aria-current="page"' if area == current else ""
+        links.append(f'<a href="{prefix}{area}/"{selected}>{label}</a>')
+    return '<nav aria-label="Project areas">' + " · ".join(links) + "</nav>"
+
+
+def area_page(data: dict, area: str) -> str:
+    label = AREAS[area]
+    filtered = {**data, "projects": [p for p in data["projects"] if p.get("area") == area]}
+    total = len(filtered["projects"])
+    blocked_total = len(blocked(filtered))
+    version = html.escape(data["python"])
+    title = f"{label} project wheel readiness on Python {version}"
+    summary = f"{blocked_total} of {total} {label} projects are blocked on Python {version} on at least one checked platform."
+    parts = [area_navigation(area)]
+    # The main page's section headings, ids and status-pill key, so an area page reads as the same page, filtered.
+    for key, caption, count, table, note in (
+        ("blocked", f"Still blocked on Python {version}", blocked_total, _blocked_table, f"<p>{PILLS}</p>"),
+        ("working", f"Installing from wheels on Python {version}", total - blocked_total, _working_table, ""),
+    ):
+        parts.append(f'<section aria-labelledby="{key}"><h2 id="{key}">{caption}</h2>')
+        parts.append(note + table(filtered, "../") if count else "<p>No projects in this group.</p>")
+        parts.append("</section>")
+    parts.append('<p><a href="../#method">How the projects were checked</a></p>')
+    return _snapshot_page(data, title, title, summary, "".join(parts), f"{URL}{area}/", "../../", None)
 
 
 def page(data: dict, preview: dict | None = None, pages: frozenset[str] = frozenset()) -> str:
@@ -1017,6 +1061,8 @@ def page(data: dict, preview: dict | None = None, pages: frozenset[str] = frozen
         + "</section>"
         + f'<p><a href="{ROOT}platforms/">Wheel coverage by platform</a> · <a href="{ROOT}">Search packages</a></p>'
     )
+    if any("area" in p for p in data["projects"]):
+        content = area_navigation() + content
     return _snapshot_page(data, TITLE, f"Can you install it on Python {data['python']}?", summary, content, URL, ROOT, preview,
                           feed=True)
 
@@ -1651,6 +1697,12 @@ def build(data_path: Path, site: Path, coverage: Path | None = None) -> Path:
     wanted_preview = most_wanted_card(data) if (wanted / "og.png").is_file() else None
     (wanted / "index.html").write_text(most_wanted_page(data, wanted_preview, pages), encoding="utf-8")
     urls = [URL, WANTED_URL]
+    if any("area" in p for p in data["projects"]):
+        for area in AREAS:
+            folder = out / area
+            folder.mkdir(exist_ok=True)
+            (folder / "index.html").write_text(area_page(data, area), encoding="utf-8")
+            urls.append(f"{URL}{area}/")
     for row in wanted_packages(data):  # a page of its own for each ranked package, with its card as its og:image
         folder = wanted / row["key"]
         folder.mkdir(parents=True, exist_ok=True)
