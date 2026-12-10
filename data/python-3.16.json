@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated": "2026-12-09",
+ "generated": "2026-12-10",
  "python": "3.16",
  "wheelgap": "0.19.0",
  "top": 100,
@@ -175,7 +175,7 @@
   {
    "rank": 80,
    "name": "ruff",
-   "version": "0.17.6",
+   "version": "0.17.7",
    "results": {
     "linux-x86_64": "any",
     "linux-aarch64": "any",
@@ -479,7 +479,7 @@
   {
    "rank": 158,
    "name": "scikit-learn",
-   "version": "1.9.1",
+   "version": "1.10.0",
    "results": {
     "linux-x86_64": "none",
     "linux-aarch64": "none",
@@ -495,7 +495,7 @@
   {
    "rank": 169,
    "name": "uv",
-   "version": "0.13.13",
+   "version": "0.13.14",
    "results": {
     "linux-x86_64": "any",
     "linux-aarch64": "any",
@@ -863,7 +863,7 @@
   {
    "rank": 294,
    "name": "litellm",
-   "version": "1.113.0",
+   "version": "1.113.1",
    "results": {
     "linux-x86_64": "abi3",
     "linux-aarch64": "abi3",
@@ -1023,7 +1023,7 @@
   {
    "rank": 372,
    "name": "hypothesis",
-   "version": "6.170.35",
+   "version": "6.170.40",
    "results": {
     "linux-x86_64": "abi3",
     "linux-aarch64": "abi3",
@@ -1327,7 +1327,7 @@
   {
    "rank": 501,
    "name": "ddtrace",
-   "version": "4.17.2",
+   "version": "4.17.3",
    "results": {
     "linux-x86_64": "none",
     "linux-aarch64": "none",
@@ -1503,7 +1503,7 @@
   {
    "rank": 557,
    "name": "claude-agent-sdk",
-   "version": "0.2.190",
+   "version": "0.2.191",
    "results": {
     "linux-x86_64": "any",
     "linux-aarch64": "any",
