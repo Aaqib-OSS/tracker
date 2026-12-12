@@ -196,3 +196,23 @@ def test_the_answer_escapes_the_package_name_once():
     assert "<h1>Failed building wheel for a&amp;b&lt;x&gt;?</h1>" in built
     assert "Failed building wheel for a&amp;b&lt;x&gt;&quot;" in built
     assert "&amp;amp;" not in built and "<x>" not in built
+
+
+def test_source_only_release_gives_build_advice_and_keeps_known_alternative():
+    # #381: a release with no wheel on any target isn't told to try another Python or platform.
+    data = scan()
+    pkg = data["packages"][0]
+    pkg["issues_url"] = "https://github.com/example/project/issues"
+    assert "use a Python and platform that has a wheel" in build(data)
+    assert "publishes only its source" not in build(data)
+    pkg["results"] = ["source", "unknown"]  # a cell it couldn't look up might have a wheel
+    assert "publishes only its source" not in build(data)
+    pkg["results"] = ["source", "missing"]  # as on crcmod's page: Pyodide's cell is `missing`, not `source`
+    page = build(data)
+    assert "publishes only its source, so every install on every Python builds it." in page
+    assert "use a Python and platform that has a wheel" not in page
+    assert ('ask the project for a wheel (<a href="https://github.com/example/project/issues">its issue tracker</a>).'
+            in page)
+    assert "install a release that has one" not in page
+    pkg["way_out"] = {TARGETS[0]["label"]: {"kind": "older", "release": "2.2"}}
+    assert "or install a release that has one (the table names it)." in build(data)
