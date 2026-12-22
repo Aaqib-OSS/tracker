@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated": "2026-12-21T10:44:24+00:00",
+ "generated": "2026-12-22T10:22:49+00:00",
  "wheelgap": "0.19.0",
  "python": "3.13",
  "targets": [
@@ -14,8 +14,8 @@
    "repo": "fastapi/fastapi",
    "lockfile": "uv.lock",
    "branch": "master",
-   "sha": "a667b69cae38ac7bfb8cf63c6d1ab4fa06967afe",
-   "generated": "2026-12-21T10:44:25+00:00",
+   "sha": "2d6a88492474311028f2e5d98b7995a6b3b7f114",
+   "generated": "2026-12-22T10:22:50+00:00",
    "packages": 165,
    "file": "pyproject.toml",
    "table": "[tool.uv]",
@@ -44,7 +44,7 @@
    "lockfile": "uv.lock",
    "branch": "main",
    "sha": "68dd14f0b5203a086dac0f50acee6b3322e4bd7f",
-   "generated": "2026-12-21T10:44:25+00:00",
+   "generated": "2026-12-22T10:22:50+00:00",
    "packages": 85,
    "file": "pyproject.toml",
    "table": "[tool.uv]",
@@ -60,9 +60,9 @@
    "repo": "crewAIInc/crewAI",
    "lockfile": "uv.lock",
    "branch": "main",
-   "sha": "1371d6078524ca511ceba7a005d350cf4485b84c",
-   "generated": "2026-12-21T10:44:29+00:00",
-   "packages": 490,
+   "sha": "052f43e4652c866d9963f3e87cebce0b5d50ec87",
+   "generated": "2026-12-22T10:22:54+00:00",
+   "packages": 491,
    "file": "pyproject.toml",
    "table": "[tool.uv]",
    "allowed": [
@@ -157,29 +157,6 @@
    ],
    "split": [
     {
-     "name": "snowflake-connector-python",
-     "version": "4.8.0",
-     "builds_on": [
-      "macos-arm64"
-     ],
-     "wheel_on": [
-      "linux-x86_64",
-      "linux-aarch64",
-      "win-amd64"
-     ],
-     "source": null,
-     "way_out": [
-      {
-       "target": "macos-arm64",
-       "kind": "upgrade",
-       "version": "4.8.1",
-       "wheel": null,
-       "reason": null,
-       "how": "In the project folder, run uv lock --upgrade-package snowflake-connector-python, then uv sync: uv moves each to the newest release your constraints allow, so check that it's at least snowflake-connector-python==4.8.1, then run wheelgap again."
-      }
-     ]
-    },
-    {
      "name": "stagehand",
      "version": "3.21.0",
      "builds_on": [
@@ -213,8 +190,8 @@
    "repo": "openai/openai-agents-python",
    "lockfile": "uv.lock",
    "branch": "main",
-   "sha": "85b6b38b8a535a5b4239bad428e851d3eff81279",
-   "generated": "2026-12-21T10:44:30+00:00",
+   "sha": "e17cff1b669da4351f7e9a384c5b2a972a3d9a4a",
+   "generated": "2026-12-22T10:22:55+00:00",
    "packages": 212,
    "file": "pyproject.toml",
    "table": "[tool.uv]",
@@ -241,7 +218,7 @@
    "lockfile": "uv.lock",
    "branch": "main",
    "sha": "779f9c03144d2732b0d7ec792b6a6507525ae098",
-   "generated": "2026-12-21T10:44:30+00:00",
+   "generated": "2026-12-22T10:22:55+00:00",
    "packages": 158,
    "file": "pyproject.toml",
    "table": "[tool.uv]",
@@ -276,7 +253,7 @@
    "lockfile": "uv.lock",
    "branch": "main",
    "sha": "8472c8a24364fe3015cae5948de5f58904edd708",
-   "generated": "2026-12-21T10:44:31+00:00",
+   "generated": "2026-12-22T10:22:56+00:00",
    "packages": 115,
    "file": "pyproject.toml",
    "table": "[tool.uv]",
@@ -310,8 +287,8 @@
    "repo": "prefecthq/prefect",
    "lockfile": "uv.lock",
    "branch": "main",
-   "sha": "06be0ba86ddaf6c764d89727cc92f5cd2d9f0dd2",
-   "generated": "2026-12-21T10:44:31+00:00",
+   "sha": "6c70276fc400a231e09a8a541595532a555df8c6",
+   "generated": "2026-12-22T10:22:57+00:00",
    "packages": 351,
    "file": "pyproject.toml",
    "table": "[tool.uv]",
@@ -396,8 +373,8 @@
    "repo": "pydantic/pydantic-ai",
    "lockfile": "uv.lock",
    "branch": "main",
-   "sha": "4c8a1b83e5828d20385c8fcd8cca4d28605e9886",
-   "generated": "2026-12-21T10:44:35+00:00",
+   "sha": "cf3159ce4aec736bfa221e19906d423f40a94b50",
+   "generated": "2026-12-22T10:23:01+00:00",
    "packages": 439,
    "file": "pyproject.toml",
    "table": "[tool.uv]",
