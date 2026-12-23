@@ -290,7 +290,8 @@
     "CIBW_SKIP"
    ],
    "skipped_env": [],
-   "workflow_note": null
+   "workflow_note": null,
+   "pr_state": "merged"
   },
   {
    "key": "fastuuid/fastuuid#63",
