@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated": "2026-12-23",
+ "generated": "2026-12-24",
  "python": "3.16",
  "wheelgap": "0.19.0",
  "top": 100,
@@ -275,7 +275,7 @@
   {
    "rank": 91,
    "name": "regex",
-   "version": "2026.12.19",
+   "version": "2026.12.23",
    "results": {
     "linux-x86_64": "none",
     "linux-aarch64": "none",
@@ -467,7 +467,7 @@
   {
    "rank": 157,
    "name": "psycopg-binary",
-   "version": "3.3.10",
+   "version": "3.3.11",
    "results": {
     "linux-x86_64": "none",
     "linux-aarch64": "none",
@@ -1043,7 +1043,7 @@
   {
    "rank": 372,
    "name": "hypothesis",
-   "version": "6.177.3",
+   "version": "6.177.4",
    "results": {
     "linux-x86_64": "abi3",
     "linux-aarch64": "abi3",
@@ -1523,7 +1523,7 @@
   {
    "rank": 557,
    "name": "claude-agent-sdk",
-   "version": "0.2.204",
+   "version": "0.2.205",
    "results": {
     "linux-x86_64": "any",
     "linux-aarch64": "any",
