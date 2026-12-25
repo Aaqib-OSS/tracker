@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated": "2026-12-24",
+ "generated": "2026-12-25",
  "python": "3.16",
  "wheelgap": "0.19.0",
  "top": 100,
@@ -163,7 +163,7 @@
   {
    "rank": 44,
    "name": "rpds-py",
-   "version": "2026.9.1",
+   "version": "2026.12.2",
    "results": {
     "linux-x86_64": "none",
     "linux-aarch64": "none",
@@ -451,7 +451,7 @@
   {
    "rank": 156,
    "name": "tokenizers",
-   "version": "1.0.0",
+   "version": "1.0.1",
    "results": {
     "linux-x86_64": "abi3",
     "linux-aarch64": "abi3",
@@ -867,7 +867,7 @@
   {
    "rank": 294,
    "name": "litellm",
-   "version": "1.115.0",
+   "version": "1.115.1",
    "results": {
     "linux-x86_64": "abi3",
     "linux-aarch64": "abi3",
@@ -1043,7 +1043,7 @@
   {
    "rank": 372,
    "name": "hypothesis",
-   "version": "6.177.4",
+   "version": "6.179.0",
    "results": {
     "linux-x86_64": "abi3",
     "linux-aarch64": "abi3",
