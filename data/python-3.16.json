@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated": "2026-12-25",
+ "generated": "2026-12-26",
  "python": "3.16",
  "wheelgap": "0.19.0",
  "top": 100,
@@ -275,7 +275,7 @@
   {
    "rank": 91,
    "name": "regex",
-   "version": "2026.12.23",
+   "version": "2026.12.25",
    "results": {
     "linux-x86_64": "none",
     "linux-aarch64": "none",

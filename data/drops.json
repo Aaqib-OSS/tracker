@@ -3,20 +3,6 @@
  "wheelgap": "0.19.0",
  "drops": [
   {
-   "date": "2026-12-25",
-   "name": "pydevd",
-   "from": "3.5.0",
-   "version": "4.0.0",
-   "target": "3.13 macos-arm64"
-  },
-  {
-   "date": "2026-12-25",
-   "name": "pydevd",
-   "from": "3.5.0",
-   "version": "4.0.0",
-   "target": "3.13 macos-x86_64"
-  },
-  {
    "date": "2026-12-23",
    "name": "harfile",
    "from": "0.7.1",
@@ -542,5 +528,22 @@
    "target": "3.15 win-arm64"
   }
  ],
- "waiting": []
+ "waiting": [
+  {
+   "name": "inflate64",
+   "from": "1.0.4",
+   "version": "1.1.1",
+   "targets": [
+    "3.14t linux-x86_64",
+    "3.14t linux-aarch64",
+    "3.14t musl-x86_64",
+    "3.14t musl-aarch64",
+    "3.14t macos-arm64",
+    "3.14t macos-x86_64",
+    "3.14t win-amd64",
+    "3.14t win-arm64"
+   ],
+   "since": "2026-12-26T10:10:31+00:00"
+  }
+ ]
 }
