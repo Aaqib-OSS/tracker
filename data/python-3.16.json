@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated": "2026-12-26",
+ "generated": "2026-12-27",
  "python": "3.16",
  "wheelgap": "0.19.0",
  "top": 100,
@@ -275,7 +275,7 @@
   {
    "rank": 91,
    "name": "regex",
-   "version": "2026.12.25",
+   "version": "2026.12.28",
    "results": {
     "linux-x86_64": "none",
     "linux-aarch64": "none",
@@ -755,7 +755,7 @@
   {
    "rank": 254,
    "name": "pypdfium2",
-   "version": "5.16.0",
+   "version": "5.16.1",
    "results": {
     "linux-x86_64": "any",
     "linux-aarch64": "any",
@@ -947,7 +947,7 @@
   {
    "rank": 335,
    "name": "pycryptodome",
-   "version": "4.8.0",
+   "version": "4.8.1",
    "results": {
     "linux-x86_64": "abi3",
     "linux-aarch64": "abi3",
@@ -995,7 +995,7 @@
   {
    "rank": 348,
    "name": "caio",
-   "version": "1.0.0",
+   "version": "1.0.1",
    "results": {
     "linux-x86_64": "none",
     "linux-aarch64": "none",
@@ -1555,7 +1555,7 @@
   {
    "rank": 574,
    "name": "pymssql",
-   "version": "2.4.8",
+   "version": "2.5.0",
    "results": {
     "linux-x86_64": "none",
     "linux-aarch64": "none",
