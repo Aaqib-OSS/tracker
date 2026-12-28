@@ -1,11 +1,11 @@
 {
  "schema": 1,
- "generated": "2026-12-21T17:04:15+00:00",
- "fetched": "2026-12-21T16:59:23+00:00",
- "timeline_generated": "2026-12-21T13:29:37+00:00",
- "builds_updated": "2026-12-20",
+ "generated": "2026-12-28T18:02:36+00:00",
+ "fetched": "2026-12-28T17:57:49+00:00",
+ "timeline_generated": "2026-12-28T14:47:58+00:00",
+ "builds_updated": "2026-12-27",
  "top": 120,
- "candidates": 317,
+ "candidates": 316,
  "method": "The candidates are the compiled packages in PyPI's top 5,000 whose latest release has a win_amd64 wheel and no win_arm64 one (one_config_away.win_arm64 in data/timeline.json), the top 120 by rank. Blocked, from PyPI's own data: a CUDA 12 package whose CUDA 13 counterpart ships win_arm64 (NVIDIA builds Windows on ARM for CUDA 13 only), and a closed-source vendor build (a proprietary licence and no source repo), which only the publisher can add. Released elsewhere: a PyTorch project whose win_arm64 wheels for the same release series are on download.pytorch.org but not PyPI. The source repo is the GitHub repo the PyPI project URLs (Source, Repository, Code, Homepage, Download and the like) point at, only when they all agree, or one in a short hand-checked list; otherwise the repo isn't linked on PyPI. An archived repo whose description or README names its new GitHub home is followed there (the package's directory in it); one that doesn't is blocked. A repo whose README says it's unmaintained or deprecated, or with nothing pushed for 18 months, no maintainer comment in a year and no open pull request about it, is unmaintained and gets no diff. At the default branch's HEAD commit, every .github/workflows file, pyproject.toml and cibuildwheel.toml are read (parsed as YAML and TOML, never run). The wheel builder is cibuildwheel (pypa/cibuildwheel or a cibuildwheel command) or maturin (PyO3/maturin-action) in the job that builds the Windows wheels, otherwise custom. If windows-11-arm, ARM64 archs or an aarch64 Windows target is already in that build, the change is already done upstream. A diff is given only when it is a clean insertion into a literal list: windows-11-arm next to windows-latest, windows-2022 or windows-2025 in the build job's matrix (cibuildwheel), or a matrix entry with runner windows-11-arm and target aarch64 next to the x64 one (maturin-action), and only if nothing restricts Windows to x64 (cibuildwheel archs, build/skip selectors, x64-only steps or settings, steps that run only on the x64 runner, artifact names both Windows jobs would share). The edited file must parse and load to the original plus exactly that item. Anything else is described in words. Lab evidence is the wheelgap build lab's sdist build and import on GitHub's windows-11-arm runner (data/builds.json), not a run of the project's own workflow. A repo with an open pull request about Windows on ARM (a title search) that isn't a draft or a bot's and changes a file the wheel build uses (the workflow of a job that builds wheels: cibuildwheel, maturin-action or a custom wheel job; a script that job runs; or the package's build configuration: pyproject.toml, setup.py, setup.cfg, cibuildwheel.toml, Cargo.toml, CMakeLists.txt, meson.build; or a file in .github/, ci/, tools/, scripts/ or packaging/ whose path names wheels, or arm64 or aarch64 together with win or windows; not only tests or other CI) has status proposed when the finding is a diff, a manual change or a custom build; an already-done, released-elsewhere, blocked or unmaintained finding keeps its own status. Other open ones are listed but not counted.",
  "sources": {
   "cibuildwheel_platforms": "https://cibuildwheel.pypa.io/en/stable/platforms/#windows-arm64",
@@ -33,16 +33,16 @@
   "not-checked": "not checked"
  },
  "counts": {
-  "ready": 0,
-  "ready-untested": 2,
+  "ready": 1,
+  "ready-untested": 0,
   "lab-failed": 1,
-  "proposed": 38,
-  "done-upstream": 14,
+  "proposed": 37,
+  "done-upstream": 15,
   "released-elsewhere": 2,
-  "manual": 15,
+  "manual": 16,
   "custom": 17,
-  "unmaintained": 5,
-  "not-linked": 10,
+  "unmaintained": 4,
+  "not-linked": 11,
   "blocked": 15,
   "not-checked": 1
  },
@@ -53,10 +53,10 @@
    "version": "27.0.0",
    "repo": "apache/arrow",
    "repo_url": "https://github.com/apache/arrow",
-   "sha": "d48c3a5035128522863044c0f3ed740bb5fff280",
+   "sha": "ac59924e8cc15edc0b9ea6ec9ec8718cee85134d",
    "default_branch": "main",
    "archived": false,
-   "pushed_at": "2026-12-21T14:48:41Z",
+   "pushed_at": "2026-12-28T15:24:51Z",
    "subdir": ".",
    "builder": "custom",
    "builder_version": null,
@@ -96,42 +96,42 @@
      "draft": false
     },
     {
-     "title": "[Python] Failed to compile ARM64 PyArrow for Windows ARM",
-     "url": "https://github.com/apache/arrow/issues/44310",
-     "state": "open",
-     "kind": "issue",
-     "number": 44310,
-     "draft": false
-    },
-    {
      "title": "[C++] Bump bundled xsimd to 14.3.0 to fix Windows aarch64 build with mingw-w64 toolchains",
      "url": "https://github.com/apache/arrow/issues/52022",
      "state": "closed",
      "kind": "issue",
      "number": 52022,
      "draft": false
+    },
+    {
+     "title": "[C++][CI] ARM64 Windows 11 MSVC / windows on C++ extra worflow fails configuring Azure due to missing OpenSSL",
+     "url": "https://github.com/apache/arrow/issues/51494",
+     "state": "closed",
+     "kind": "issue",
+     "number": 51494,
+     "draft": false
     }
    ],
    "lab": {
     "3.14 win-arm64": {
-     "version": "26.0.1",
+     "version": "27.0.0",
      "outcome": "failed",
      "import": null,
      "reason": "compile error",
      "kind": "fails",
      "verdict": "fails to build: compile error",
-     "date": "2026-11-15",
-     "log": "https://github.com/wheelgap/tracker/actions/runs/43743579096"
+     "date": "2026-12-27",
+     "log": "https://github.com/wheelgap/tracker/actions/runs/52101474788"
     },
     "3.14t win-arm64": {
-     "version": "26.0.1",
+     "version": "27.0.0",
      "outcome": "failed",
      "import": null,
      "reason": "compile error",
      "kind": "fails",
      "verdict": "fails to build: compile error",
-     "date": "2026-11-15",
-     "log": "https://github.com/wheelgap/tracker/actions/runs/43743579096"
+     "date": "2026-12-27",
+     "log": "https://github.com/wheelgap/tracker/actions/runs/52101474788"
     }
    },
    "status": "proposed"
@@ -142,10 +142,10 @@
    "version": "1.86.1",
    "repo": "grpc/grpc",
    "repo_url": "https://github.com/grpc/grpc",
-   "sha": "0a687e78b40880ef9b14b11fd17cec38b824dba3",
+   "sha": "e460b7c8eacfbc42b2e66590c75aba57dd925d5a",
    "default_branch": "master",
    "archived": false,
-   "pushed_at": "2026-12-21T16:52:58Z",
+   "pushed_at": "2026-12-28T06:07:26Z",
    "subdir": ".",
    "builder": "custom",
    "builder_version": null,
@@ -388,22 +388,22 @@
   {
    "rank": 157,
    "name": "psycopg-binary",
-   "version": "3.3.10",
+   "version": "3.3.11",
    "repo": "psycopg/psycopg",
    "repo_url": "https://github.com/psycopg/psycopg",
-   "sha": "fc9c04bdb690ab7e75712ce36621e7fa312745e0",
+   "sha": "4d135d8ad60f8d37e014633c9b04842b2af5330f",
    "default_branch": "master",
    "archived": false,
-   "pushed_at": "2026-12-21T15:48:28Z",
+   "pushed_at": "2026-12-28T12:33:45Z",
    "subdir": ".",
    "builder": "cibuildwheel",
    "builder_version": null,
    "needs_builder": null,
    "workflow": ".github/workflows/packages-bin.yml",
-   "workflow_url": "https://github.com/psycopg/psycopg/blob/fc9c04bdb690ab7e75712ce36621e7fa312745e0/.github/workflows/packages-bin.yml",
+   "workflow_url": "https://github.com/psycopg/psycopg/blob/4d135d8ad60f8d37e014633c9b04842b2af5330f/.github/workflows/packages-bin.yml",
    "job": "windows",
    "change": "manual",
-   "summary": "the Windows build is its own job (job `windows` in .github/workflows/packages-bin.yml, runs-on: windows-2025): copy that job with runs-on: windows-11-arm",
+   "summary": "the Windows build is its own job (job `windows` in .github/workflows/packages-bin.yml, runs-on: windows-latest): copy that job with runs-on: windows-11-arm",
    "notes": [
     "a pull request about Windows on ARM was closed without merging (#1471): find out why before proposing another"
    ],
@@ -448,10 +448,10 @@
    "version": "1.9.1",
    "repo": "googleapis/google-cloud-python",
    "repo_url": "https://github.com/googleapis/google-cloud-python",
-   "sha": "460cb7f1eb60917472c97ea826b26b8ebf6a020d",
+   "sha": "5602f2b3c8e0cf4be8d9bd2d2cbd6c47b989a69b",
    "default_branch": "main",
    "archived": false,
-   "pushed_at": "2026-12-21T16:26:57Z",
+   "pushed_at": "2026-12-28T16:34:39Z",
    "subdir": ".",
    "builder": "custom",
    "builder_version": null,
@@ -512,10 +512,10 @@
    "version": "1.86.1",
    "repo": "grpc/grpc",
    "repo_url": "https://github.com/grpc/grpc",
-   "sha": "0a687e78b40880ef9b14b11fd17cec38b824dba3",
+   "sha": "e460b7c8eacfbc42b2e66590c75aba57dd925d5a",
    "default_branch": "master",
    "archived": false,
-   "pushed_at": "2026-12-21T16:52:58Z",
+   "pushed_at": "2026-12-28T06:07:26Z",
    "subdir": ".",
    "builder": "custom",
    "builder_version": null,
@@ -602,13 +602,13 @@
   {
    "rank": 294,
    "name": "litellm",
-   "version": "1.114.2",
+   "version": "1.115.1",
    "repo": "BerriAI/litellm",
    "repo_url": "https://github.com/BerriAI/litellm",
-   "sha": "6e29ccfd678bb387c0d5f400943e3c12884b4c40",
+   "sha": "fbf26ba182a1c1ab6a44e5b3b59b707a4766c1e4",
    "default_branch": "main",
    "archived": false,
-   "pushed_at": "2026-12-21T16:58:45Z",
+   "pushed_at": "2026-12-28T17:57:57Z",
    "subdir": ".",
    "builder": "custom",
    "builder_version": null,
@@ -641,24 +641,24 @@
    ],
    "lab": {
     "3.14 win-arm64": {
-     "version": "1.114.2",
+     "version": "1.115.1",
      "outcome": "built",
      "import": "ok",
      "reason": null,
      "kind": "works",
-     "verdict": "builds from source in 31 min and imports",
-     "date": "2026-12-20",
-     "log": "https://github.com/wheelgap/tracker/actions/runs/50613095588"
+     "verdict": "builds from source in 32 min and imports",
+     "date": "2026-12-27",
+     "log": "https://github.com/wheelgap/tracker/actions/runs/52101474788"
     },
     "3.14t win-arm64": {
-     "version": "1.114.2",
+     "version": "1.115.1",
      "outcome": "built",
      "import": "ok",
      "reason": null,
      "kind": "gil",
-     "verdict": "builds in 30 min, but importing it turns the GIL back on",
-     "date": "2026-12-20",
-     "log": "https://github.com/wheelgap/tracker/actions/runs/50613095588"
+     "verdict": "builds in 29 min, but importing it turns the GIL back on",
+     "date": "2026-12-27",
+     "log": "https://github.com/wheelgap/tracker/actions/runs/52101474788"
     }
    },
    "status": "custom"
@@ -669,22 +669,35 @@
    "version": "0.14.0",
    "repo": "fastuuid/fastuuid",
    "repo_url": "https://github.com/fastuuid/fastuuid",
-   "sha": "d33252258c7e9d2ece27fa18f5beca5ad71d9d55",
+   "sha": "9386bb0a5f55dbd600b410a4adea8cde1f3e6dd4",
    "default_branch": "master",
    "archived": false,
-   "pushed_at": "2026-12-13T22:38:04Z",
+   "pushed_at": "2026-12-27T00:09:38Z",
    "subdir": ".",
    "builder": "maturin",
    "builder_version": null,
    "needs_builder": null,
    "workflow": ".github/workflows/ci-cd.yml",
-   "workflow_url": "https://github.com/fastuuid/fastuuid/blob/d33252258c7e9d2ece27fa18f5beca5ad71d9d55/.github/workflows/ci-cd.yml",
+   "workflow_url": "https://github.com/fastuuid/fastuuid/blob/9386bb0a5f55dbd600b410a4adea8cde1f3e6dd4/.github/workflows/ci-cd.yml",
    "job": "build",
-   "change": "manual",
-   "summary": "add a matrix entry like the x64 one in job `build` in .github/workflows/ci-cd.yml with runner: windows-11-arm and target: aarch64, and decide what its `auditwheel: check` should be on ARM64",
+   "change": "done-upstream",
+   "summary": "already on master (.github/workflows/ci-cd.yml line 129), but the latest PyPI release doesn't have a win_arm64 wheel",
    "notes": [],
    "diff": null,
-   "evidence": [],
+   "evidence": [
+    {
+     "text": "- { os: windows-11-arm, target: aarch64, target-triple: aarch64-pc-windows-msvc, python-architecture: arm64, auditwheel: check }",
+     "url": "https://github.com/fastuuid/fastuuid/blob/9386bb0a5f55dbd600b410a4adea8cde1f3e6dd4/.github/workflows/ci-cd.yml#L129",
+     "path": ".github/workflows/ci-cd.yml",
+     "line": 129
+    },
+    {
+     "text": "matrix entry {\"os\": \"windows-11-arm\", \"target\": \"aarch64\", \"target-triple\": \"aarch64-pc-windows-msvc\", \"python-architecture\": \"arm64\", \"auditwheel\": \"check\"}",
+     "path": ".github/workflows/ci-cd.yml",
+     "line": 97,
+     "url": "https://github.com/fastuuid/fastuuid/blob/9386bb0a5f55dbd600b410a4adea8cde1f3e6dd4/.github/workflows/ci-cd.yml#L97"
+    }
+   ],
    "related": [
     {
      "title": "support Windows on Arm",
@@ -726,24 +739,24 @@
      "log": "https://github.com/wheelgap/tracker/actions/runs/44829506310"
     }
    },
-   "status": "proposed"
+   "status": "done-upstream"
   },
   {
    "rank": 348,
    "name": "caio",
-   "version": "1.0.0",
+   "version": "1.0.1",
    "repo": "mosquito/caio",
    "repo_url": "https://github.com/mosquito/caio",
-   "sha": "51789f90daa2042723c1a0701d83b2120269f901",
+   "sha": "fc505d43252dd53c345e8d48fc08382cbcb4d2df",
    "default_branch": "master",
    "archived": false,
-   "pushed_at": "2026-12-14T11:08:37Z",
+   "pushed_at": "2026-12-26T17:55:41Z",
    "subdir": ".",
    "builder": "custom",
    "builder_version": null,
    "needs_builder": null,
    "workflow": ".github/workflows/wheels.yml",
-   "workflow_url": "https://github.com/mosquito/caio/blob/51789f90daa2042723c1a0701d83b2120269f901/.github/workflows/wheels.yml",
+   "workflow_url": "https://github.com/mosquito/caio/blob/fc505d43252dd53c345e8d48fc08382cbcb4d2df/.github/workflows/wheels.yml",
    "job": "wheels-desktop",
    "change": "custom",
    "summary": "custom build: the Windows wheels seem to come from job `wheels-desktop` in .github/workflows/wheels.yml, which doesn't use cibuildwheel or maturin-action",
@@ -753,24 +766,24 @@
    "related": [],
    "lab": {
     "3.14 win-arm64": {
-     "version": "1.0.0",
+     "version": "1.0.1",
      "outcome": "built",
      "import": "ok",
      "reason": null,
      "kind": "works",
      "verdict": "builds from source in 60 s and imports",
-     "date": "2026-12-20",
-     "log": "https://github.com/wheelgap/tracker/actions/runs/50613095588"
+     "date": "2026-12-27",
+     "log": "https://github.com/wheelgap/tracker/actions/runs/52101474788"
     },
     "3.14t win-arm64": {
-     "version": "1.0.0",
+     "version": "1.0.1",
      "outcome": "built",
      "import": "ok",
      "reason": null,
      "kind": "works",
-     "verdict": "builds from source in 60 s and imports, GIL stays off",
-     "date": "2026-12-20",
-     "log": "https://github.com/wheelgap/tracker/actions/runs/50613095588"
+     "verdict": "builds from source in 49 s and imports, GIL stays off",
+     "date": "2026-12-27",
+     "log": "https://github.com/wheelgap/tracker/actions/runs/52101474788"
     }
    },
    "status": "custom"
@@ -909,6 +922,39 @@
    ],
    "related": [
     {
+     "title": "[Spin] Enable clang-format and actionlint on Windows x64 and ARM64",
+     "url": "https://github.com/pytorch/pytorch/pull/211338",
+     "state": "open",
+     "kind": "pull request",
+     "number": 211338,
+     "bot": false,
+     "draft": false,
+     "files": [
+      ".lintrunner.toml",
+      ".spin/cmds.py",
+      "CONTRIBUTING.md",
+      "test/spincli/test_spin.py",
+      "tools/linter/adapters/actionlint_linter.py",
+      "tools/linter/adapters/clangformat_linter.py",
+      "tools/linter/adapters/s3_init.py",
+      "tools/linter/adapters/s3_init_config.json"
+     ]
+    },
+    {
+     "title": "[CI] Enable custom operator and custom backend tests on Windows ARM64",
+     "url": "https://github.com/pytorch/pytorch/pull/210864",
+     "state": "open",
+     "kind": "pull request",
+     "number": 210864,
+     "bot": false,
+     "draft": false,
+     "files": [
+      ".ci/pytorch/win-arm64-test.sh",
+      ".ci/pytorch/win-test-helpers/test_custom_backend.bat",
+      ".ci/pytorch/win-test-helpers/test_custom_script_ops.bat"
+     ]
+    },
+    {
      "title": "[CD] Build Windows arm64 wheels on windows-11-arm-32core",
      "url": "https://github.com/pytorch/pytorch/pull/209673",
      "state": "open",
@@ -946,24 +992,6 @@
      "files": [
       "cmake/PostBuildSteps.cmake"
      ]
-    },
-    {
-     "title": "[Windows][ARM64] Unable to build a CUDA wheel locally on Windows arm64: CMake hardcodes x64 CUDA paths",
-     "url": "https://github.com/pytorch/pytorch/issues/208163",
-     "state": "open",
-     "kind": "issue",
-     "number": 208163,
-     "bot": false,
-     "draft": false
-    },
-    {
-     "title": "Align Windows ARM64 NEON reduction grouping with other ARM64 builds",
-     "url": "https://github.com/pytorch/pytorch/issues/207428",
-     "state": "open",
-     "kind": "issue",
-     "number": 207428,
-     "bot": false,
-     "draft": false
     }
    ],
    "lab": {
@@ -978,16 +1006,16 @@
    "version": "1.38.0",
    "repo": "temporalio/sdk-python",
    "repo_url": "https://github.com/temporalio/sdk-python",
-   "sha": "187d84024210036ec5e7b0ad3f0ecaca2c1a6c59",
+   "sha": "93fc7628e7dffbc14f5e97157a7af50a7bada570",
    "default_branch": "main",
    "archived": false,
-   "pushed_at": "2026-12-21T14:25:48Z",
+   "pushed_at": "2026-12-27T18:17:46Z",
    "subdir": ".",
    "builder": "cibuildwheel",
    "builder_version": null,
    "needs_builder": null,
    "workflow": ".github/workflows/release-publish.yml",
-   "workflow_url": "https://github.com/temporalio/sdk-python/blob/187d84024210036ec5e7b0ad3f0ecaca2c1a6c59/.github/workflows/release-publish.yml",
+   "workflow_url": "https://github.com/temporalio/sdk-python/blob/93fc7628e7dffbc14f5e97157a7af50a7bada570/.github/workflows/release-publish.yml",
    "job": "build_binaries",
    "change": "manual",
    "summary": "runs-on in job `build_binaries` in .github/workflows/release-publish.yml is an expression (`${{ matrix.runsOn || matrix.os }}`): add windows-11-arm where it picks the Windows runner",
@@ -1078,19 +1106,19 @@
   {
    "rank": 557,
    "name": "claude-agent-sdk",
-   "version": "0.2.200",
+   "version": "0.2.205",
    "repo": "anthropics/claude-agent-sdk-python",
    "repo_url": "https://github.com/anthropics/claude-agent-sdk-python",
-   "sha": "a1ee24436e8d3e16ef8ae070d48df18142621372",
+   "sha": "6194733ee06e0a032d1c34afaafe0363d23aeb1e",
    "default_branch": "main",
    "archived": false,
-   "pushed_at": "2026-12-18T21:18:43Z",
+   "pushed_at": "2026-12-24T04:39:45Z",
    "subdir": ".",
    "builder": "custom",
    "builder_version": null,
    "needs_builder": null,
    "workflow": ".github/workflows/build-and-publish.yml",
-   "workflow_url": "https://github.com/anthropics/claude-agent-sdk-python/blob/a1ee24436e8d3e16ef8ae070d48df18142621372/.github/workflows/build-and-publish.yml",
+   "workflow_url": "https://github.com/anthropics/claude-agent-sdk-python/blob/6194733ee06e0a032d1c34afaafe0363d23aeb1e/.github/workflows/build-and-publish.yml",
    "job": "build-wheels",
    "change": "custom",
    "summary": "custom build: the Windows wheels seem to come from job `build-wheels` in .github/workflows/build-and-publish.yml, which doesn't use cibuildwheel or maturin-action",
@@ -1118,24 +1146,24 @@
    ],
    "lab": {
     "3.14 win-arm64": {
-     "version": "0.2.200",
+     "version": "0.2.205",
      "outcome": "built",
      "import": "ok",
      "reason": null,
      "kind": "pure",
-     "verdict": "builds in 6 s as pure Python, with no compiled extension module (if it has an optional one, that was skipped)",
-     "date": "2026-12-20",
-     "log": "https://github.com/wheelgap/tracker/actions/runs/50613095588"
+     "verdict": "builds in 7 s as pure Python, with no compiled extension module (if it has an optional one, that was skipped)",
+     "date": "2026-12-27",
+     "log": "https://github.com/wheelgap/tracker/actions/runs/52101474788"
     },
     "3.14t win-arm64": {
-     "version": "0.2.200",
+     "version": "0.2.205",
      "outcome": "built",
      "import": "deps-failed",
      "reason": null,
      "kind": "broken",
-     "verdict": "builds in 4 s, but its dependencies don't install",
-     "date": "2026-12-20",
-     "log": "https://github.com/wheelgap/tracker/actions/runs/50613095588"
+     "verdict": "builds in 5 s, but its dependencies don't install",
+     "date": "2026-12-27",
+     "log": "https://github.com/wheelgap/tracker/actions/runs/52101474788"
     }
    },
    "status": "proposed"
@@ -1212,7 +1240,7 @@
   {
    "rank": 635,
    "name": "cedarpy",
-   "version": "4.12.2",
+   "version": "4.12.3",
    "repo": null,
    "repo_url": null,
    "sha": null,
@@ -1234,24 +1262,24 @@
    "related": [],
    "lab": {
     "3.14 win-arm64": {
-     "version": "4.12.2",
+     "version": "4.12.3",
      "outcome": "built",
      "import": "ok",
      "reason": null,
      "kind": "works",
      "verdict": "builds from source in 3 min and imports",
-     "date": "2026-11-15",
-     "log": "https://github.com/wheelgap/tracker/actions/runs/43743579096"
+     "date": "2026-12-27",
+     "log": "https://github.com/wheelgap/tracker/actions/runs/52101474788"
     },
     "3.14t win-arm64": {
-     "version": "4.12.2",
+     "version": "4.12.3",
      "outcome": "built",
      "import": "ok",
      "reason": null,
      "kind": "works",
-     "verdict": "builds from source in 3 min and imports, GIL stays off",
-     "date": "2026-11-15",
-     "log": "https://github.com/wheelgap/tracker/actions/runs/43743579096"
+     "verdict": "builds from source in 4 min and imports, GIL stays off",
+     "date": "2026-12-27",
+     "log": "https://github.com/wheelgap/tracker/actions/runs/52101474788"
     }
    },
    "status": "not-linked"
@@ -1262,10 +1290,10 @@
    "version": "0.38.3",
    "repo": "awslabs/aws-crt-python",
    "repo_url": "https://github.com/awslabs/aws-crt-python",
-   "sha": "df2820b67f21289c34461d7bfb85cd195f280bc9",
+   "sha": "dd7afc77bde5d258c307a9f245bb377ca2f3f168",
    "default_branch": "main",
    "archived": false,
-   "pushed_at": "2026-12-18T22:19:09Z",
+   "pushed_at": "2026-12-21T17:24:33Z",
    "subdir": ".",
    "builder": "custom",
    "builder_version": null,
@@ -1366,19 +1394,19 @@
    "version": "4.7.0",
    "repo": "lightgbm-org/LightGBM",
    "repo_url": "https://github.com/lightgbm-org/LightGBM",
-   "sha": "06ed94479827680bcbf3de502548699bff2c5c8e",
+   "sha": "cae9836c477fd56c9bac1cdb3f34646fb11949bd",
    "default_branch": "main",
    "archived": false,
-   "pushed_at": "2026-12-21T16:35:10Z",
+   "pushed_at": "2026-12-28T02:26:33Z",
    "subdir": ".",
    "builder": "custom",
    "builder_version": null,
    "needs_builder": null,
    "workflow": ".github/workflows/python_package.yml",
-   "workflow_url": "https://github.com/lightgbm-org/LightGBM/blob/06ed94479827680bcbf3de502548699bff2c5c8e/.github/workflows/python_package.yml",
+   "workflow_url": "https://github.com/lightgbm-org/LightGBM/blob/cae9836c477fd56c9bac1cdb3f34646fb11949bd/.github/workflows/python_package.yml",
    "job": "test",
    "change": "done-upstream",
-   "summary": "already on main (.github/workflows/python_package.yml line 247), but the latest PyPI release doesn't have a win_arm64 wheel",
+   "summary": "already on main (.github/workflows/python_package.yml line 250), but the latest PyPI release doesn't have a win_arm64 wheel",
    "notes": [
     "a pull request about Windows on ARM was merged (#7411): check what it changed",
     "a pull request about Windows on ARM was closed without merging (#7410): find out why before proposing another"
@@ -1387,15 +1415,15 @@
    "evidence": [
     {
      "text": "- os: windows-11-arm",
-     "url": "https://github.com/lightgbm-org/LightGBM/blob/06ed94479827680bcbf3de502548699bff2c5c8e/.github/workflows/python_package.yml#L247",
+     "url": "https://github.com/lightgbm-org/LightGBM/blob/cae9836c477fd56c9bac1cdb3f34646fb11949bd/.github/workflows/python_package.yml#L250",
      "path": ".github/workflows/python_package.yml",
-     "line": 247
+     "line": 250
     },
     {
      "text": "wheel-platform-tag: 'win_arm64'",
-     "url": "https://github.com/lightgbm-org/LightGBM/blob/06ed94479827680bcbf3de502548699bff2c5c8e/.github/workflows/python_package.yml#L254",
+     "url": "https://github.com/lightgbm-org/LightGBM/blob/cae9836c477fd56c9bac1cdb3f34646fb11949bd/.github/workflows/python_package.yml#L257",
      "path": ".github/workflows/python_package.yml",
-     "line": 254
+     "line": 257
     }
    ],
    "related": [
@@ -1454,16 +1482,16 @@
    "version": "0.12.0",
    "repo": "apache/iceberg-python",
    "repo_url": "https://github.com/apache/iceberg-python",
-   "sha": "2e5384704d4a7f6a5c1f0b61503d95943b7bfc95",
+   "sha": "b145939c869c8ba5035a70508bb06c3e3547532c",
    "default_branch": "main",
    "archived": false,
-   "pushed_at": "2026-12-21T16:47:01Z",
+   "pushed_at": "2026-12-27T23:06:40Z",
    "subdir": ".",
    "builder": "cibuildwheel",
    "builder_version": null,
    "needs_builder": null,
    "workflow": ".github/workflows/pypi-build-artifacts.yml",
-   "workflow_url": "https://github.com/apache/iceberg-python/blob/2e5384704d4a7f6a5c1f0b61503d95943b7bfc95/.github/workflows/pypi-build-artifacts.yml",
+   "workflow_url": "https://github.com/apache/iceberg-python/blob/b145939c869c8ba5035a70508bb06c3e3547532c/.github/workflows/pypi-build-artifacts.yml",
    "job": "pypi-build-artifacts",
    "change": "manual",
    "summary": "cibuildwheel runs the tests on windows-11-arm, and their dependencies datasketches, google-cloud-bigquery (through google-crc32c, grpcio) don't install from wheels there (wheelgap's scan): add windows-11-arm and skip the tests there (test-skip `*-win_arm64`), or check they build",
@@ -1475,19 +1503,19 @@
    "evidence": [],
    "related": [
     {
-     "title": "Windows ARM64 wheel support",
-     "url": "https://github.com/apache/iceberg-python/issues/3473",
-     "state": "open",
-     "kind": "issue",
-     "number": 3473,
-     "draft": false
-    },
-    {
      "title": "Add Windows ARM64 support to CI",
      "url": "https://github.com/apache/iceberg-python/pull/3851",
      "state": "closed",
      "kind": "pull request",
      "number": 3851,
+     "draft": false
+    },
+    {
+     "title": "Windows ARM64 wheel support",
+     "url": "https://github.com/apache/iceberg-python/issues/3473",
+     "state": "closed",
+     "kind": "issue",
+     "number": 3473,
      "draft": false
     }
    ],
@@ -1524,7 +1552,7 @@
    "sha": "1ddf67633d7d8330ca701918e1904a750772017c",
    "default_branch": "develop",
    "archived": false,
-   "pushed_at": "2026-12-21T00:02:37Z",
+   "pushed_at": "2026-12-28T00:02:27Z",
    "subdir": ".",
    "builder": "custom",
    "builder_version": null,
@@ -1775,10 +1803,10 @@
    "version": "2.61.0",
    "repo": "ray-project/ray",
    "repo_url": "https://github.com/ray-project/ray",
-   "sha": "f351d9013f97bb3ecf23ce59c21b9ed00c7d4887",
+   "sha": "b0190aefc5fe90096a76fa2a5ed05464aab42206",
    "default_branch": "master",
    "archived": false,
-   "pushed_at": "2026-12-21T16:57:45Z",
+   "pushed_at": "2026-12-28T17:08:08Z",
    "subdir": ".",
    "builder": "custom",
    "builder_version": null,
@@ -2189,7 +2217,16 @@
      "date": "2026-11-22",
      "log": "https://github.com/wheelgap/tracker/actions/runs/45024448352"
     },
-    "3.14t win-arm64": null
+    "3.14t win-arm64": {
+     "version": "0.13.0",
+     "outcome": "failed",
+     "import": null,
+     "reason": "compile error",
+     "kind": "fails",
+     "verdict": "fails to build: compile error",
+     "date": "2026-12-27",
+     "log": "https://github.com/wheelgap/tracker/actions/runs/52101474788"
+    }
    },
    "status": "done-upstream"
   },
@@ -2199,10 +2236,10 @@
    "version": "0.12.2",
    "repo": "jax-ml/jax",
    "repo_url": "https://github.com/jax-ml/jax",
-   "sha": "66ab7994b234ed64870dd74c56be3051e0901e0a",
+   "sha": "3b9dd9207babbdbb3d508ac436aaf976f43ef3bb",
    "default_branch": "main",
    "archived": false,
-   "pushed_at": "2026-12-21T16:53:05Z",
+   "pushed_at": "2026-12-28T17:18:11Z",
    "subdir": ".",
    "builder": "custom",
    "builder_version": null,
@@ -2313,14 +2350,14 @@
      "log": "https://github.com/wheelgap/tracker/actions/runs/47657906216"
     },
     "3.14t win-arm64": {
-     "version": "1.7.1",
+     "version": "1.8.1",
      "outcome": "built",
      "import": "ok",
      "reason": null,
-     "kind": "works",
-     "verdict": "builds from source in 2 min and imports, GIL stays off",
-     "date": "2026-11-20",
-     "log": "https://github.com/wheelgap/tracker/actions/runs/44829506310"
+     "kind": "gil",
+     "verdict": "builds in 67 s, but importing it turns the GIL back on",
+     "date": "2026-12-27",
+     "log": "https://github.com/wheelgap/tracker/actions/runs/52101474788"
     }
    },
    "status": "proposed"
@@ -2360,16 +2397,16 @@
    "version": "2.8.10",
    "repo": "emmett-framework/granian",
    "repo_url": "https://github.com/emmett-framework/granian",
-   "sha": "d2d59831b28d94deb1a0524bfacc49f53771c8c0",
+   "sha": "77d79dd60f480c65b8cc0a0d61c777fdb53ddc1a",
    "default_branch": "master",
    "archived": false,
-   "pushed_at": "2026-12-21T16:31:20Z",
+   "pushed_at": "2026-12-28T08:36:04Z",
    "subdir": ".",
    "builder": "maturin",
    "builder_version": null,
    "needs_builder": null,
    "workflow": ".github/workflows/release.yml",
-   "workflow_url": "https://github.com/emmett-framework/granian/blob/d2d59831b28d94deb1a0524bfacc49f53771c8c0/.github/workflows/release.yml",
+   "workflow_url": "https://github.com/emmett-framework/granian/blob/77d79dd60f480c65b8cc0a0d61c777fdb53ddc1a/.github/workflows/release.yml",
    "job": "wheels",
    "change": "manual",
    "summary": "runs-on in job `wheels` in .github/workflows/release.yml is an expression (`${{ matrix.runner || format('{0}-latest', matrix.os) }}`): add a matrix entry with runner: windows-11-arm and target: aarch64 where it picks the Windows runner",
@@ -2398,7 +2435,16 @@
      "date": "2026-12-06",
      "log": "https://github.com/wheelgap/tracker/actions/runs/47657906216"
     },
-    "3.14t win-arm64": null
+    "3.14t win-arm64": {
+     "version": "2.8.10",
+     "outcome": "built",
+     "import": "failed",
+     "reason": null,
+     "kind": "broken",
+     "verdict": "builds in 6 min, but doesn't import",
+     "date": "2026-12-27",
+     "log": "https://github.com/wheelgap/tracker/actions/runs/52101474788"
+    }
    },
    "status": "proposed"
   },
@@ -2497,7 +2543,7 @@
    "sha": "b2c7e3e3c80b9cc6e9748795b07f4aee1bf3fb55",
    "default_branch": "master",
    "archived": false,
-   "pushed_at": "2026-12-21T13:41:35Z",
+   "pushed_at": "2026-12-28T08:32:27Z",
    "subdir": ".",
    "builder": "cibuildwheel",
    "builder_version": "v3.4.1",
@@ -2507,18 +2553,19 @@
    "job": "build-wheels",
    "change": "diff",
    "summary": "add windows-11-arm to matrix.os of job `build-wheels`",
-   "notes": [],
+   "notes": [
+    "a pull request about Windows on ARM was merged (#983): check what it changed"
+   ],
    "diff": "--- a/.github/workflows/publishing.yml\n+++ b/.github/workflows/publishing.yml\n@@ -60,7 +60,7 @@\n     runs-on: ${{ matrix.os }}\n     strategy:\n       matrix:\n-        os: [ubuntu-24.04, ubuntu-24.04-arm, windows-2022, macos-14]\n+        os: [ubuntu-24.04, ubuntu-24.04-arm, windows-2022, windows-11-arm, macos-14]\n     env:\n       CIBW_ENABLE: pypy\n       CIBW_SKIP: \"cp3??t-*\"\n",
    "evidence": [],
    "related": [
     {
      "title": "Add Windows ARM64 build",
      "url": "https://github.com/ets-labs/python-dependency-injector/pull/983",
-     "state": "open",
+     "state": "merged",
      "kind": "pull request",
      "number": 983,
-     "draft": false,
-     "relevant": true
+     "draft": false
     }
    ],
    "lab": {
@@ -2543,18 +2590,18 @@
      "log": "https://github.com/wheelgap/tracker/actions/runs/46164980387"
     }
    },
-   "status": "proposed"
+   "status": "ready"
   },
   {
    "rank": 1250,
    "name": "tensorflow",
-   "version": "2.22.0",
+   "version": "2.22.1",
    "repo": "tensorflow/tensorflow",
    "repo_url": "https://github.com/tensorflow/tensorflow",
-   "sha": "efe6a6958563c866e5a1ec3d4d1922d72f9c0cd2",
+   "sha": "74cf10c5b359d3a07ab44f0c91829b3a535e0e4d",
    "default_branch": "master",
    "archived": false,
-   "pushed_at": "2026-12-21T16:53:48Z",
+   "pushed_at": "2026-12-28T17:53:06Z",
    "subdir": ".",
    "builder": "custom",
    "builder_version": null,
@@ -2633,7 +2680,7 @@
    "sha": "6feb6c2aedd69b97fa8af112ffeb187dcf79986e",
    "default_branch": "main",
    "archived": false,
-   "pushed_at": "2026-11-18T20:15:51Z",
+   "pushed_at": "2026-12-28T17:45:20Z",
    "subdir": ".",
    "builder": "maturin",
    "builder_version": null,
@@ -2752,10 +2799,10 @@
    "version": "9.15.6755",
    "repo": "google/or-tools",
    "repo_url": "https://github.com/google/or-tools",
-   "sha": "253e3fb025737dff3fce60df7107b561b47f3970",
+   "sha": "b85fcd789ad87c853a9c558ace1eec7e05dddf11",
    "default_branch": "main",
    "archived": false,
-   "pushed_at": "2026-12-21T16:10:11Z",
+   "pushed_at": "2026-12-28T17:20:20Z",
    "subdir": ".",
    "builder": "custom",
    "builder_version": null,
@@ -2982,19 +3029,19 @@
   {
    "rank": 1447,
    "name": "numcodecs",
-   "version": "0.17.1",
+   "version": "0.18.0",
    "repo": "zarr-developers/numcodecs",
    "repo_url": "https://github.com/zarr-developers/numcodecs",
-   "sha": "3383351a4e6bd28a6f3b1c6fdfa7441358bd8693",
+   "sha": "ff7a27010b0af52b71a3a5ffa59f0a1f0c53266f",
    "default_branch": "main",
    "archived": false,
-   "pushed_at": "2026-12-07T20:33:19Z",
+   "pushed_at": "2026-12-26T11:18:44Z",
    "subdir": ".",
    "builder": "cibuildwheel",
    "builder_version": null,
    "needs_builder": null,
    "workflow": ".github/workflows/wheel.yaml",
-   "workflow_url": "https://github.com/zarr-developers/numcodecs/blob/3383351a4e6bd28a6f3b1c6fdfa7441358bd8693/.github/workflows/wheel.yaml",
+   "workflow_url": "https://github.com/zarr-developers/numcodecs/blob/ff7a27010b0af52b71a3a5ffa59f0a1f0c53266f/.github/workflows/wheel.yaml",
    "job": "build_wheels",
    "change": "manual",
    "summary": "an override for `*-macosx_arm64` gives ARM builds their own config-settings: win_arm64 probably needs the same",
@@ -3033,14 +3080,14 @@
    ],
    "lab": {
     "3.14 win-arm64": {
-     "version": "0.17.1",
+     "version": "0.18.0",
      "outcome": "failed",
      "import": null,
-     "reason": "needs a system library",
+     "reason": "compile error",
      "kind": "fails",
-     "verdict": "fails to build: needs a system library",
-     "date": "2026-11-28",
-     "log": "https://github.com/wheelgap/tracker/actions/runs/46164980387"
+     "verdict": "fails to build: compile error",
+     "date": "2026-12-27",
+     "log": "https://github.com/wheelgap/tracker/actions/runs/52101474788"
     },
     "3.14t win-arm64": {
      "version": "0.17.1",
@@ -3064,7 +3111,7 @@
    "sha": "de23e66316caa9edbc571427c9d9e617a8abf458",
    "default_branch": "main",
    "archived": false,
-   "pushed_at": "2026-12-18T21:07:57Z",
+   "pushed_at": "2026-12-25T21:08:18Z",
    "subdir": ".",
    "builder": "maturin",
    "builder_version": null,
@@ -3132,10 +3179,10 @@
    "version": "1.2.10",
    "repo": "catboost/catboost",
    "repo_url": "https://github.com/catboost/catboost",
-   "sha": "b7d8ef6accea3667327f86831807054ad1b956e9",
+   "sha": "7077bc9bdbf4acd7ecd63e92445d1071edda261e",
    "default_branch": "master",
    "archived": false,
-   "pushed_at": "2026-12-21T13:40:04Z",
+   "pushed_at": "2026-12-28T14:09:17Z",
    "subdir": ".",
    "builder": "custom",
    "builder_version": null,
@@ -3266,7 +3313,7 @@
    "sha": "bdc95dd2bfaa97889fc2acc43421f71c23793848",
    "default_branch": "main",
    "archived": false,
-   "pushed_at": "2026-12-21T10:05:13Z",
+   "pushed_at": "2026-12-22T14:21:48Z",
    "subdir": ".",
    "builder": "cibuildwheel",
    "builder_version": null,
@@ -3664,7 +3711,16 @@
     }
    ],
    "lab": {
-    "3.14 win-arm64": null,
+    "3.14 win-arm64": {
+     "version": "2.11.1",
+     "outcome": "built",
+     "import": "failed",
+     "reason": null,
+     "kind": "broken",
+     "verdict": "builds in 7 s, but doesn't import",
+     "date": "2026-12-27",
+     "log": "https://github.com/wheelgap/tracker/actions/runs/52101474788"
+    },
     "3.14t win-arm64": null
    },
    "status": "done-upstream"
@@ -3722,16 +3778,16 @@
    "version": "0.42.1",
    "repo": "lancedb/lancedb",
    "repo_url": "https://github.com/lancedb/lancedb",
-   "sha": "c655c3df885d257a1cde69f8f279745b315d0440",
+   "sha": "d5ad79461b72c680e1e8908ba50a66cde6b7ecb4",
    "default_branch": "main",
    "archived": false,
-   "pushed_at": "2026-12-21T16:58:25Z",
+   "pushed_at": "2026-12-28T17:55:40Z",
    "subdir": ".",
    "builder": "custom",
    "builder_version": null,
    "needs_builder": null,
    "workflow": ".github/workflows/pypi-publish.yml",
-   "workflow_url": "https://github.com/lancedb/lancedb/blob/c655c3df885d257a1cde69f8f279745b315d0440/.github/workflows/pypi-publish.yml",
+   "workflow_url": "https://github.com/lancedb/lancedb/blob/d5ad79461b72c680e1e8908ba50a66cde6b7ecb4/.github/workflows/pypi-publish.yml",
    "job": "windows",
    "change": "custom",
    "summary": "custom build: the Windows wheels seem to come from job `windows` in .github/workflows/pypi-publish.yml, which doesn't use cibuildwheel or maturin-action",
@@ -3883,7 +3939,7 @@
    "sha": "7840e7deba8b3f0e04d6d402cff41e4c7dc3279c",
    "default_branch": "main",
    "archived": false,
-   "pushed_at": "2026-12-21T11:35:27Z",
+   "pushed_at": "2026-12-28T11:35:29Z",
    "subdir": ".",
    "builder": "custom",
    "builder_version": null,
@@ -3934,7 +3990,7 @@
    "sha": "8dc88d495a00d8777322d609d3bbeb32fe16bfda",
    "default_branch": "main",
    "archived": false,
-   "pushed_at": "2026-12-16T01:35:23Z",
+   "pushed_at": "2026-12-28T17:04:34Z",
    "subdir": ".",
    "builder": "custom",
    "builder_version": null,
@@ -4000,16 +4056,16 @@
    "version": "0.11.1",
    "repo": "oxfordcontrol/Clarabel.rs",
    "repo_url": "https://github.com/oxfordcontrol/Clarabel.rs",
-   "sha": "b6aa0421ec818a31c7f26ada8f6cef2558c768bf",
+   "sha": "f0fd35952ae57272024eabd1c00f2bd64b4a19a4",
    "default_branch": "main",
    "archived": false,
-   "pushed_at": "2026-04-13T08:08:29Z",
+   "pushed_at": "2026-12-24T09:43:15Z",
    "subdir": ".",
    "builder": "maturin",
    "builder_version": null,
    "needs_builder": null,
    "workflow": ".github/workflows/pypi.yaml",
-   "workflow_url": "https://github.com/oxfordcontrol/Clarabel.rs/blob/b6aa0421ec818a31c7f26ada8f6cef2558c768bf/.github/workflows/pypi.yaml",
+   "workflow_url": "https://github.com/oxfordcontrol/Clarabel.rs/blob/f0fd35952ae57272024eabd1c00f2bd64b4a19a4/.github/workflows/pypi.yaml",
    "job": "build-wheels",
    "change": "manual",
    "summary": "add a matrix entry like the x64 one in job `build-wheels` in .github/workflows/pypi.yaml with runner: windows-11-arm and target: aarch64, and decide what its `features: python,pardiso`, `test: True` should be on ARM64",
@@ -4041,16 +4097,16 @@
    "version": "1.10.0",
    "repo": "cvxpy/cvxpy",
    "repo_url": "https://github.com/cvxpy/cvxpy",
-   "sha": "42f00108737dc5d881bb7c6a0858e3e82c5b9bc8",
+   "sha": "eede1c47af3367f4b3af02739bc1db902f496ddf",
    "default_branch": "master",
    "archived": false,
-   "pushed_at": "2026-12-21T13:19:31Z",
+   "pushed_at": "2026-12-26T04:23:35Z",
    "subdir": ".",
    "builder": "cibuildwheel",
    "builder_version": null,
    "needs_builder": null,
    "workflow": ".github/workflows/build.yml",
-   "workflow_url": "https://github.com/cvxpy/cvxpy/blob/42f00108737dc5d881bb7c6a0858e3e82c5b9bc8/.github/workflows/build.yml",
+   "workflow_url": "https://github.com/cvxpy/cvxpy/blob/eede1c47af3367f4b3af02739bc1db902f496ddf/.github/workflows/build.yml",
    "job": "build_wheels",
    "change": "manual",
    "summary": "matrix.exclude in job `build_wheels` in .github/workflows/build.yml has Windows entries: add matching ones for windows-11-arm",
@@ -4109,16 +4165,16 @@
    "version": "1.7.0",
    "repo": "pydantic/monty",
    "repo_url": "https://github.com/pydantic/monty",
-   "sha": "23fd0db1e73f390ba85b7467f7d455457c13c642",
+   "sha": "14ddf4b87f69c66ca4f23cbbeb382c47719949af",
    "default_branch": "main",
    "archived": false,
-   "pushed_at": "2026-12-21T16:58:02Z",
+   "pushed_at": "2026-12-28T14:54:55Z",
    "subdir": ".",
    "builder": "maturin",
    "builder_version": null,
    "needs_builder": null,
    "workflow": ".github/workflows/ci.yml",
-   "workflow_url": "https://github.com/pydantic/monty/blob/23fd0db1e73f390ba85b7467f7d455457c13c642/.github/workflows/ci.yml",
+   "workflow_url": "https://github.com/pydantic/monty/blob/14ddf4b87f69c66ca4f23cbbeb382c47719949af/.github/workflows/ci.yml",
    "job": "build",
    "change": "manual",
    "summary": "runs-on in job `build` in .github/workflows/ci.yml is an expression (`${{ matrix.runs-on || (matrix.os == 'linux' && 'ubuntu-latest') || (matrix.os ==`): add a matrix entry with runner: windows-11-arm and target: aarch64 where it picks the Windows runner",
@@ -4169,16 +4225,16 @@
    "version": "1.7.0",
    "repo": "pydantic/monty",
    "repo_url": "https://github.com/pydantic/monty",
-   "sha": "23fd0db1e73f390ba85b7467f7d455457c13c642",
+   "sha": "14ddf4b87f69c66ca4f23cbbeb382c47719949af",
    "default_branch": "main",
    "archived": false,
-   "pushed_at": "2026-12-21T16:58:02Z",
+   "pushed_at": "2026-12-28T14:54:55Z",
    "subdir": ".",
    "builder": "maturin",
    "builder_version": null,
    "needs_builder": null,
    "workflow": ".github/workflows/ci.yml",
-   "workflow_url": "https://github.com/pydantic/monty/blob/23fd0db1e73f390ba85b7467f7d455457c13c642/.github/workflows/ci.yml",
+   "workflow_url": "https://github.com/pydantic/monty/blob/14ddf4b87f69c66ca4f23cbbeb382c47719949af/.github/workflows/ci.yml",
    "job": "build",
    "change": "manual",
    "summary": "runs-on in job `build` in .github/workflows/ci.yml is an expression (`${{ matrix.runs-on || (matrix.os == 'linux' && 'ubuntu-latest') || (matrix.os ==`): add a matrix entry with runner: windows-11-arm and target: aarch64 where it picks the Windows runner",
@@ -4237,16 +4293,16 @@
    "version": "5.0.9",
    "repo": "capstone-engine/capstone",
    "repo_url": "https://github.com/capstone-engine/capstone",
-   "sha": "111bc1c01411203bd26204b5a07d309e770a09f1",
+   "sha": "cf1f176d7f873e4aff7652afdeea7293c0740ca3",
    "default_branch": "next",
    "archived": false,
-   "pushed_at": "2026-12-20T22:08:37Z",
+   "pushed_at": "2026-12-25T07:28:42Z",
    "subdir": "bindings/python",
    "builder": "cibuildwheel",
    "builder_version": null,
    "needs_builder": null,
    "workflow": ".github/workflows/build-wheels-publish.yml",
-   "workflow_url": "https://github.com/capstone-engine/capstone/blob/111bc1c01411203bd26204b5a07d309e770a09f1/.github/workflows/build-wheels-publish.yml",
+   "workflow_url": "https://github.com/capstone-engine/capstone/blob/cf1f176d7f873e4aff7652afdeea7293c0740ca3/.github/workflows/build-wheels-publish.yml",
    "job": "build_and_test_wheels",
    "change": "done-upstream",
    "summary": "already on next (.github/workflows/build-wheels-publish.yml line 72), but the latest PyPI release doesn't have a win_arm64 wheel",
@@ -4258,7 +4314,7 @@
    "evidence": [
     {
      "text": "- { os: windows-11-arm, arch: ARM64, cibw_build: 'cp*', cibw_skip: '*38* *39* *310*' }",
-     "url": "https://github.com/capstone-engine/capstone/blob/111bc1c01411203bd26204b5a07d309e770a09f1/.github/workflows/build-wheels-publish.yml#L72",
+     "url": "https://github.com/capstone-engine/capstone/blob/cf1f176d7f873e4aff7652afdeea7293c0740ca3/.github/workflows/build-wheels-publish.yml#L72",
      "path": ".github/workflows/build-wheels-publish.yml",
      "line": 72
     }
@@ -4314,19 +4370,19 @@
    "version": "1.4.0",
    "repo": "bigcat88/pillow_heif",
    "repo_url": "https://github.com/bigcat88/pillow_heif",
-   "sha": "43c45d46a2f8d1fa89a47bedf9a988b3a684cc4e",
+   "sha": "40f34d4f14516c958334044321c1472c33b4e817",
    "default_branch": "master",
    "archived": false,
-   "pushed_at": "2026-12-17T01:48:24Z",
+   "pushed_at": "2026-12-27T16:46:50Z",
    "subdir": ".",
    "builder": "cibuildwheel",
    "builder_version": null,
    "needs_builder": null,
    "workflow": ".github/workflows/wheels.yml",
-   "workflow_url": "https://github.com/bigcat88/pillow_heif/blob/43c45d46a2f8d1fa89a47bedf9a988b3a684cc4e/.github/workflows/wheels.yml",
+   "workflow_url": "https://github.com/bigcat88/pillow_heif/blob/40f34d4f14516c958334044321c1472c33b4e817/.github/workflows/wheels.yml",
    "job": "build-windows",
    "change": "done-upstream",
-   "summary": "already on master (.github/workflows/wheels.yml line 238), but the latest PyPI release doesn't have a win_arm64 wheel",
+   "summary": "already on master (.github/workflows/wheels.yml line 235), but the latest PyPI release doesn't have a win_arm64 wheel",
    "notes": [
     "a pull request about Windows on ARM was merged (#435): check what it changed"
    ],
@@ -4334,9 +4390,9 @@
    "evidence": [
     {
      "text": "- os: windows-11-arm",
-     "url": "https://github.com/bigcat88/pillow_heif/blob/43c45d46a2f8d1fa89a47bedf9a988b3a684cc4e/.github/workflows/wheels.yml#L238",
+     "url": "https://github.com/bigcat88/pillow_heif/blob/40f34d4f14516c958334044321c1472c33b4e817/.github/workflows/wheels.yml#L235",
      "path": ".github/workflows/wheels.yml",
-     "line": 238
+     "line": 235
     }
    ],
    "related": [
@@ -4358,7 +4414,7 @@
   {
    "rank": 1971,
    "name": "cadquery-ocp",
-   "version": "8.0.1.1.0",
+   "version": "8.0.1.2.0",
    "repo": null,
    "repo_url": null,
    "sha": null,
@@ -4387,7 +4443,7 @@
   {
    "rank": 1986,
    "name": "nvidia-cutlass-dsl-libs-cu12",
-   "version": "4.9.0",
+   "version": "4.9.1",
    "repo": null,
    "repo_url": null,
    "sha": null,
@@ -4402,7 +4458,7 @@
    "workflow_url": null,
    "job": null,
    "change": "blocked",
-   "summary": "blocked: CUDA 12 has no Windows on ARM build; the CUDA 13 packages do (nvidia-cutlass-dsl-libs-cu13 4.9.0 ships win_arm64)",
+   "summary": "blocked: CUDA 12 has no Windows on ARM build; the CUDA 13 packages do (nvidia-cutlass-dsl-libs-cu13 4.9.1 ships win_arm64)",
    "notes": [],
    "diff": null,
    "evidence": [],
@@ -4551,7 +4607,7 @@
    "sha": "287f8ce903cf3ba1d5c50ab13c7b4e34319d6973",
    "default_branch": "main",
    "archived": false,
-   "pushed_at": "2026-12-21T05:53:25Z",
+   "pushed_at": "2026-12-28T18:00:41Z",
    "subdir": ".",
    "builder": "cibuildwheel",
    "builder_version": null,
@@ -4577,10 +4633,10 @@
    "version": "3.8.2",
    "repo": "casadi/casadi",
    "repo_url": "https://github.com/casadi/casadi",
-   "sha": "1422019a8e6ce1bf67d140a5ef3e10f23454bfd4",
+   "sha": "c2a5bf35ce69e2528252e293884cbd1b6ea788bc",
    "default_branch": "main",
    "archived": false,
-   "pushed_at": "2026-12-16T16:04:25Z",
+   "pushed_at": "2026-12-28T16:10:25Z",
    "subdir": ".",
    "builder": "custom",
    "builder_version": null,
@@ -4832,16 +4888,16 @@
    "version": "2.0.1.5",
    "repo": "liberfa/pyerfa",
    "repo_url": "https://github.com/liberfa/pyerfa",
-   "sha": "e987ea4006498a953f5fe476793f9e94e17691a7",
+   "sha": "d80f62348957434a9e7df2a203ad0472e8c394ac",
    "default_branch": "main",
    "archived": false,
-   "pushed_at": "2026-12-15T18:01:20Z",
+   "pushed_at": "2026-12-23T09:07:03Z",
    "subdir": ".",
    "builder": "custom",
    "builder_version": null,
    "needs_builder": null,
    "workflow": ".github/workflows/publish.yml",
-   "workflow_url": "https://github.com/liberfa/pyerfa/blob/e987ea4006498a953f5fe476793f9e94e17691a7/.github/workflows/publish.yml",
+   "workflow_url": "https://github.com/liberfa/pyerfa/blob/d80f62348957434a9e7df2a203ad0472e8c394ac/.github/workflows/publish.yml",
    "job": "build_and_publish",
    "change": "done-upstream",
    "summary": "already on main (.github/workflows/publish.yml line 48), but the latest PyPI release doesn't have a win_arm64 wheel",
@@ -4853,7 +4909,7 @@
    "evidence": [
     {
      "text": "- cp3*-win_arm64",
-     "url": "https://github.com/liberfa/pyerfa/blob/e987ea4006498a953f5fe476793f9e94e17691a7/.github/workflows/publish.yml#L48",
+     "url": "https://github.com/liberfa/pyerfa/blob/d80f62348957434a9e7df2a203ad0472e8c394ac/.github/workflows/publish.yml#L48",
      "path": ".github/workflows/publish.yml",
      "line": 48
     }
@@ -4930,7 +4986,7 @@
    "sha": "4504d749f3f1ee2ea082750e09745147c12c20b1",
    "default_branch": "main",
    "archived": false,
-   "pushed_at": "2026-12-21T02:16:44Z",
+   "pushed_at": "2026-12-28T02:16:14Z",
    "subdir": ".",
    "builder": "custom",
    "builder_version": null,
@@ -5122,16 +5178,16 @@
    "version": "30.41.0",
    "repo": "tobymao/sqlglot",
    "repo_url": "https://github.com/tobymao/sqlglot",
-   "sha": "66118c6676ec5a432ded97e42aa1a48bfeff0c8c",
+   "sha": "d6aef3ee92b5dd4faf7e6f68ab02812c483a284b",
    "default_branch": "main",
    "archived": false,
-   "pushed_at": "2026-12-21T16:51:02Z",
+   "pushed_at": "2026-12-27T18:09:56Z",
    "subdir": ".",
    "builder": "cibuildwheel",
    "builder_version": null,
    "needs_builder": null,
    "workflow": ".github/workflows/package-publish.yml",
-   "workflow_url": "https://github.com/tobymao/sqlglot/blob/66118c6676ec5a432ded97e42aa1a48bfeff0c8c/.github/workflows/package-publish.yml",
+   "workflow_url": "https://github.com/tobymao/sqlglot/blob/d6aef3ee92b5dd4faf7e6f68ab02812c483a284b/.github/workflows/package-publish.yml",
    "job": "build-wheels",
    "change": "manual",
    "summary": "the Windows build is its own job (job `build-wheels` in .github/workflows/package-publish.yml, runs-on: ${{ matrix.platform.os }}): copy that job with runs-on: windows-11-arm",
@@ -5198,13 +5254,13 @@
   {
    "rank": 2296,
    "name": "apache-beam",
-   "version": "2.78.0",
+   "version": "2.79.0",
    "repo": "apache/beam",
    "repo_url": "https://github.com/apache/beam",
-   "sha": "01f22cefb691ebce54f365f79c2da0fd16f27a49",
+   "sha": "661bc81933063f3860a60fedf75884ea1a23d8b1",
    "default_branch": "master",
    "archived": false,
-   "pushed_at": "2026-12-21T16:49:56Z",
+   "pushed_at": "2026-12-28T17:44:31Z",
    "subdir": "sdks/python",
    "builder": "custom",
    "builder_version": null,
@@ -5215,11 +5271,21 @@
    "change": "custom",
    "summary": "custom build: no GitHub Actions job builds Windows wheels with cibuildwheel or maturin-action",
    "notes": [
-    "PyPI doesn't link this repo; it's from the tracker's hand-checked list"
+    "PyPI doesn't link this repo; it's from the tracker's hand-checked list",
+    "open pull request #42439 isn't counted: it's a draft"
    ],
    "diff": null,
    "evidence": [],
    "related": [
+    {
+     "title": "Build and test Windows ARM64 for CPython 3.12-3.14",
+     "url": "https://github.com/apache/beam/pull/42439",
+     "state": "open",
+     "kind": "pull request",
+     "number": 42439,
+     "draft": true,
+     "relevant": false
+    },
     {
      "title": "[Feature Request]: Provide wheel for Windows ARM64",
      "url": "https://github.com/apache/beam/issues/34916",
@@ -5241,16 +5307,16 @@
    "version": "0.14.13",
    "repo": "y-crdt/pycrdt",
    "repo_url": "https://github.com/y-crdt/pycrdt",
-   "sha": "895eb8f70824cb2c018e6217f6683599468cf013",
+   "sha": "3fc803347c23b43565d6d126e4a6aaa8e190a769",
    "default_branch": "main",
    "archived": false,
-   "pushed_at": "2026-12-18T09:38:11Z",
+   "pushed_at": "2026-12-22T08:45:18Z",
    "subdir": ".",
    "builder": "maturin",
    "builder_version": null,
    "needs_builder": null,
    "workflow": ".github/workflows/abi3.yml",
-   "workflow_url": "https://github.com/y-crdt/pycrdt/blob/895eb8f70824cb2c018e6217f6683599468cf013/.github/workflows/abi3.yml",
+   "workflow_url": "https://github.com/y-crdt/pycrdt/blob/3fc803347c23b43565d6d126e4a6aaa8e190a769/.github/workflows/abi3.yml",
    "job": "build",
    "change": "done-upstream",
    "summary": "already on main (.github/workflows/abi3.yml line 24), but the latest PyPI release doesn't have a win_arm64 wheel",
@@ -5261,13 +5327,13 @@
    "evidence": [
     {
      "text": "runner: windows-11-arm",
-     "url": "https://github.com/y-crdt/pycrdt/blob/895eb8f70824cb2c018e6217f6683599468cf013/.github/workflows/abi3.yml#L24",
+     "url": "https://github.com/y-crdt/pycrdt/blob/3fc803347c23b43565d6d126e4a6aaa8e190a769/.github/workflows/abi3.yml#L24",
      "path": ".github/workflows/abi3.yml",
      "line": 24
     },
     {
      "text": "- runner: windows-11-arm",
-     "url": "https://github.com/y-crdt/pycrdt/blob/895eb8f70824cb2c018e6217f6683599468cf013/.github/workflows/publish.yml#L55",
+     "url": "https://github.com/y-crdt/pycrdt/blob/3fc803347c23b43565d6d126e4a6aaa8e190a769/.github/workflows/publish.yml#L55",
      "path": ".github/workflows/publish.yml",
      "line": 55
     },
@@ -5275,7 +5341,7 @@
      "text": "matrix entry {\"runner\": \"windows-11-arm\", \"target\": \"aarch64\"}",
      "path": ".github/workflows/publish.yml",
      "line": 48,
-     "url": "https://github.com/y-crdt/pycrdt/blob/895eb8f70824cb2c018e6217f6683599468cf013/.github/workflows/publish.yml#L48"
+     "url": "https://github.com/y-crdt/pycrdt/blob/3fc803347c23b43565d6d126e4a6aaa8e190a769/.github/workflows/publish.yml#L48"
     }
    ],
    "related": [
@@ -5380,16 +5446,16 @@
    "version": "1.10.1",
    "repo": "Toblerity/Fiona",
    "repo_url": "https://github.com/Toblerity/Fiona",
-   "sha": "d276be13367f1c84a5c8a854b0000ca8866784a0",
+   "sha": "bc465d455ded6e958422897c011903d06a88032e",
    "default_branch": "main",
    "archived": false,
-   "pushed_at": "2026-12-18T23:01:23Z",
+   "pushed_at": "2026-12-28T15:18:09Z",
    "subdir": ".",
    "builder": "cibuildwheel",
    "builder_version": null,
    "needs_builder": null,
    "workflow": ".github/workflows/build-wheels.yaml",
-   "workflow_url": "https://github.com/Toblerity/Fiona/blob/d276be13367f1c84a5c8a854b0000ca8866784a0/.github/workflows/build-wheels.yaml",
+   "workflow_url": "https://github.com/Toblerity/Fiona/blob/bc465d455ded6e958422897c011903d06a88032e/.github/workflows/build-wheels.yaml",
    "job": "build_wheels",
    "change": "done-upstream",
    "summary": "already on main (.github/workflows/build-wheels.yaml line 94), but the latest PyPI release doesn't have a win_arm64 wheel",
@@ -5398,13 +5464,13 @@
    "evidence": [
     {
      "text": "- os: \"windows-11-arm\"",
-     "url": "https://github.com/Toblerity/Fiona/blob/d276be13367f1c84a5c8a854b0000ca8866784a0/.github/workflows/build-wheels.yaml#L94",
+     "url": "https://github.com/Toblerity/Fiona/blob/bc465d455ded6e958422897c011903d06a88032e/.github/workflows/build-wheels.yaml#L94",
      "path": ".github/workflows/build-wheels.yaml",
      "line": 94
     },
     {
      "text": "os: [\"windows-2025\", \"windows-11-arm\", \"ubuntu-24.04-arm\", \"ubuntu-24.04\", \"macos-15\", \"macos-15-intel\"]",
-     "url": "https://github.com/Toblerity/Fiona/blob/d276be13367f1c84a5c8a854b0000ca8866784a0/.github/workflows/build-wheels.yaml#L191",
+     "url": "https://github.com/Toblerity/Fiona/blob/bc465d455ded6e958422897c011903d06a88032e/.github/workflows/build-wheels.yaml#L191",
      "path": ".github/workflows/build-wheels.yaml",
      "line": 191
     }
@@ -5501,11 +5567,9 @@
    "workflow": ".github/workflows/build-and-test.yml",
    "workflow_url": "https://github.com/orm011/pgserver/blob/3b227607a6c94590ba7c16ae827cef9fb7e3920b/.github/workflows/build-and-test.yml",
    "job": "build_wheels",
-   "change": "unmaintained",
-   "summary": "unmaintained: nothing has been pushed to the repo since 2024-06-10, and no maintainer has commented in a year, so no change is suggested",
-   "notes": [
-    "before the unmaintained check: the Windows build comes from a matrix include entry in job `build_wheels` in .github/workflows/build-and-test.yml: add an entry like it with windows-11-arm as the runner, and ARM64 (or auto) wherever the entry sets the archs"
-   ],
+   "change": "manual",
+   "summary": "the Windows build comes from a matrix include entry in job `build_wheels` in .github/workflows/build-and-test.yml: add an entry like it with windows-11-arm as the runner, and ARM64 (or auto) wherever the entry sets the archs",
+   "notes": [],
    "diff": null,
    "evidence": [],
    "related": [],
@@ -5513,7 +5577,7 @@
     "3.14 win-arm64": null,
     "3.14t win-arm64": null
    },
-   "status": "unmaintained"
+   "status": "manual"
   },
   {
    "rank": 2399,
@@ -5550,16 +5614,16 @@
    "version": "1.9.2",
    "repo": "OHF-Voice/piper1-gpl",
    "repo_url": "https://github.com/OHF-Voice/piper1-gpl",
-   "sha": "cb32f9bd2cbb308aa01bb2c5503190654d22641d",
+   "sha": "fcdf9974d05a7d2cdfb23c30814fe0300c50f1f9",
    "default_branch": "main",
    "archived": false,
-   "pushed_at": "2026-12-20T20:05:21Z",
+   "pushed_at": "2026-12-28T17:49:12Z",
    "subdir": ".",
    "builder": "cibuildwheel",
    "builder_version": null,
    "needs_builder": null,
    "workflow": ".github/workflows/publish.yml",
-   "workflow_url": "https://github.com/OHF-Voice/piper1-gpl/blob/cb32f9bd2cbb308aa01bb2c5503190654d22641d/.github/workflows/publish.yml",
+   "workflow_url": "https://github.com/OHF-Voice/piper1-gpl/blob/fcdf9974d05a7d2cdfb23c30814fe0300c50f1f9/.github/workflows/publish.yml",
    "job": "build",
    "change": "manual",
    "summary": "add windows-11-arm to matrix.os of job `build`, and update cibuildwheel from 2.23.2 to 3.0.1 or later, the first release documented with windows-11-arm",
@@ -5622,6 +5686,45 @@
    "status": "proposed"
   },
   {
+   "rank": 2465,
+   "name": "loro",
+   "version": "1.21.3",
+   "repo": "loro-dev/loro-py",
+   "repo_url": "https://github.com/loro-dev/loro-py",
+   "sha": "a07f5a2c1d45259ee099457341bdfa58e064bd4e",
+   "default_branch": "main",
+   "archived": false,
+   "pushed_at": "2026-12-28T16:52:54Z",
+   "subdir": ".",
+   "builder": "maturin",
+   "builder_version": null,
+   "needs_builder": null,
+   "workflow": ".github/workflows/CI.yml",
+   "workflow_url": "https://github.com/loro-dev/loro-py/blob/a07f5a2c1d45259ee099457341bdfa58e064bd4e/.github/workflows/CI.yml",
+   "job": "windows",
+   "change": "manual",
+   "summary": "setup-python's architecture in job `windows` in .github/workflows/CI.yml comes from the maturin target, and aarch64 isn't a setup-python architecture: give the entries a python_arch (x64, x86, arm64), as maturin generate-ci does, and add the windows-11-arm entry",
+   "notes": [],
+   "diff": null,
+   "evidence": [],
+   "related": [
+    {
+     "title": "ci: add Windows ARM64 support",
+     "url": "https://github.com/loro-dev/loro-py/pull/34",
+     "state": "open",
+     "kind": "pull request",
+     "number": 34,
+     "draft": false,
+     "relevant": true
+    }
+   ],
+   "lab": {
+    "3.14 win-arm64": null,
+    "3.14t win-arm64": null
+   },
+   "status": "proposed"
+  },
+  {
    "rank": 2477,
    "name": "vl-convert-python",
    "version": "1.9.0.post1",
@@ -5655,31 +5758,31 @@
   {
    "rank": 2485,
    "name": "squawk-cli",
-   "version": "2.75.0",
-   "repo": "sbdchd/squawk",
-   "repo_url": "https://github.com/sbdchd/squawk",
-   "sha": "ee167bc7c15bcf73e4877bd10d6bf303c625e9d6",
-   "default_branch": "master",
+   "version": "2.77.0",
+   "repo": null,
+   "repo_url": null,
+   "sha": null,
+   "default_branch": null,
    "archived": false,
-   "pushed_at": "2026-12-20T23:51:46Z",
+   "pushed_at": null,
    "subdir": ".",
-   "builder": "maturin",
-   "builder_version": "e83996d129638aa358a18fbd1dfb82f0b0fb5d3b",
+   "builder": null,
+   "builder_version": null,
    "needs_builder": null,
-   "workflow": ".github/workflows/python.yml",
-   "workflow_url": "https://github.com/sbdchd/squawk/blob/ee167bc7c15bcf73e4877bd10d6bf303c625e9d6/.github/workflows/python.yml",
-   "job": "windows",
-   "change": "diff",
-   "summary": "add a matrix entry with runner: windows-11-arm and target: aarch64 to job `windows`",
+   "workflow": null,
+   "workflow_url": null,
+   "job": null,
+   "change": "not-linked",
+   "summary": "PyPI's project URLs don't link a GitHub repo for it",
    "notes": [],
-   "diff": "--- a/.github/workflows/python.yml\n+++ b/.github/workflows/python.yml\n@@ -80,6 +80,8 @@\n         platform:\n           - runner: windows-latest\n             target: x64\n+          - runner: windows-11-arm\n+            target: aarch64\n           - runner: windows-latest\n             target: x86\n     steps:\n",
+   "diff": null,
    "evidence": [],
    "related": [],
    "lab": {
     "3.14 win-arm64": null,
     "3.14t win-arm64": null
    },
-   "status": "ready-untested"
+   "status": "not-linked"
   },
   {
    "rank": 2486,
@@ -5687,16 +5790,16 @@
    "version": "1.32.0",
    "repo": "microsoft/onnxruntime",
    "repo_url": "https://github.com/microsoft/onnxruntime",
-   "sha": "296b0cd68f736d06d098b7e6b28eb929875fc7fc",
+   "sha": "ab4fade32988b80f1dd5ad20244dd31106227566",
    "default_branch": "main",
    "archived": false,
-   "pushed_at": "2026-12-21T16:40:14Z",
+   "pushed_at": "2026-12-28T09:49:43Z",
    "subdir": ".",
    "builder": "custom",
    "builder_version": null,
    "needs_builder": null,
    "workflow": ".github/workflows/webgpu_plugin_packaging_reference.yml",
-   "workflow_url": "https://github.com/microsoft/onnxruntime/blob/296b0cd68f736d06d098b7e6b28eb929875fc7fc/.github/workflows/webgpu_plugin_packaging_reference.yml",
+   "workflow_url": "https://github.com/microsoft/onnxruntime/blob/ab4fade32988b80f1dd5ad20244dd31106227566/.github/workflows/webgpu_plugin_packaging_reference.yml",
    "job": null,
    "change": "done-upstream",
    "summary": "already on main (.github/workflows/webgpu_plugin_packaging_reference.yml line 24), but the latest PyPI release doesn't have a win_arm64 wheel",
@@ -5707,13 +5810,13 @@
    "evidence": [
     {
      "text": "PLATFORMS: win-x64 win-arm64 linux-x64 linux-arm64 macos-arm64",
-     "url": "https://github.com/microsoft/onnxruntime/blob/296b0cd68f736d06d098b7e6b28eb929875fc7fc/.github/workflows/webgpu_plugin_packaging_reference.yml#L24",
+     "url": "https://github.com/microsoft/onnxruntime/blob/ab4fade32988b80f1dd5ad20244dd31106227566/.github/workflows/webgpu_plugin_packaging_reference.yml#L24",
      "path": ".github/workflows/webgpu_plugin_packaging_reference.yml",
      "line": 24
     },
     {
      "text": "- { platform: win-arm64, arch: arm64, runner: ort-github-win-16-arm64-scus-ss }",
-     "url": "https://github.com/microsoft/onnxruntime/blob/296b0cd68f736d06d098b7e6b28eb929875fc7fc/.github/workflows/webgpu_plugin_packaging_reference.yml#L54",
+     "url": "https://github.com/microsoft/onnxruntime/blob/ab4fade32988b80f1dd5ad20244dd31106227566/.github/workflows/webgpu_plugin_packaging_reference.yml#L54",
      "path": ".github/workflows/webgpu_plugin_packaging_reference.yml",
      "line": 54
     }
@@ -5774,10 +5877,10 @@
    "version": "2023.3.0",
    "repo": "uxlfoundation/oneTBB",
    "repo_url": "https://github.com/uxlfoundation/oneTBB",
-   "sha": "2430bcb389cfc170c4d771422998a2d81d29af6a",
+   "sha": "5a6bcec8168f94b8b7974398bc3cd4776ed94e31",
    "default_branch": "master",
    "archived": false,
-   "pushed_at": "2026-12-21T16:23:12Z",
+   "pushed_at": "2026-12-27T17:44:04Z",
    "subdir": ".",
    "builder": "custom",
    "builder_version": null,
@@ -5872,35 +5975,6 @@
     "3.14t win-arm64": null
    },
    "status": "not-linked"
-  },
-  {
-   "rank": 2536,
-   "name": "asynch",
-   "version": "0.4.1",
-   "repo": "long2ice/asynch",
-   "repo_url": "https://github.com/long2ice/asynch",
-   "sha": "132798f8a124d0cff7944b8d441c280a51258f33",
-   "default_branch": "dev",
-   "archived": false,
-   "pushed_at": "2026-12-20T06:05:45Z",
-   "subdir": ".",
-   "builder": "cibuildwheel",
-   "builder_version": "v4.3.5",
-   "needs_builder": null,
-   "workflow": ".github/workflows/pypi.yml",
-   "workflow_url": "https://github.com/long2ice/asynch/blob/132798f8a124d0cff7944b8d441c280a51258f33/.github/workflows/pypi.yml",
-   "job": "build_wheels",
-   "change": "diff",
-   "summary": "add windows-11-arm to matrix.os of job `build_wheels`",
-   "notes": [],
-   "diff": "--- a/.github/workflows/pypi.yml\n+++ b/.github/workflows/pypi.yml\n@@ -17,6 +17,7 @@\n           - ubuntu-latest\n           - ubuntu-24.04-arm\n           - windows-latest\n+          - windows-11-arm\n           - macos-15-intel\n           - macos-latest\n     steps:\n",
-   "evidence": [],
-   "related": [],
-   "lab": {
-    "3.14 win-arm64": null,
-    "3.14t win-arm64": null
-   },
-   "status": "ready-untested"
   }
  ]
 }
