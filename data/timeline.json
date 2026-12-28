@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "generated": "2026-12-21T13:29:37+00:00",
- "fetched": "2026-12-21T13:29:22+00:00",
+ "generated": "2026-12-28T14:47:58+00:00",
+ "fetched": "2026-12-28T14:47:46+00:00",
  "source": "https://pypi.org/pypi/<name>/json",
- "coverage_generated": "2026-12-21T10:44:54+00:00",
+ "coverage_generated": "2026-12-28T11:41:53+00:00",
  "method": "For each package in today's scan that isn't pure Python, its release history from PyPI's JSON API. At the end of each month (00:00 UTC on the first day of the next one; the current month: when the data was fetched), take its newest final release (no pre- or dev releases), with only the files uploaded by then and none that are yanked. The package counts as compiled that month if that release has at least one wheel that isn't for `any` platform, and counts for a platform if one of its wheels is for that platform, for any CPython version. intel_mac: macosx x86_64, universal2, intel, universal, fat3 or fat64; apple_silicon: macosx arm64 or universal2; win_arm64 and win_amd64: those tags; linux_aarch64 and linux_x86_64: manylinux (not musllinux); musl_x86_64: musllinux x86_64. extensions counts the compiled packages with at least one wheel built for a CPython ABI (cp3XX, cp3XXt, abi3, abi3t), that is, Python extension packages; freethreaded counts the extension packages that ship a free-threaded build (a cp3XXt or abi3t ABI), so its share is of extensions, not of compiled. The package set is today's top packages, so it leaves out projects that fell out of the top or stopped existing (survivorship bias). one_config_away.win_arm64 lists every compiled package whose latest release has a win_amd64 wheel and no win_arm64 wheel: it already ships for Windows, just not for its ARM64 build. one_config_away.freethreaded lists every compiled package whose latest release has a wheel for CPython 3.14 (cp314, or abi3 from a CPython 3.14 or older tag) and neither a cp314t wheel nor an abi3t one (the free-threaded stable ABI): it already ships for 3.14, just not for its free-threaded build.",
  "packages": 964,
  "series": [
@@ -1339,17 +1339,17 @@
   },
   {
    "month": "2026-12",
-   "as_of": "2026-12-21T13:29:37+00:00",
-   "compiled": 781,
-   "extensions": 631,
-   "intel_mac": 597,
-   "apple_silicon": 677,
-   "win_arm64": 390,
-   "win_amd64": 707,
-   "linux_aarch64": 714,
-   "linux_x86_64": 766,
-   "musl_x86_64": 414,
-   "freethreaded": 319
+   "as_of": "2026-12-28T14:47:58+00:00",
+   "compiled": 782,
+   "extensions": 632,
+   "intel_mac": 598,
+   "apple_silicon": 678,
+   "win_arm64": 393,
+   "win_amd64": 709,
+   "linux_aarch64": 716,
+   "linux_x86_64": 767,
+   "musl_x86_64": 416,
+   "freethreaded": 320
   }
  ],
  "dropped": {
@@ -1433,7 +1433,7 @@
      "3.13",
      "3.15t"
     ],
-    "latest_version": "1.0.0",
+    "latest_version": "1.0.1",
     "latest_has_sdist": true,
     "latest_has_apple_silicon": true,
     "latest_has_any_wheel": false
@@ -1631,7 +1631,7 @@
      "3.14+",
      "3.14t"
     ],
-    "latest_version": "10.18.5",
+    "latest_version": "10.19.0",
     "latest_has_sdist": true,
     "latest_has_apple_silicon": true,
     "latest_has_any_wheel": false
@@ -1697,7 +1697,7 @@
      "3.11",
      "3.12"
     ],
-    "latest_version": "2.22.0",
+    "latest_version": "2.22.1",
     "latest_has_sdist": false,
     "latest_has_apple_silicon": true,
     "latest_has_any_wheel": false
@@ -1758,7 +1758,7 @@
     "last_pythons": [
      "3.11+"
     ],
-    "latest_version": "2.2.0",
+    "latest_version": "2.3.0",
     "latest_has_sdist": true,
     "latest_has_apple_silicon": true,
     "latest_has_any_wheel": false
@@ -1918,7 +1918,7 @@
      "3.12",
      "3.13"
     ],
-    "latest_version": "2.78.0",
+    "latest_version": "2.79.0",
     "latest_has_sdist": true,
     "latest_has_apple_silicon": true,
     "latest_has_any_wheel": false
@@ -2082,7 +2082,7 @@
     "last_pythons": [
      "3.11+"
     ],
-    "latest_version": "4.1.0",
+    "latest_version": "4.2.1",
     "latest_has_sdist": true,
     "latest_has_apple_silicon": true,
     "latest_has_any_wheel": false
@@ -2139,7 +2139,7 @@
      "3.11",
      "3.12"
     ],
-    "latest_version": "2.22.0",
+    "latest_version": "2.22.1",
     "latest_has_sdist": false,
     "latest_has_apple_silicon": false,
     "latest_has_any_wheel": false
@@ -2202,7 +2202,7 @@
      "3.11",
      "3.12"
     ],
-    "latest_version": "0.2.1",
+    "latest_version": "0.2.2",
     "latest_has_sdist": true,
     "latest_has_apple_silicon": true,
     "latest_has_any_wheel": false
@@ -2236,7 +2236,7 @@
      "3.11",
      "3.12"
     ],
-    "latest_version": "1.5.1",
+    "latest_version": "1.5.3",
     "latest_has_sdist": true,
     "latest_has_apple_silicon": true,
     "latest_has_any_wheel": false
@@ -2364,7 +2364,7 @@
     "last_pythons": [
      "py3"
     ],
-    "latest_version": "0.6.4",
+    "latest_version": "0.6.6",
     "latest_has_sdist": false,
     "latest_has_apple_silicon": true,
     "latest_has_any_wheel": false
@@ -2888,6 +2888,12 @@
     "month": "2026-10"
    },
    {
+    "name": "harfile",
+    "rank": 1698,
+    "first_version": "0.8.0",
+    "month": "2026-12"
+   },
+   {
     "name": "biopython",
     "rank": 1779,
     "first_version": "1.89",
@@ -3054,6 +3060,18 @@
     "rank": 2858,
     "first_version": "5.1.0.95",
     "month": "2026-11"
+   },
+   {
+    "name": "tables",
+    "rank": 2907,
+    "first_version": "3.12.0",
+    "month": "2026-12"
+   },
+   {
+    "name": "aiocsv",
+    "rank": 2953,
+    "first_version": "1.4.3",
+    "month": "2026-12"
    },
    {
     "name": "warp-lang",
@@ -3258,7 +3276,7 @@
    {
     "name": "psycopg-binary",
     "rank": 157,
-    "latest_version": "3.3.10",
+    "latest_version": "3.3.11",
     "has_sdist": false,
     "has_win_amd64": true,
     "last_win_arm64": null
@@ -3282,7 +3300,7 @@
    {
     "name": "litellm",
     "rank": 294,
-    "latest_version": "1.114.2",
+    "latest_version": "1.115.1",
     "has_sdist": true,
     "has_win_amd64": true,
     "last_win_arm64": null
@@ -3298,7 +3316,7 @@
    {
     "name": "caio",
     "rank": 348,
-    "latest_version": "1.0.0",
+    "latest_version": "1.0.1",
     "has_sdist": true,
     "has_win_amd64": true,
     "last_win_arm64": null
@@ -3362,7 +3380,7 @@
    {
     "name": "claude-agent-sdk",
     "rank": 557,
-    "latest_version": "0.2.200",
+    "latest_version": "0.2.205",
     "has_sdist": true,
     "has_win_amd64": true,
     "last_win_arm64": null
@@ -3378,7 +3396,7 @@
    {
     "name": "cedarpy",
     "rank": 635,
-    "latest_version": "4.12.2",
+    "latest_version": "4.12.3",
     "has_sdist": true,
     "has_win_amd64": true,
     "last_win_arm64": null
@@ -3642,7 +3660,7 @@
    {
     "name": "psycopg-binary",
     "rank": 157,
-    "latest_version": "3.3.10"
+    "latest_version": "3.3.11"
    },
    {
     "name": "google-crc32c",
@@ -3657,7 +3675,7 @@
    {
     "name": "litellm",
     "rank": 294,
-    "latest_version": "1.114.2"
+    "latest_version": "1.115.1"
    },
    {
     "name": "fastuuid",
@@ -3667,7 +3685,7 @@
    {
     "name": "caio",
     "rank": 348,
-    "latest_version": "1.0.0"
+    "latest_version": "1.0.1"
    },
    {
     "name": "ruamel-yaml-clib",
@@ -3697,7 +3715,7 @@
    {
     "name": "claude-agent-sdk",
     "rank": 557,
-    "latest_version": "0.2.200"
+    "latest_version": "0.2.205"
    },
    {
     "name": "setproctitle",
@@ -3707,7 +3725,7 @@
    {
     "name": "cedarpy",
     "rank": 635,
-    "latest_version": "4.12.2"
+    "latest_version": "4.12.3"
    },
    {
     "name": "awscrt",
@@ -3847,7 +3865,7 @@
    {
     "name": "tensorflow",
     "rank": 1250,
-    "latest_version": "2.22.0"
+    "latest_version": "2.22.1"
    },
    {
     "name": "firecrawl-anydoc",
@@ -3882,7 +3900,7 @@
    {
     "name": "numcodecs",
     "rank": 1447,
-    "latest_version": "0.17.1"
+    "latest_version": "0.18.0"
    },
    {
     "name": "chromadb",
@@ -4022,12 +4040,12 @@
    {
     "name": "cadquery-ocp",
     "rank": 1971,
-    "latest_version": "8.0.1.1.0"
+    "latest_version": "8.0.1.2.0"
    },
    {
     "name": "nvidia-cutlass-dsl-libs-cu12",
     "rank": 1986,
-    "latest_version": "4.9.0"
+    "latest_version": "4.9.1"
    },
    {
     "name": "onepassword-sdk",
@@ -4137,7 +4155,7 @@
    {
     "name": "apache-beam",
     "rank": 2296,
-    "latest_version": "2.78.0"
+    "latest_version": "2.79.0"
    },
    {
     "name": "pycrdt",
@@ -4190,6 +4208,11 @@
     "latest_version": "0.15.2"
    },
    {
+    "name": "loro",
+    "rank": 2465,
+    "latest_version": "1.21.3"
+   },
+   {
     "name": "vl-convert-python",
     "rank": 2477,
     "latest_version": "1.9.0.post1"
@@ -4197,7 +4220,7 @@
    {
     "name": "squawk-cli",
     "rank": 2485,
-    "latest_version": "2.75.0"
+    "latest_version": "2.77.0"
    },
    {
     "name": "onnxruntime-gpu",
@@ -4297,7 +4320,7 @@
    {
     "name": "cadquery-ocp-novtk",
     "rank": 2855,
-    "latest_version": "8.0.1.1.0"
+    "latest_version": "8.0.1.2.0"
    },
    {
     "name": "hdbcli",
@@ -4330,11 +4353,6 @@
     "latest_version": "3.30.1"
    },
    {
-    "name": "tables",
-    "rank": 2907,
-    "latest_version": "3.11.1"
-   },
-   {
     "name": "rerun-sdk",
     "rank": 2927,
     "latest_version": "0.47.0"
@@ -4343,11 +4361,6 @@
     "name": "mrml",
     "rank": 2949,
     "latest_version": "0.2.5"
-   },
-   {
-    "name": "aiocsv",
-    "rank": 2953,
-    "latest_version": "1.4.2"
    },
    {
     "name": "usd-core",
@@ -4367,7 +4380,7 @@
    {
     "name": "html-to-markdown",
     "rank": 3008,
-    "latest_version": "4.1.0"
+    "latest_version": "4.2.1"
    },
    {
     "name": "yara-python",
@@ -4402,7 +4415,7 @@
    {
     "name": "pyqt5",
     "rank": 3101,
-    "latest_version": "5.15.11"
+    "latest_version": "5.15.13"
    },
    {
     "name": "libsass",
@@ -4472,7 +4485,7 @@
    {
     "name": "databento-dbn",
     "rank": 3242,
-    "latest_version": "0.78.0"
+    "latest_version": "0.79.0"
    },
    {
     "name": "biotraj",
@@ -4522,7 +4535,7 @@
    {
     "name": "pyslang",
     "rank": 3420,
-    "latest_version": "12.2.0"
+    "latest_version": "12.3.0"
    },
    {
     "name": "scylla-driver",
@@ -4542,7 +4555,7 @@
    {
     "name": "tensorflow-cpu",
     "rank": 3470,
-    "latest_version": "2.22.0"
+    "latest_version": "2.22.1"
    },
    {
     "name": "webrtcvad-wheels",
@@ -4667,7 +4680,7 @@
    {
     "name": "pyvista-validation",
     "rank": 3722,
-    "latest_version": "0.5.4"
+    "latest_version": "0.6.0"
    },
    {
     "name": "nvidia-cuda-runtime-cu11",
@@ -4702,12 +4715,12 @@
    {
     "name": "sentencex",
     "rank": 3812,
-    "latest_version": "1.0.41"
+    "latest_version": "1.0.42"
    },
    {
     "name": "moyopy",
     "rank": 3823,
-    "latest_version": "0.22.3"
+    "latest_version": "0.23.0"
    },
    {
     "name": "cvxopt",
@@ -4717,7 +4730,7 @@
    {
     "name": "crosshair-tool",
     "rank": 3829,
-    "latest_version": "0.0.118"
+    "latest_version": "0.0.119"
    },
    {
     "name": "systemrdl-compiler",
@@ -4732,7 +4745,7 @@
    {
     "name": "sphn",
     "rank": 3848,
-    "latest_version": "0.2.1"
+    "latest_version": "0.2.2"
    },
    {
     "name": "loudness",
@@ -4777,7 +4790,7 @@
    {
     "name": "pydevd",
     "rank": 3916,
-    "latest_version": "3.5.0"
+    "latest_version": "4.0.0"
    },
    {
     "name": "stream-inflate",
@@ -4787,7 +4800,7 @@
    {
     "name": "mistral-vibe",
     "rank": 3936,
-    "latest_version": "3.2.7"
+    "latest_version": "3.2.9"
    },
    {
     "name": "stream-unzip",
@@ -4827,7 +4840,7 @@
    {
     "name": "pywhispercpp",
     "rank": 4021,
-    "latest_version": "1.5.1"
+    "latest_version": "1.5.3"
    },
    {
     "name": "jsonnet",
@@ -4882,7 +4895,7 @@
    {
     "name": "clevercsv",
     "rank": 4152,
-    "latest_version": "0.8.5"
+    "latest_version": "0.9.0"
    },
    {
     "name": "nvidia-cuda-nvcc-cu12",
@@ -5017,7 +5030,7 @@
    {
     "name": "rumdl",
     "rank": 4496,
-    "latest_version": "0.4.3"
+    "latest_version": "0.4.4"
    },
    {
     "name": "artifacts-keyring",
@@ -5042,7 +5055,7 @@
    {
     "name": "numpy-quaternion",
     "rank": 4556,
-    "latest_version": "2024.0.13"
+    "latest_version": "2024.0.14"
    },
    {
     "name": "mjml-python",
@@ -5052,7 +5065,7 @@
    {
     "name": "cityhash",
     "rank": 4587,
-    "latest_version": "0.4.10"
+    "latest_version": "0.4.11"
    },
    {
     "name": "skia-pathops",
@@ -5072,7 +5085,7 @@
    {
     "name": "vortex-data",
     "rank": 4663,
-    "latest_version": "0.98.0"
+    "latest_version": "0.99.0"
    },
    {
     "name": "jdk4py",
@@ -5097,7 +5110,7 @@
    {
     "name": "tensorlake",
     "rank": 4694,
-    "latest_version": "0.6.4"
+    "latest_version": "0.6.6"
    },
    {
     "name": "tesserocr",
@@ -5137,7 +5150,7 @@
    {
     "name": "cursor-sdk",
     "rank": 4770,
-    "latest_version": "1.6.1"
+    "latest_version": "1.7.0"
    },
    {
     "name": "ulid-transform",
@@ -5197,7 +5210,7 @@
    {
     "name": "bashkit",
     "rank": 4946,
-    "latest_version": "0.24.0"
+    "latest_version": "0.25.0"
    },
    {
     "name": "rocksdict",
@@ -5224,7 +5237,7 @@
    {
     "name": "psycopg-binary",
     "rank": 157,
-    "latest_version": "3.3.10"
+    "latest_version": "3.3.11"
    },
    {
     "name": "zstandard",
@@ -5254,7 +5267,7 @@
    {
     "name": "litellm",
     "rank": 294,
-    "latest_version": "1.114.2"
+    "latest_version": "1.115.1"
    },
    {
     "name": "duckdb",
@@ -5274,7 +5287,7 @@
    {
     "name": "pycryptodome",
     "rank": 335,
-    "latest_version": "4.8.0"
+    "latest_version": "4.8.1"
    },
    {
     "name": "lz4",
@@ -5414,7 +5427,7 @@
    {
     "name": "geventhttpclient",
     "rank": 1122,
-    "latest_version": "2.6.3"
+    "latest_version": "2.7.1"
    },
    {
     "name": "tree-sitter-bash",
@@ -5430,6 +5443,11 @@
     "name": "burner-redis",
     "rank": 1161,
     "latest_version": "0.1.7"
+   },
+   {
+    "name": "inflate64",
+    "rank": 1164,
+    "latest_version": "1.1.1"
    },
    {
     "name": "pyroscope-io",
@@ -5449,7 +5467,7 @@
    {
     "name": "tensorflow",
     "rank": 1250,
-    "latest_version": "2.22.0"
+    "latest_version": "2.22.1"
    },
    {
     "name": "deltalake",
@@ -5484,7 +5502,7 @@
    {
     "name": "nemo-relay",
     "rank": 1403,
-    "latest_version": "1.0.0"
+    "latest_version": "1.0.1"
    },
    {
     "name": "py-rust-stemmers",
@@ -5514,12 +5532,12 @@
    {
     "name": "tree-sitter-c-sharp",
     "rank": 1463,
-    "latest_version": "0.25.0"
+    "latest_version": "0.25.1"
    },
    {
     "name": "autobahn",
     "rank": 1486,
-    "latest_version": "26.11.2"
+    "latest_version": "26.12.1"
    },
    {
     "name": "catboost",
@@ -5559,7 +5577,7 @@
    {
     "name": "tree-sitter-language-pack",
     "rank": 1653,
-    "latest_version": "2.2.0"
+    "latest_version": "2.3.0"
    },
    {
     "name": "lancedb",
@@ -5624,7 +5642,7 @@
    {
     "name": "cadquery-ocp",
     "rank": 1971,
-    "latest_version": "8.0.1.1.0"
+    "latest_version": "8.0.1.2.0"
    },
    {
     "name": "pinecone",
@@ -5689,7 +5707,7 @@
    {
     "name": "tree-sitter-php",
     "rank": 2163,
-    "latest_version": "0.25.2"
+    "latest_version": "0.26.0"
    },
    {
     "name": "uharfbuzz",
@@ -5739,7 +5757,7 @@
    {
     "name": "apache-beam",
     "rank": 2296,
-    "latest_version": "2.78.0"
+    "latest_version": "2.79.0"
    },
    {
     "name": "pycrdt",
@@ -5754,7 +5772,7 @@
    {
     "name": "css-inline",
     "rank": 2324,
-    "latest_version": "1.0.0"
+    "latest_version": "1.0.3"
    },
    {
     "name": "tilelang",
@@ -5769,7 +5787,7 @@
    {
     "name": "yappi",
     "rank": 2397,
-    "latest_version": "1.7.6"
+    "latest_version": "1.7.8"
    },
    {
     "name": "piper-tts",
@@ -5779,7 +5797,7 @@
    {
     "name": "vllm",
     "rank": 2410,
-    "latest_version": "0.35.0"
+    "latest_version": "0.36.0"
    },
    {
     "name": "tensorflow-text",
@@ -5789,12 +5807,12 @@
    {
     "name": "tree-sitter-swift",
     "rank": 2444,
-    "latest_version": "0.7.4"
+    "latest_version": "0.7.6"
    },
    {
     "name": "loro",
     "rank": 2465,
-    "latest_version": "1.19.0"
+    "latest_version": "1.21.3"
    },
    {
     "name": "vl-convert-python",
@@ -5849,7 +5867,7 @@
    {
     "name": "zensical",
     "rank": 2619,
-    "latest_version": "0.1.7"
+    "latest_version": "0.1.8"
    },
    {
     "name": "ast-grep-py",
@@ -5859,7 +5877,7 @@
    {
     "name": "humming-kernels",
     "rank": 2700,
-    "latest_version": "0.1.21.post1"
+    "latest_version": "0.1.22"
    },
    {
     "name": "tree-sitter-powershell",
@@ -5894,7 +5912,7 @@
    {
     "name": "pyreadstat",
     "rank": 2784,
-    "latest_version": "1.3.8"
+    "latest_version": "1.3.9"
    },
    {
     "name": "mssql-python-rs",
@@ -5924,7 +5942,7 @@
    {
     "name": "cadquery-ocp-novtk",
     "rank": 2855,
-    "latest_version": "8.0.1.1.0"
+    "latest_version": "8.0.1.2.0"
    },
    {
     "name": "opencv-contrib-python-headless",
@@ -5969,7 +5987,7 @@
    {
     "name": "html-to-markdown",
     "rank": 3008,
-    "latest_version": "4.1.0"
+    "latest_version": "4.2.1"
    },
    {
     "name": "tree-sitter-julia",
@@ -6009,7 +6027,7 @@
    {
     "name": "pyqt5",
     "rank": 3101,
-    "latest_version": "5.15.11"
+    "latest_version": "5.15.13"
    },
    {
     "name": "libsass",
@@ -6094,7 +6112,7 @@
    {
     "name": "databento-dbn",
     "rank": 3242,
-    "latest_version": "0.78.0"
+    "latest_version": "0.79.0"
    },
    {
     "name": "opencc",
@@ -6119,7 +6137,7 @@
    {
     "name": "pyqt6",
     "rank": 3346,
-    "latest_version": "6.12.1"
+    "latest_version": "6.12.2"
    },
    {
     "name": "pyqt6-sip",
@@ -6139,7 +6157,7 @@
    {
     "name": "pyslang",
     "rank": 3420,
-    "latest_version": "12.2.0"
+    "latest_version": "12.3.0"
    },
    {
     "name": "scylla-driver",
@@ -6159,7 +6177,7 @@
    {
     "name": "tensorflow-cpu",
     "rank": 3470,
-    "latest_version": "2.22.0"
+    "latest_version": "2.22.1"
    },
    {
     "name": "webrtcvad-wheels",
@@ -6214,7 +6232,7 @@
    {
     "name": "coolprop",
     "rank": 3671,
-    "latest_version": "8.1.0"
+    "latest_version": "8.2.0"
    },
    {
     "name": "instanttensor",
@@ -6224,7 +6242,7 @@
    {
     "name": "pyvista-validation",
     "rank": 3722,
-    "latest_version": "0.5.4"
+    "latest_version": "0.6.0"
    },
    {
     "name": "pylibjpeg-openjpeg",
@@ -6244,17 +6262,17 @@
    {
     "name": "tml-renderers",
     "rank": 3821,
-    "latest_version": "0.5.2"
+    "latest_version": "0.5.3"
    },
    {
     "name": "moyopy",
     "rank": 3823,
-    "latest_version": "0.22.3"
+    "latest_version": "0.23.0"
    },
    {
     "name": "crosshair-tool",
     "rank": 3829,
-    "latest_version": "0.0.118"
+    "latest_version": "0.0.119"
    },
    {
     "name": "systemrdl-compiler",
@@ -6264,7 +6282,7 @@
    {
     "name": "sphn",
     "rank": 3848,
-    "latest_version": "0.2.1"
+    "latest_version": "0.2.2"
    },
    {
     "name": "loudness",
@@ -6292,6 +6310,11 @@
     "latest_version": "3.13.0"
    },
    {
+    "name": "pydevd",
+    "rank": 3916,
+    "latest_version": "4.0.0"
+   },
+   {
     "name": "stream-inflate",
     "rank": 3927,
     "latest_version": "0.0.43"
@@ -6299,7 +6322,7 @@
    {
     "name": "mistral-vibe",
     "rank": 3936,
-    "latest_version": "3.2.7"
+    "latest_version": "3.2.9"
    },
    {
     "name": "stream-unzip",
@@ -6339,7 +6362,7 @@
    {
     "name": "frida",
     "rank": 4143,
-    "latest_version": "17.32.1"
+    "latest_version": "17.32.3"
    },
    {
     "name": "arch",
@@ -6389,7 +6412,7 @@
    {
     "name": "vtracer",
     "rank": 4418,
-    "latest_version": "1.0.0"
+    "latest_version": "1.1.0"
    },
    {
     "name": "lap",
@@ -6459,12 +6482,12 @@
    {
     "name": "vortex-data",
     "rank": 4663,
-    "latest_version": "0.98.0"
+    "latest_version": "0.99.0"
    },
    {
     "name": "tensorlake",
     "rank": 4694,
-    "latest_version": "0.6.4"
+    "latest_version": "0.6.6"
    },
    {
     "name": "coacd",
@@ -6489,7 +6512,7 @@
    {
     "name": "pygame-ce",
     "rank": 4778,
-    "latest_version": "2.5.8"
+    "latest_version": "2.5.9"
    },
    {
     "name": "marin-iris-native",
@@ -6554,7 +6577,7 @@
    {
     "name": "bashkit",
     "rank": 4946,
-    "latest_version": "0.24.0"
+    "latest_version": "0.25.0"
    },
    {
     "name": "rocksdict",
