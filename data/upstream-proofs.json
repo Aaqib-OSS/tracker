@@ -688,7 +688,8 @@
    "workflow_job": "CI.yml:windows",
    "workflow_env_applied": [],
    "skipped_env": [],
-   "workflow_note": null
+   "workflow_note": null,
+   "pr_state": "closed"
   },
   {
    "key": "messense/typst-py#194",
