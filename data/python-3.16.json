@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated": "2026-12-29",
+ "generated": "2026-12-30",
  "python": "3.16",
  "wheelgap": "0.19.0",
  "top": 100,
@@ -275,7 +275,7 @@
   {
    "rank": 91,
    "name": "regex",
-   "version": "2026.12.31",
+   "version": "2026.12.32",
    "results": {
     "linux-x86_64": "none",
     "linux-aarch64": "none",
@@ -867,7 +867,7 @@
   {
    "rank": 294,
    "name": "litellm",
-   "version": "1.115.1",
+   "version": "1.116.0",
    "results": {
     "linux-x86_64": "abi3",
     "linux-aarch64": "abi3",
