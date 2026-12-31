@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated": "2026-12-30",
+ "generated": "2026-12-31",
  "python": "3.16",
  "wheelgap": "0.19.0",
  "top": 100,
@@ -1027,7 +1027,7 @@
   {
    "rank": 369,
    "name": "cbor2",
-   "version": "6.3.0",
+   "version": "6.4.0",
    "results": {
     "linux-x86_64": "none",
     "linux-aarch64": "none",
@@ -1555,7 +1555,7 @@
   {
    "rank": 574,
    "name": "pymssql",
-   "version": "2.6.0",
+   "version": "2.6.1",
    "results": {
     "linux-x86_64": "none",
     "linux-aarch64": "none",

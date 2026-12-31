@@ -3,6 +3,104 @@
  "wheelgap": "0.19.0",
  "drops": [
   {
+   "date": "2026-12-31",
+   "name": "viztracer",
+   "from": "1.1.1",
+   "version": "2.0.0",
+   "target": "3.13 macos-x86_64"
+  },
+  {
+   "date": "2026-12-31",
+   "name": "viztracer",
+   "from": "1.1.1",
+   "version": "2.0.0",
+   "target": "3.14 macos-x86_64"
+  },
+  {
+   "date": "2026-12-31",
+   "name": "viztracer",
+   "from": "1.1.1",
+   "version": "2.0.0",
+   "target": "3.14t macos-x86_64"
+  },
+  {
+   "date": "2026-12-31",
+   "name": "chonkie",
+   "from": "1.7.0",
+   "version": "2.0.0",
+   "target": "3.13 musl-x86_64"
+  },
+  {
+   "date": "2026-12-31",
+   "name": "chonkie",
+   "from": "1.7.0",
+   "version": "2.0.0",
+   "target": "3.13 musl-aarch64"
+  },
+  {
+   "date": "2026-12-31",
+   "name": "chonkie",
+   "from": "1.7.0",
+   "version": "2.0.0",
+   "target": "3.13 win-arm64"
+  },
+  {
+   "date": "2026-12-31",
+   "name": "chonkie",
+   "from": "1.7.0",
+   "version": "2.0.0",
+   "target": "3.13 pyodide"
+  },
+  {
+   "date": "2026-12-31",
+   "name": "chonkie",
+   "from": "1.7.0",
+   "version": "2.0.0",
+   "target": "3.14 musl-x86_64"
+  },
+  {
+   "date": "2026-12-31",
+   "name": "chonkie",
+   "from": "1.7.0",
+   "version": "2.0.0",
+   "target": "3.14 musl-aarch64"
+  },
+  {
+   "date": "2026-12-31",
+   "name": "chonkie",
+   "from": "1.7.0",
+   "version": "2.0.0",
+   "target": "3.14 win-arm64"
+  },
+  {
+   "date": "2026-12-31",
+   "name": "chonkie",
+   "from": "1.7.0",
+   "version": "2.0.0",
+   "target": "3.14 pyodide"
+  },
+  {
+   "date": "2026-12-31",
+   "name": "chonkie",
+   "from": "1.7.0",
+   "version": "2.0.0",
+   "target": "3.15 musl-x86_64"
+  },
+  {
+   "date": "2026-12-31",
+   "name": "chonkie",
+   "from": "1.7.0",
+   "version": "2.0.0",
+   "target": "3.15 musl-aarch64"
+  },
+  {
+   "date": "2026-12-31",
+   "name": "chonkie",
+   "from": "1.7.0",
+   "version": "2.0.0",
+   "target": "3.15 win-arm64"
+  },
+  {
    "date": "2026-12-23",
    "name": "harfile",
    "from": "0.7.1",
@@ -528,52 +626,5 @@
    "target": "3.15 win-arm64"
   }
  ],
- "waiting": [
-  {
-   "name": "chonkie",
-   "from": "1.7.0",
-   "version": "2.0.0",
-   "targets": [
-    "3.13 musl-x86_64",
-    "3.13 musl-aarch64",
-    "3.13 win-arm64",
-    "3.13 pyodide",
-    "3.14 musl-x86_64",
-    "3.14 musl-aarch64",
-    "3.14 win-arm64",
-    "3.14 pyodide",
-    "3.14t linux-x86_64",
-    "3.14t linux-aarch64",
-    "3.14t musl-x86_64",
-    "3.14t musl-aarch64",
-    "3.14t macos-arm64",
-    "3.14t macos-x86_64",
-    "3.14t win-amd64",
-    "3.14t win-arm64",
-    "3.15 musl-x86_64",
-    "3.15 musl-aarch64",
-    "3.15 win-arm64",
-    "3.15t linux-x86_64",
-    "3.15t linux-aarch64",
-    "3.15t musl-x86_64",
-    "3.15t musl-aarch64",
-    "3.15t macos-arm64",
-    "3.15t macos-x86_64",
-    "3.15t win-amd64",
-    "3.15t win-arm64"
-   ],
-   "since": "2026-12-30T10:52:14+00:00"
-  },
-  {
-   "name": "viztracer",
-   "from": "1.1.1",
-   "version": "2.0.0",
-   "targets": [
-    "3.13 macos-x86_64",
-    "3.14 macos-x86_64",
-    "3.14t macos-x86_64"
-   ],
-   "since": "2026-12-30T10:52:14+00:00"
-  }
- ]
+ "waiting": []
 }
