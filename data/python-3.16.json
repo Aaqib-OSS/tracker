@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated": "2026-12-31",
+ "generated": "2027-01-01",
  "python": "3.16",
  "wheelgap": "0.19.0",
  "top": 100,
@@ -33,7 +33,7 @@
  ],
  "packages": [
   {
-   "rank": 9,
+   "rank": 8,
    "name": "cryptography",
    "version": "51.0.1",
    "results": {
@@ -49,7 +49,7 @@
    "uploaded": null
   },
   {
-   "rank": 10,
+   "rank": 9,
    "name": "pyyaml",
    "version": "6.0.5",
    "results": {
@@ -81,7 +81,7 @@
    "uploaded": null
   },
   {
-   "rank": 17,
+   "rank": 16,
    "name": "pydantic-core",
    "version": "2.50.5",
    "results": {
@@ -97,7 +97,7 @@
    "uploaded": null
   },
   {
-   "rank": 18,
+   "rank": 21,
    "name": "numpy",
    "version": "2.6.0",
    "results": {
@@ -113,7 +113,7 @@
    "uploaded": null
   },
   {
-   "rank": 30,
+   "rank": 34,
    "name": "markupsafe",
    "version": "3.0.4",
    "results": {
@@ -130,38 +130,6 @@
   },
   {
    "rank": 40,
-   "name": "pandas",
-   "version": "3.1.2",
-   "results": {
-    "linux-x86_64": "none",
-    "linux-aarch64": "none",
-    "musl-x86_64": "none",
-    "musl-aarch64": "none",
-    "macos-arm64": "none",
-    "macos-x86_64": "none",
-    "win-amd64": "none",
-    "win-arm64": "none"
-   },
-   "uploaded": null
-  },
-  {
-   "rank": 41,
-   "name": "pillow",
-   "version": "13.0.0",
-   "results": {
-    "linux-x86_64": "none",
-    "linux-aarch64": "none",
-    "musl-x86_64": "none",
-    "musl-aarch64": "none",
-    "macos-arm64": "none",
-    "macos-x86_64": "none",
-    "win-amd64": "none",
-    "win-arm64": "none"
-   },
-   "uploaded": null
-  },
-  {
-   "rank": 44,
    "name": "rpds-py",
    "version": "2026.12.2",
    "results": {
@@ -177,7 +145,39 @@
    "uploaded": null
   },
   {
-   "rank": 80,
+   "rank": 44,
+   "name": "pillow",
+   "version": "13.0.0",
+   "results": {
+    "linux-x86_64": "none",
+    "linux-aarch64": "none",
+    "musl-x86_64": "none",
+    "musl-aarch64": "none",
+    "macos-arm64": "none",
+    "macos-x86_64": "none",
+    "win-amd64": "none",
+    "win-arm64": "none"
+   },
+   "uploaded": null
+  },
+  {
+   "rank": 47,
+   "name": "pandas",
+   "version": "3.1.2",
+   "results": {
+    "linux-x86_64": "none",
+    "linux-aarch64": "none",
+    "musl-x86_64": "none",
+    "musl-aarch64": "none",
+    "macos-arm64": "none",
+    "macos-x86_64": "none",
+    "win-amd64": "none",
+    "win-arm64": "none"
+   },
+   "uploaded": null
+  },
+  {
+   "rank": 77,
    "name": "ruff",
    "version": "0.17.8",
    "results": {
@@ -193,23 +193,7 @@
    "uploaded": null
   },
   {
-   "rank": 82,
-   "name": "lxml",
-   "version": "6.2.1",
-   "results": {
-    "linux-x86_64": "none",
-    "linux-aarch64": "none",
-    "musl-x86_64": "none",
-    "musl-aarch64": "none",
-    "macos-arm64": "none",
-    "macos-x86_64": "none",
-    "win-amd64": "none",
-    "win-arm64": "none"
-   },
-   "uploaded": null
-  },
-  {
-   "rank": 84,
+   "rank": 79,
    "name": "jiter",
    "version": "0.21.0",
    "results": {
@@ -225,7 +209,7 @@
    "uploaded": null
   },
   {
-   "rank": 86,
+   "rank": 82,
    "name": "scipy",
    "version": "1.18.1",
    "results": {
@@ -241,9 +225,9 @@
    "uploaded": null
   },
   {
-   "rank": 89,
-   "name": "pyarrow",
-   "version": "27.0.0",
+   "rank": 84,
+   "name": "lxml",
+   "version": "6.2.1",
    "results": {
     "linux-x86_64": "none",
     "linux-aarch64": "none",
@@ -257,23 +241,7 @@
    "uploaded": null
   },
   {
-   "rank": 90,
-   "name": "greenlet",
-   "version": "3.5.6",
-   "results": {
-    "linux-x86_64": "none",
-    "linux-aarch64": "none",
-    "musl-x86_64": "none",
-    "musl-aarch64": "none",
-    "macos-arm64": "none",
-    "macos-x86_64": "none",
-    "win-amd64": "none",
-    "win-arm64": "none"
-   },
-   "uploaded": null
-  },
-  {
-   "rank": 91,
+   "rank": 87,
    "name": "regex",
    "version": "2026.12.32",
    "results": {
@@ -289,23 +257,7 @@
    "uploaded": null
   },
   {
-   "rank": 93,
-   "name": "psutil",
-   "version": "7.2.2",
-   "results": {
-    "linux-x86_64": "abi3",
-    "linux-aarch64": "abi3",
-    "musl-x86_64": "abi3",
-    "musl-aarch64": "abi3",
-    "macos-arm64": "abi3",
-    "macos-x86_64": "abi3",
-    "win-amd64": "abi3",
-    "win-arm64": "abi3"
-   },
-   "uploaded": null
-  },
-  {
-   "rank": 97,
+   "rank": 88,
    "name": "watchfiles",
    "version": "1.3.0",
    "results": {
@@ -321,7 +273,55 @@
    "uploaded": null
   },
   {
-   "rank": 100,
+   "rank": 89,
+   "name": "greenlet",
+   "version": "3.5.6",
+   "results": {
+    "linux-x86_64": "none",
+    "linux-aarch64": "none",
+    "musl-x86_64": "none",
+    "musl-aarch64": "none",
+    "macos-arm64": "none",
+    "macos-x86_64": "none",
+    "win-amd64": "none",
+    "win-arm64": "none"
+   },
+   "uploaded": null
+  },
+  {
+   "rank": 94,
+   "name": "psutil",
+   "version": "7.2.2",
+   "results": {
+    "linux-x86_64": "abi3",
+    "linux-aarch64": "abi3",
+    "musl-x86_64": "abi3",
+    "musl-aarch64": "abi3",
+    "macos-arm64": "abi3",
+    "macos-x86_64": "abi3",
+    "win-amd64": "abi3",
+    "win-arm64": "abi3"
+   },
+   "uploaded": null
+  },
+  {
+   "rank": 99,
+   "name": "pyarrow",
+   "version": "27.0.0",
+   "results": {
+    "linux-x86_64": "none",
+    "linux-aarch64": "none",
+    "musl-x86_64": "none",
+    "musl-aarch64": "none",
+    "macos-arm64": "none",
+    "macos-x86_64": "none",
+    "win-amd64": "none",
+    "win-arm64": "none"
+   },
+   "uploaded": null
+  },
+  {
+   "rank": 105,
    "name": "grpcio",
    "version": "1.86.1",
    "results": {
@@ -337,7 +337,7 @@
    "uploaded": null
   },
   {
-   "rank": 124,
+   "rank": 126,
    "name": "uvloop",
    "version": "0.24.0",
    "results": {
@@ -353,23 +353,7 @@
    "uploaded": null
   },
   {
-   "rank": 129,
-   "name": "httptools",
-   "version": "0.9.0",
-   "results": {
-    "linux-x86_64": "none",
-    "linux-aarch64": "none",
-    "musl-x86_64": "none",
-    "musl-aarch64": "none",
-    "macos-arm64": "none",
-    "macos-x86_64": "none",
-    "win-amd64": "none",
-    "win-arm64": "none"
-   },
-   "uploaded": null
-  },
-  {
-   "rank": 139,
+   "rank": 130,
    "name": "hf-xet",
    "version": "1.8.2",
    "results": {
@@ -385,9 +369,9 @@
    "uploaded": null
   },
   {
-   "rank": 146,
-   "name": "msgpack",
-   "version": "1.2.4",
+   "rank": 133,
+   "name": "httptools",
+   "version": "0.9.0",
    "results": {
     "linux-x86_64": "none",
     "linux-aarch64": "none",
@@ -401,9 +385,25 @@
    "uploaded": null
   },
   {
-   "rank": 148,
-   "name": "psycopg2-binary",
-   "version": "2.9.13",
+   "rank": 144,
+   "name": "tokenizers",
+   "version": "1.0.1",
+   "results": {
+    "linux-x86_64": "abi3",
+    "linux-aarch64": "abi3",
+    "musl-x86_64": "abi3",
+    "musl-aarch64": "abi3",
+    "macos-arm64": "abi3",
+    "macos-x86_64": "abi3",
+    "win-amd64": "abi3",
+    "win-arm64": "abi3"
+   },
+   "uploaded": null
+  },
+  {
+   "rank": 149,
+   "name": "psycopg-binary",
+   "version": "3.3.11",
    "results": {
     "linux-x86_64": "none",
     "linux-aarch64": "none",
@@ -433,41 +433,9 @@
    "uploaded": null
   },
   {
-   "rank": 155,
-   "name": "orjson",
-   "version": "3.13.0",
-   "results": {
-    "linux-x86_64": "none",
-    "linux-aarch64": "none",
-    "musl-x86_64": "none",
-    "musl-aarch64": "none",
-    "macos-arm64": "none",
-    "macos-x86_64": "none",
-    "win-amd64": "none",
-    "win-arm64": "none"
-   },
-   "uploaded": null
-  },
-  {
    "rank": 156,
-   "name": "tokenizers",
-   "version": "1.0.1",
-   "results": {
-    "linux-x86_64": "abi3",
-    "linux-aarch64": "abi3",
-    "musl-x86_64": "abi3",
-    "musl-aarch64": "abi3",
-    "macos-arm64": "abi3",
-    "macos-x86_64": "abi3",
-    "win-amd64": "abi3",
-    "win-arm64": "abi3"
-   },
-   "uploaded": null
-  },
-  {
-   "rank": 157,
-   "name": "psycopg-binary",
-   "version": "3.3.11",
+   "name": "msgpack",
+   "version": "1.2.4",
    "results": {
     "linux-x86_64": "none",
     "linux-aarch64": "none",
@@ -481,23 +449,7 @@
    "uploaded": null
   },
   {
-   "rank": 158,
-   "name": "scikit-learn",
-   "version": "1.10.0",
-   "results": {
-    "linux-x86_64": "none",
-    "linux-aarch64": "none",
-    "musl-x86_64": "none",
-    "musl-aarch64": "none",
-    "macos-arm64": "none",
-    "macos-x86_64": "none",
-    "win-amd64": "none",
-    "win-arm64": "none"
-   },
-   "uploaded": null
-  },
-  {
-   "rank": 169,
+   "rank": 159,
    "name": "uv",
    "version": "0.14.0",
    "results": {
@@ -513,7 +465,39 @@
    "uploaded": null
   },
   {
-   "rank": 170,
+   "rank": 160,
+   "name": "scikit-learn",
+   "version": "1.10.0",
+   "results": {
+    "linux-x86_64": "none",
+    "linux-aarch64": "none",
+    "musl-x86_64": "none",
+    "musl-aarch64": "none",
+    "macos-arm64": "none",
+    "macos-x86_64": "none",
+    "win-amd64": "none",
+    "win-arm64": "none"
+   },
+   "uploaded": null
+  },
+  {
+   "rank": 162,
+   "name": "psycopg2-binary",
+   "version": "2.9.13",
+   "results": {
+    "linux-x86_64": "none",
+    "linux-aarch64": "none",
+    "musl-x86_64": "none",
+    "musl-aarch64": "none",
+    "macos-arm64": "none",
+    "macos-x86_64": "none",
+    "win-amd64": "none",
+    "win-arm64": "none"
+   },
+   "uploaded": null
+  },
+  {
+   "rank": 171,
    "name": "matplotlib",
    "version": "3.11.2",
    "results": {
@@ -529,7 +513,23 @@
    "uploaded": null
   },
   {
-   "rank": 177,
+   "rank": 175,
+   "name": "orjson",
+   "version": "3.13.0",
+   "results": {
+    "linux-x86_64": "none",
+    "linux-aarch64": "none",
+    "musl-x86_64": "none",
+    "musl-aarch64": "none",
+    "macos-arm64": "none",
+    "macos-x86_64": "none",
+    "win-amd64": "none",
+    "win-arm64": "none"
+   },
+   "uploaded": null
+  },
+  {
+   "rank": 176,
    "name": "zstandard",
    "version": "0.26.0",
    "results": {
@@ -545,7 +545,7 @@
    "uploaded": null
   },
   {
-   "rank": 178,
+   "rank": 187,
    "name": "kiwisolver",
    "version": "1.5.1",
    "results": {
@@ -561,23 +561,7 @@
    "uploaded": null
   },
   {
-   "rank": 181,
-   "name": "pymupdf",
-   "version": "2.3",
-   "results": {
-    "linux-x86_64": "abi3",
-    "linux-aarch64": "abi3",
-    "musl-x86_64": "none",
-    "musl-aarch64": "none",
-    "macos-arm64": "abi3",
-    "macos-x86_64": "none",
-    "win-amd64": "abi3",
-    "win-arm64": "abi3"
-   },
-   "uploaded": null
-  },
-  {
-   "rank": 184,
+   "rank": 193,
    "name": "contourpy",
    "version": "1.4.0",
    "results": {
@@ -593,30 +577,14 @@
    "uploaded": null
   },
   {
-   "rank": 198,
-   "name": "librt",
-   "version": "0.17.0",
-   "results": {
-    "linux-x86_64": "none",
-    "linux-aarch64": "none",
-    "musl-x86_64": "none",
-    "musl-aarch64": "none",
-    "macos-arm64": "none",
-    "macos-x86_64": "none",
-    "win-amd64": "none",
-    "win-arm64": "none"
-   },
-   "uploaded": null
-  },
-  {
-   "rank": 199,
-   "name": "bcrypt",
-   "version": "5.1.0",
+   "rank": 195,
+   "name": "pymupdf",
+   "version": "2.3",
    "results": {
     "linux-x86_64": "abi3",
     "linux-aarch64": "abi3",
-    "musl-x86_64": "abi3",
-    "musl-aarch64": "abi3",
+    "musl-x86_64": "none",
+    "musl-aarch64": "none",
     "macos-arm64": "abi3",
     "macos-x86_64": "none",
     "win-amd64": "abi3",
@@ -626,38 +594,6 @@
   },
   {
    "rank": 200,
-   "name": "google-crc32c",
-   "version": "1.9.1",
-   "results": {
-    "linux-x86_64": "none",
-    "linux-aarch64": "none",
-    "musl-x86_64": "none",
-    "musl-aarch64": "none",
-    "macos-arm64": "none",
-    "macos-x86_64": "none",
-    "win-amd64": "none",
-    "win-arm64": "none"
-   },
-   "uploaded": null
-  },
-  {
-   "rank": 201,
-   "name": "pynacl",
-   "version": "1.6.2",
-   "results": {
-    "linux-x86_64": "abi3",
-    "linux-aarch64": "abi3",
-    "musl-x86_64": "abi3",
-    "musl-aarch64": "abi3",
-    "macos-arm64": "abi3",
-    "macos-x86_64": "abi3",
-    "win-amd64": "abi3",
-    "win-arm64": "abi3"
-   },
-   "uploaded": null
-  },
-  {
-   "rank": 211,
    "name": "onnxruntime",
    "version": "1.32.0",
    "results": {
@@ -673,9 +609,25 @@
    "uploaded": null
   },
   {
-   "rank": 212,
-   "name": "xxhash",
-   "version": "4.1.0",
+   "rank": 206,
+   "name": "bcrypt",
+   "version": "5.1.0",
+   "results": {
+    "linux-x86_64": "abi3",
+    "linux-aarch64": "abi3",
+    "musl-x86_64": "abi3",
+    "musl-aarch64": "abi3",
+    "macos-arm64": "abi3",
+    "macos-x86_64": "none",
+    "win-amd64": "abi3",
+    "win-arm64": "abi3"
+   },
+   "uploaded": null
+  },
+  {
+   "rank": 208,
+   "name": "librt",
+   "version": "0.17.0",
    "results": {
     "linux-x86_64": "none",
     "linux-aarch64": "none",
@@ -689,7 +641,23 @@
    "uploaded": null
   },
   {
-   "rank": 228,
+   "rank": 212,
+   "name": "google-crc32c",
+   "version": "1.9.1",
+   "results": {
+    "linux-x86_64": "none",
+    "linux-aarch64": "none",
+    "musl-x86_64": "none",
+    "musl-aarch64": "none",
+    "macos-arm64": "none",
+    "macos-x86_64": "none",
+    "win-amd64": "none",
+    "win-arm64": "none"
+   },
+   "uploaded": null
+  },
+  {
+   "rank": 214,
    "name": "asyncpg",
    "version": "0.32.0",
    "results": {
@@ -705,55 +673,7 @@
    "uploaded": null
   },
   {
-   "rank": 229,
-   "name": "grpcio-tools",
-   "version": "1.86.1",
-   "results": {
-    "linux-x86_64": "none",
-    "linux-aarch64": "none",
-    "musl-x86_64": "none",
-    "musl-aarch64": "none",
-    "macos-arm64": "none",
-    "macos-x86_64": "none",
-    "win-amd64": "none",
-    "win-arm64": "none"
-   },
-   "uploaded": null
-  },
-  {
-   "rank": 242,
-   "name": "rapidfuzz",
-   "version": "4.0.1",
-   "results": {
-    "linux-x86_64": "none",
-    "linux-aarch64": "none",
-    "musl-x86_64": "none",
-    "musl-aarch64": "none",
-    "macos-arm64": "none",
-    "macos-x86_64": "none",
-    "win-amd64": "none",
-    "win-arm64": "none"
-   },
-   "uploaded": null
-  },
-  {
-   "rank": 244,
-   "name": "playwright",
-   "version": "1.66.1",
-   "results": {
-    "linux-x86_64": "any",
-    "linux-aarch64": "any",
-    "musl-x86_64": "none",
-    "musl-aarch64": "none",
-    "macos-arm64": "any",
-    "macos-x86_64": "any",
-    "win-amd64": "any",
-    "win-arm64": "any"
-   },
-   "uploaded": null
-  },
-  {
-   "rank": 254,
+   "rank": 218,
    "name": "pypdfium2",
    "version": "5.16.1",
    "results": {
@@ -769,9 +689,9 @@
    "uploaded": null
   },
   {
-   "rank": 267,
-   "name": "tornado",
-   "version": "6.6.2",
+   "rank": 223,
+   "name": "pynacl",
+   "version": "1.6.2",
    "results": {
     "linux-x86_64": "abi3",
     "linux-aarch64": "abi3",
@@ -785,73 +705,25 @@
    "uploaded": null
   },
   {
-   "rank": 271,
-   "name": "brotli",
-   "version": "1.2.1",
-   "results": {
-    "linux-x86_64": "none",
-    "linux-aarch64": "none",
-    "musl-x86_64": "none",
-    "musl-aarch64": "none",
-    "macos-arm64": "none",
-    "macos-x86_64": "none",
-    "win-amd64": "none",
-    "win-arm64": "none"
-   },
-   "uploaded": null
-  },
-  {
-   "rank": 274,
-   "name": "pyzmq",
-   "version": "27.3.0",
-   "results": {
-    "linux-x86_64": "abi3",
-    "linux-aarch64": "abi3",
-    "musl-x86_64": "abi3",
-    "musl-aarch64": "abi3",
-    "macos-arm64": "abi3",
-    "macos-x86_64": "abi3",
-    "win-amd64": "abi3",
-    "win-arm64": "abi3"
-   },
-   "uploaded": null
-  },
-  {
-   "rank": 285,
-   "name": "ast-serialize",
-   "version": "0.13.1",
-   "results": {
-    "linux-x86_64": "abi3",
-    "linux-aarch64": "abi3",
-    "musl-x86_64": "abi3",
-    "musl-aarch64": "abi3",
-    "macos-arm64": "abi3",
-    "macos-x86_64": "abi3",
-    "win-amd64": "abi3",
-    "win-arm64": "abi3"
-   },
-   "uploaded": null
-  },
-  {
-   "rank": 289,
-   "name": "watchdog",
-   "version": "7.1.1",
+   "rank": 227,
+   "name": "playwright",
+   "version": "1.66.1",
    "results": {
     "linux-x86_64": "any",
     "linux-aarch64": "any",
     "musl-x86_64": "none",
     "musl-aarch64": "none",
-    "macos-arm64": "none",
-    "macos-x86_64": "none",
+    "macos-arm64": "any",
+    "macos-x86_64": "any",
     "win-amd64": "any",
     "win-arm64": "any"
    },
    "uploaded": null
   },
   {
-   "rank": 293,
-   "name": "snowflake-connector-python",
-   "version": "5.4.0",
+   "rank": 230,
+   "name": "xxhash",
+   "version": "4.1.0",
    "results": {
     "linux-x86_64": "none",
     "linux-aarch64": "none",
@@ -865,57 +737,9 @@
    "uploaded": null
   },
   {
-   "rank": 294,
-   "name": "litellm",
-   "version": "1.116.0",
-   "results": {
-    "linux-x86_64": "abi3",
-    "linux-aarch64": "abi3",
-    "musl-x86_64": "abi3",
-    "musl-aarch64": "abi3",
-    "macos-arm64": "abi3",
-    "macos-x86_64": "abi3",
-    "win-amd64": "abi3",
-    "win-arm64": "none"
-   },
-   "uploaded": null
-  },
-  {
-   "rank": 317,
-   "name": "duckdb",
-   "version": "2.0.1",
-   "results": {
-    "linux-x86_64": "abi3",
-    "linux-aarch64": "abi3",
-    "musl-x86_64": "none",
-    "musl-aarch64": "none",
-    "macos-arm64": "abi3",
-    "macos-x86_64": "abi3",
-    "win-amd64": "abi3",
-    "win-arm64": "abi3"
-   },
-   "uploaded": null
-  },
-  {
-   "rank": 318,
-   "name": "safetensors",
-   "version": "0.8.0",
-   "results": {
-    "linux-x86_64": "abi3",
-    "linux-aarch64": "abi3",
-    "musl-x86_64": "abi3",
-    "musl-aarch64": "abi3",
-    "macos-arm64": "abi3",
-    "macos-x86_64": "abi3",
-    "win-amd64": "abi3",
-    "win-arm64": "abi3"
-   },
-   "uploaded": null
-  },
-  {
-   "rank": 321,
-   "name": "fastuuid",
-   "version": "0.14.0",
+   "rank": 250,
+   "name": "rapidfuzz",
+   "version": "4.0.1",
    "results": {
     "linux-x86_64": "none",
     "linux-aarch64": "none",
@@ -929,71 +753,7 @@
    "uploaded": null
   },
   {
-   "rank": 324,
-   "name": "uuid-utils",
-   "version": "1.3.0",
-   "results": {
-    "linux-x86_64": "abi3",
-    "linux-aarch64": "abi3",
-    "musl-x86_64": "abi3",
-    "musl-aarch64": "abi3",
-    "macos-arm64": "abi3",
-    "macos-x86_64": "abi3",
-    "win-amd64": "abi3",
-    "win-arm64": "abi3"
-   },
-   "uploaded": null
-  },
-  {
-   "rank": 335,
-   "name": "pycryptodome",
-   "version": "4.8.1",
-   "results": {
-    "linux-x86_64": "abi3",
-    "linux-aarch64": "abi3",
-    "musl-x86_64": "abi3",
-    "musl-aarch64": "abi3",
-    "macos-arm64": "abi3",
-    "macos-x86_64": "abi3",
-    "win-amd64": "abi3",
-    "win-arm64": "abi3"
-   },
-   "uploaded": null
-  },
-  {
-   "rank": 336,
-   "name": "argon2-cffi-bindings",
-   "version": "26.2.0",
-   "results": {
-    "linux-x86_64": "abi3",
-    "linux-aarch64": "abi3",
-    "musl-x86_64": "abi3",
-    "musl-aarch64": "abi3",
-    "macos-arm64": "abi3",
-    "macos-x86_64": "none",
-    "win-amd64": "abi3",
-    "win-arm64": "abi3"
-   },
-   "uploaded": null
-  },
-  {
-   "rank": 340,
-   "name": "lz4",
-   "version": "4.4.5",
-   "results": {
-    "linux-x86_64": "none",
-    "linux-aarch64": "none",
-    "musl-x86_64": "none",
-    "musl-aarch64": "none",
-    "macos-arm64": "none",
-    "macos-x86_64": "none",
-    "win-amd64": "none",
-    "win-arm64": "none"
-   },
-   "uploaded": null
-  },
-  {
-   "rank": 348,
+   "rank": 255,
    "name": "caio",
    "version": "1.0.1",
    "results": {
@@ -1009,9 +769,9 @@
    "uploaded": null
   },
   {
-   "rank": 366,
-   "name": "shapely",
-   "version": "2.2.0",
+   "rank": 256,
+   "name": "grpcio-tools",
+   "version": "1.86.1",
    "results": {
     "linux-x86_64": "none",
     "linux-aarch64": "none",
@@ -1025,9 +785,25 @@
    "uploaded": null
   },
   {
-   "rank": 369,
-   "name": "cbor2",
-   "version": "6.4.0",
+   "rank": 260,
+   "name": "tornado",
+   "version": "6.6.2",
+   "results": {
+    "linux-x86_64": "abi3",
+    "linux-aarch64": "abi3",
+    "musl-x86_64": "abi3",
+    "musl-aarch64": "abi3",
+    "macos-arm64": "abi3",
+    "macos-x86_64": "abi3",
+    "win-amd64": "abi3",
+    "win-arm64": "abi3"
+   },
+   "uploaded": null
+  },
+  {
+   "rank": 266,
+   "name": "brotli",
+   "version": "1.2.1",
    "results": {
     "linux-x86_64": "none",
     "linux-aarch64": "none",
@@ -1041,7 +817,151 @@
    "uploaded": null
   },
   {
-   "rank": 372,
+   "rank": 273,
+   "name": "duckdb",
+   "version": "2.0.1",
+   "results": {
+    "linux-x86_64": "abi3",
+    "linux-aarch64": "abi3",
+    "musl-x86_64": "none",
+    "musl-aarch64": "none",
+    "macos-arm64": "abi3",
+    "macos-x86_64": "abi3",
+    "win-amd64": "abi3",
+    "win-arm64": "abi3"
+   },
+   "uploaded": null
+  },
+  {
+   "rank": 277,
+   "name": "pyzmq",
+   "version": "27.3.0",
+   "results": {
+    "linux-x86_64": "abi3",
+    "linux-aarch64": "abi3",
+    "musl-x86_64": "abi3",
+    "musl-aarch64": "abi3",
+    "macos-arm64": "abi3",
+    "macos-x86_64": "abi3",
+    "win-amd64": "abi3",
+    "win-arm64": "abi3"
+   },
+   "uploaded": null
+  },
+  {
+   "rank": 278,
+   "name": "litellm",
+   "version": "1.116.0",
+   "results": {
+    "linux-x86_64": "abi3",
+    "linux-aarch64": "abi3",
+    "musl-x86_64": "abi3",
+    "musl-aarch64": "abi3",
+    "macos-arm64": "abi3",
+    "macos-x86_64": "abi3",
+    "win-amd64": "abi3",
+    "win-arm64": "none"
+   },
+   "uploaded": null
+  },
+  {
+   "rank": 287,
+   "name": "ast-serialize",
+   "version": "0.13.1",
+   "results": {
+    "linux-x86_64": "abi3",
+    "linux-aarch64": "abi3",
+    "musl-x86_64": "abi3",
+    "musl-aarch64": "abi3",
+    "macos-arm64": "abi3",
+    "macos-x86_64": "abi3",
+    "win-amd64": "abi3",
+    "win-arm64": "abi3"
+   },
+   "uploaded": null
+  },
+  {
+   "rank": 304,
+   "name": "fastuuid",
+   "version": "0.14.0",
+   "results": {
+    "linux-x86_64": "none",
+    "linux-aarch64": "none",
+    "musl-x86_64": "none",
+    "musl-aarch64": "none",
+    "macos-arm64": "none",
+    "macos-x86_64": "none",
+    "win-amd64": "none",
+    "win-arm64": "none"
+   },
+   "uploaded": null
+  },
+  {
+   "rank": 315,
+   "name": "snowflake-connector-python",
+   "version": "5.4.0",
+   "results": {
+    "linux-x86_64": "none",
+    "linux-aarch64": "none",
+    "musl-x86_64": "none",
+    "musl-aarch64": "none",
+    "macos-arm64": "none",
+    "macos-x86_64": "none",
+    "win-amd64": "none",
+    "win-arm64": "none"
+   },
+   "uploaded": null
+  },
+  {
+   "rank": 318,
+   "name": "watchdog",
+   "version": "7.1.1",
+   "results": {
+    "linux-x86_64": "any",
+    "linux-aarch64": "any",
+    "musl-x86_64": "none",
+    "musl-aarch64": "none",
+    "macos-arm64": "none",
+    "macos-x86_64": "none",
+    "win-amd64": "any",
+    "win-arm64": "any"
+   },
+   "uploaded": null
+  },
+  {
+   "rank": 332,
+   "name": "uuid-utils",
+   "version": "1.3.0",
+   "results": {
+    "linux-x86_64": "abi3",
+    "linux-aarch64": "abi3",
+    "musl-x86_64": "abi3",
+    "musl-aarch64": "abi3",
+    "macos-arm64": "abi3",
+    "macos-x86_64": "abi3",
+    "win-amd64": "abi3",
+    "win-arm64": "abi3"
+   },
+   "uploaded": null
+  },
+  {
+   "rank": 333,
+   "name": "safetensors",
+   "version": "0.8.0",
+   "results": {
+    "linux-x86_64": "abi3",
+    "linux-aarch64": "abi3",
+    "musl-x86_64": "abi3",
+    "musl-aarch64": "abi3",
+    "macos-arm64": "abi3",
+    "macos-x86_64": "abi3",
+    "win-amd64": "abi3",
+    "win-arm64": "abi3"
+   },
+   "uploaded": null
+  },
+  {
+   "rank": 335,
    "name": "hypothesis",
    "version": "6.179.0",
    "results": {
@@ -1057,55 +977,7 @@
    "uploaded": null
   },
   {
-   "rank": 375,
-   "name": "pymongo",
-   "version": "4.20.3",
-   "results": {
-    "linux-x86_64": "none",
-    "linux-aarch64": "none",
-    "musl-x86_64": "none",
-    "musl-aarch64": "none",
-    "macos-arm64": "none",
-    "macos-x86_64": "none",
-    "win-amd64": "none",
-    "win-arm64": "none"
-   },
-   "uploaded": null
-  },
-  {
-   "rank": 380,
-   "name": "numba",
-   "version": "0.68.1",
-   "results": {
-    "linux-x86_64": "none",
-    "linux-aarch64": "none",
-    "musl-x86_64": "none",
-    "musl-aarch64": "none",
-    "macos-arm64": "none",
-    "macos-x86_64": "none",
-    "win-amd64": "none",
-    "win-arm64": "none"
-   },
-   "uploaded": null
-  },
-  {
-   "rank": 381,
-   "name": "llvmlite",
-   "version": "0.50.0",
-   "results": {
-    "linux-x86_64": "none",
-    "linux-aarch64": "none",
-    "musl-x86_64": "none",
-    "musl-aarch64": "none",
-    "macos-arm64": "none",
-    "macos-x86_64": "none",
-    "win-amd64": "none",
-    "win-arm64": "none"
-   },
-   "uploaded": null
-  },
-  {
-   "rank": 384,
+   "rank": 339,
    "name": "opencv-python-headless",
    "version": "5.1.0.95",
    "results": {
@@ -1121,9 +993,25 @@
    "uploaded": null
   },
   {
-   "rank": 395,
-   "name": "ruamel-yaml-clib",
-   "version": "0.2.15",
+   "rank": 343,
+   "name": "argon2-cffi-bindings",
+   "version": "26.2.0",
+   "results": {
+    "linux-x86_64": "abi3",
+    "linux-aarch64": "abi3",
+    "musl-x86_64": "abi3",
+    "musl-aarch64": "abi3",
+    "macos-arm64": "abi3",
+    "macos-x86_64": "none",
+    "win-amd64": "abi3",
+    "win-arm64": "abi3"
+   },
+   "uploaded": null
+  },
+  {
+   "rank": 347,
+   "name": "shapely",
+   "version": "2.2.0",
    "results": {
     "linux-x86_64": "none",
     "linux-aarch64": "none",
@@ -1137,9 +1025,9 @@
    "uploaded": null
   },
   {
-   "rank": 397,
-   "name": "mmh3",
-   "version": "5.3.2",
+   "rank": 356,
+   "name": "llvmlite",
+   "version": "0.50.0",
    "results": {
     "linux-x86_64": "none",
     "linux-aarch64": "none",
@@ -1153,7 +1041,55 @@
    "uploaded": null
   },
   {
-   "rank": 401,
+   "rank": 358,
+   "name": "pycryptodome",
+   "version": "4.8.1",
+   "results": {
+    "linux-x86_64": "abi3",
+    "linux-aarch64": "abi3",
+    "musl-x86_64": "abi3",
+    "musl-aarch64": "abi3",
+    "macos-arm64": "abi3",
+    "macos-x86_64": "abi3",
+    "win-amd64": "abi3",
+    "win-arm64": "abi3"
+   },
+   "uploaded": null
+  },
+  {
+   "rank": 360,
+   "name": "lz4",
+   "version": "4.4.5",
+   "results": {
+    "linux-x86_64": "none",
+    "linux-aarch64": "none",
+    "musl-x86_64": "none",
+    "musl-aarch64": "none",
+    "macos-arm64": "none",
+    "macos-x86_64": "none",
+    "win-amd64": "none",
+    "win-arm64": "none"
+   },
+   "uploaded": null
+  },
+  {
+   "rank": 361,
+   "name": "numba",
+   "version": "0.68.1",
+   "results": {
+    "linux-x86_64": "none",
+    "linux-aarch64": "none",
+    "musl-x86_64": "none",
+    "musl-aarch64": "none",
+    "macos-arm64": "none",
+    "macos-x86_64": "none",
+    "win-amd64": "none",
+    "win-arm64": "none"
+   },
+   "uploaded": null
+  },
+  {
+   "rank": 378,
    "name": "polars-runtime-32",
    "version": "2.2.0",
    "results": {
@@ -1169,311 +1105,7 @@
    "uploaded": null
   },
   {
-   "rank": 418,
-   "name": "psycopg2",
-   "version": "2.9.13",
-   "results": {
-    "linux-x86_64": "none",
-    "linux-aarch64": "none",
-    "musl-x86_64": "none",
-    "musl-aarch64": "none",
-    "macos-arm64": "none",
-    "macos-x86_64": "none",
-    "win-amd64": "none",
-    "win-arm64": "none"
-   },
-   "uploaded": null
-  },
-  {
-   "rank": 429,
-   "name": "ormsgpack",
-   "version": "1.13.1",
-   "results": {
-    "linux-x86_64": "none",
-    "linux-aarch64": "none",
-    "musl-x86_64": "none",
-    "musl-aarch64": "none",
-    "macos-arm64": "none",
-    "macos-x86_64": "none",
-    "win-amd64": "none",
-    "win-arm64": "none"
-   },
-   "uploaded": null
-  },
-  {
-   "rank": 432,
-   "name": "torch",
-   "version": "2.16.0",
-   "results": {
-    "linux-x86_64": "none",
-    "linux-aarch64": "none",
-    "musl-x86_64": "none",
-    "musl-aarch64": "none",
-    "macos-arm64": "none",
-    "macos-x86_64": "none",
-    "win-amd64": "none",
-    "win-arm64": "none"
-   },
-   "uploaded": null
-  },
-  {
-   "rank": 434,
-   "name": "backports-zstd",
-   "version": "1.9.0",
-   "results": {
-    "linux-x86_64": "none",
-    "linux-aarch64": "none",
-    "musl-x86_64": "none",
-    "musl-aarch64": "none",
-    "macos-arm64": "none",
-    "macos-x86_64": "none",
-    "win-amd64": "none",
-    "win-arm64": "none"
-   },
-   "uploaded": null
-  },
-  {
-   "rank": 437,
-   "name": "av",
-   "version": "19.1.0",
-   "results": {
-    "linux-x86_64": "abi3",
-    "linux-aarch64": "abi3",
-    "musl-x86_64": "abi3",
-    "musl-aarch64": "abi3",
-    "macos-arm64": "abi3",
-    "macos-x86_64": "abi3",
-    "win-amd64": "abi3",
-    "win-arm64": "abi3"
-   },
-   "uploaded": null
-  },
-  {
-   "rank": 445,
-   "name": "pycryptodomex",
-   "version": "3.24.2",
-   "results": {
-    "linux-x86_64": "abi3",
-    "linux-aarch64": "abi3",
-    "musl-x86_64": "abi3",
-    "musl-aarch64": "abi3",
-    "macos-arm64": "abi3",
-    "macos-x86_64": "abi3",
-    "win-amd64": "abi3",
-    "win-arm64": "abi3"
-   },
-   "uploaded": null
-  },
-  {
-   "rank": 457,
-   "name": "ty",
-   "version": "1.5.0",
-   "results": {
-    "linux-x86_64": "any",
-    "linux-aarch64": "any",
-    "musl-x86_64": "any",
-    "musl-aarch64": "any",
-    "macos-arm64": "any",
-    "macos-x86_64": "any",
-    "win-amd64": "any",
-    "win-arm64": "any"
-   },
-   "uploaded": null
-  },
-  {
-   "rank": 466,
-   "name": "zope-interface",
-   "version": "8.7",
-   "results": {
-    "linux-x86_64": "none",
-    "linux-aarch64": "none",
-    "musl-x86_64": "none",
-    "musl-aarch64": "none",
-    "macos-arm64": "none",
-    "macos-x86_64": "none",
-    "win-amd64": "none",
-    "win-arm64": "none"
-   },
-   "uploaded": null
-  },
-  {
-   "rank": 484,
-   "name": "ijson",
-   "version": "3.6.0",
-   "results": {
-    "linux-x86_64": "none",
-    "linux-aarch64": "none",
-    "musl-x86_64": "none",
-    "musl-aarch64": "none",
-    "macos-arm64": "none",
-    "macos-x86_64": "none",
-    "win-amd64": "none",
-    "win-arm64": "none"
-   },
-   "uploaded": null
-  },
-  {
-   "rank": 486,
-   "name": "tree-sitter",
-   "version": "0.27.0",
-   "results": {
-    "linux-x86_64": "none",
-    "linux-aarch64": "none",
-    "musl-x86_64": "none",
-    "musl-aarch64": "none",
-    "macos-arm64": "none",
-    "macos-x86_64": "none",
-    "win-amd64": "none",
-    "win-arm64": "none"
-   },
-   "uploaded": null
-  },
-  {
-   "rank": 488,
-   "name": "pyspark",
-   "version": "4.3.0",
-   "results": {
-    "linux-x86_64": "none",
-    "linux-aarch64": "none",
-    "musl-x86_64": "none",
-    "musl-aarch64": "none",
-    "macos-arm64": "none",
-    "macos-x86_64": "none",
-    "win-amd64": "none",
-    "win-arm64": "none"
-   },
-   "uploaded": null
-  },
-  {
-   "rank": 501,
-   "name": "ddtrace",
-   "version": "4.18.0",
-   "results": {
-    "linux-x86_64": "none",
-    "linux-aarch64": "none",
-    "musl-x86_64": "none",
-    "musl-aarch64": "none",
-    "macos-arm64": "none",
-    "macos-x86_64": "none",
-    "win-amd64": "none",
-    "win-arm64": "none"
-   },
-   "uploaded": null
-  },
-  {
-   "rank": 503,
-   "name": "temporalio",
-   "version": "1.38.0",
-   "results": {
-    "linux-x86_64": "abi3",
-    "linux-aarch64": "abi3",
-    "musl-x86_64": "abi3",
-    "musl-aarch64": "abi3",
-    "macos-arm64": "abi3",
-    "macos-x86_64": "abi3",
-    "win-amd64": "abi3",
-    "win-arm64": "none"
-   },
-   "uploaded": null
-  },
-  {
-   "rank": 505,
-   "name": "confluent-kafka",
-   "version": "2.16.2",
-   "results": {
-    "linux-x86_64": "none",
-    "linux-aarch64": "none",
-    "musl-x86_64": "none",
-    "musl-aarch64": "none",
-    "macos-arm64": "none",
-    "macos-x86_64": "none",
-    "win-amd64": "none",
-    "win-arm64": "none"
-   },
-   "uploaded": null
-  },
-  {
-   "rank": 508,
-   "name": "triton",
-   "version": "3.9.0",
-   "results": {
-    "linux-x86_64": "abi3",
-    "linux-aarch64": "abi3",
-    "musl-x86_64": "none",
-    "musl-aarch64": "none",
-    "macos-arm64": "none",
-    "macos-x86_64": "none",
-    "win-amd64": "none",
-    "win-arm64": "none"
-   },
-   "uploaded": null
-  },
-  {
-   "rank": 515,
-   "name": "nh3",
-   "version": "0.3.8",
-   "results": {
-    "linux-x86_64": "abi3",
-    "linux-aarch64": "abi3",
-    "musl-x86_64": "abi3",
-    "musl-aarch64": "abi3",
-    "macos-arm64": "abi3",
-    "macos-x86_64": "abi3",
-    "win-amd64": "abi3",
-    "win-arm64": "abi3"
-   },
-   "uploaded": null
-  },
-  {
-   "rank": 516,
-   "name": "thrift",
-   "version": "0.25.0",
-   "results": {
-    "linux-x86_64": "none",
-    "linux-aarch64": "none",
-    "musl-x86_64": "none",
-    "musl-aarch64": "none",
-    "macos-arm64": "none",
-    "macos-x86_64": "none",
-    "win-amd64": "none",
-    "win-arm64": "none"
-   },
-   "uploaded": null
-  },
-  {
-   "rank": 520,
-   "name": "zopfli",
-   "version": "0.4.3",
-   "results": {
-    "linux-x86_64": "abi3",
-    "linux-aarch64": "abi3",
-    "musl-x86_64": "abi3",
-    "musl-aarch64": "abi3",
-    "macos-arm64": "abi3",
-    "macos-x86_64": "abi3",
-    "win-amd64": "abi3",
-    "win-arm64": "abi3"
-   },
-   "uploaded": null
-  },
-  {
-   "rank": 528,
-   "name": "statsmodels",
-   "version": "0.15.0",
-   "results": {
-    "linux-x86_64": "none",
-    "linux-aarch64": "none",
-    "musl-x86_64": "none",
-    "musl-aarch64": "none",
-    "macos-arm64": "none",
-    "macos-x86_64": "none",
-    "win-amd64": "none",
-    "win-arm64": "none"
-   },
-   "uploaded": null
-  },
-  {
-   "rank": 534,
+   "rank": 384,
    "name": "nvidia-nccl-cu13",
    "version": "2.32.7",
    "results": {
@@ -1489,7 +1121,215 @@
    "uploaded": null
   },
   {
-   "rank": 536,
+   "rank": 390,
+   "name": "cbor2",
+   "version": "6.4.0",
+   "results": {
+    "linux-x86_64": "none",
+    "linux-aarch64": "none",
+    "musl-x86_64": "none",
+    "musl-aarch64": "none",
+    "macos-arm64": "none",
+    "macos-x86_64": "none",
+    "win-amd64": "none",
+    "win-arm64": "none"
+   },
+   "uploaded": null
+  },
+  {
+   "rank": 394,
+   "name": "av",
+   "version": "19.2.0",
+   "results": {
+    "linux-x86_64": "abi3",
+    "linux-aarch64": "abi3",
+    "musl-x86_64": "abi3",
+    "musl-aarch64": "abi3",
+    "macos-arm64": "abi3",
+    "macos-x86_64": "abi3",
+    "win-amd64": "abi3",
+    "win-arm64": "abi3"
+   },
+   "uploaded": null
+  },
+  {
+   "rank": 397,
+   "name": "pymongo",
+   "version": "4.20.3",
+   "results": {
+    "linux-x86_64": "none",
+    "linux-aarch64": "none",
+    "musl-x86_64": "none",
+    "musl-aarch64": "none",
+    "macos-arm64": "none",
+    "macos-x86_64": "none",
+    "win-amd64": "none",
+    "win-arm64": "none"
+   },
+   "uploaded": null
+  },
+  {
+   "rank": 401,
+   "name": "mmh3",
+   "version": "5.3.2",
+   "results": {
+    "linux-x86_64": "none",
+    "linux-aarch64": "none",
+    "musl-x86_64": "none",
+    "musl-aarch64": "none",
+    "macos-arm64": "none",
+    "macos-x86_64": "none",
+    "win-amd64": "none",
+    "win-arm64": "none"
+   },
+   "uploaded": null
+  },
+  {
+   "rank": 408,
+   "name": "bool-hybrid-array",
+   "version": "9.13.12",
+   "results": {
+    "linux-x86_64": "none",
+    "linux-aarch64": "none",
+    "musl-x86_64": "none",
+    "musl-aarch64": "none",
+    "macos-arm64": "none",
+    "macos-x86_64": "none",
+    "win-amd64": "none",
+    "win-arm64": "none"
+   },
+   "uploaded": null
+  },
+  {
+   "rank": 420,
+   "name": "torch",
+   "version": "2.16.0",
+   "results": {
+    "linux-x86_64": "none",
+    "linux-aarch64": "none",
+    "musl-x86_64": "none",
+    "musl-aarch64": "none",
+    "macos-arm64": "none",
+    "macos-x86_64": "none",
+    "win-amd64": "none",
+    "win-arm64": "none"
+   },
+   "uploaded": null
+  },
+  {
+   "rank": 424,
+   "name": "backports-zstd",
+   "version": "1.9.0",
+   "results": {
+    "linux-x86_64": "none",
+    "linux-aarch64": "none",
+    "musl-x86_64": "none",
+    "musl-aarch64": "none",
+    "macos-arm64": "none",
+    "macos-x86_64": "none",
+    "win-amd64": "none",
+    "win-arm64": "none"
+   },
+   "uploaded": null
+  },
+  {
+   "rank": 426,
+   "name": "ty",
+   "version": "1.5.0",
+   "results": {
+    "linux-x86_64": "any",
+    "linux-aarch64": "any",
+    "musl-x86_64": "any",
+    "musl-aarch64": "any",
+    "macos-arm64": "any",
+    "macos-x86_64": "any",
+    "win-amd64": "any",
+    "win-arm64": "any"
+   },
+   "uploaded": null
+  },
+  {
+   "rank": 427,
+   "name": "ruamel-yaml-clib",
+   "version": "0.2.15",
+   "results": {
+    "linux-x86_64": "none",
+    "linux-aarch64": "none",
+    "musl-x86_64": "none",
+    "musl-aarch64": "none",
+    "macos-arm64": "none",
+    "macos-x86_64": "none",
+    "win-amd64": "none",
+    "win-arm64": "none"
+   },
+   "uploaded": null
+  },
+  {
+   "rank": 434,
+   "name": "ormsgpack",
+   "version": "1.13.1",
+   "results": {
+    "linux-x86_64": "none",
+    "linux-aarch64": "none",
+    "musl-x86_64": "none",
+    "musl-aarch64": "none",
+    "macos-arm64": "none",
+    "macos-x86_64": "none",
+    "win-amd64": "none",
+    "win-arm64": "none"
+   },
+   "uploaded": null
+  },
+  {
+   "rank": 450,
+   "name": "psycopg2",
+   "version": "2.9.13",
+   "results": {
+    "linux-x86_64": "none",
+    "linux-aarch64": "none",
+    "musl-x86_64": "none",
+    "musl-aarch64": "none",
+    "macos-arm64": "none",
+    "macos-x86_64": "none",
+    "win-amd64": "none",
+    "win-arm64": "none"
+   },
+   "uploaded": null
+  },
+  {
+   "rank": 457,
+   "name": "pycryptodomex",
+   "version": "3.24.2",
+   "results": {
+    "linux-x86_64": "abi3",
+    "linux-aarch64": "abi3",
+    "musl-x86_64": "abi3",
+    "musl-aarch64": "abi3",
+    "macos-arm64": "abi3",
+    "macos-x86_64": "abi3",
+    "win-amd64": "abi3",
+    "win-arm64": "abi3"
+   },
+   "uploaded": null
+  },
+  {
+   "rank": 468,
+   "name": "ijson",
+   "version": "3.6.0",
+   "results": {
+    "linux-x86_64": "none",
+    "linux-aarch64": "none",
+    "musl-x86_64": "none",
+    "musl-aarch64": "none",
+    "macos-arm64": "none",
+    "macos-x86_64": "none",
+    "win-amd64": "none",
+    "win-arm64": "none"
+   },
+   "uploaded": null
+  },
+  {
+   "rank": 469,
    "name": "grimp",
    "version": "3.21",
    "results": {
@@ -1505,7 +1345,167 @@
    "uploaded": null
   },
   {
-   "rank": 553,
+   "rank": 479,
+   "name": "temporalio",
+   "version": "1.38.0",
+   "results": {
+    "linux-x86_64": "abi3",
+    "linux-aarch64": "abi3",
+    "musl-x86_64": "abi3",
+    "musl-aarch64": "abi3",
+    "macos-arm64": "abi3",
+    "macos-x86_64": "abi3",
+    "win-amd64": "abi3",
+    "win-arm64": "none"
+   },
+   "uploaded": null
+  },
+  {
+   "rank": 484,
+   "name": "tree-sitter",
+   "version": "0.27.0",
+   "results": {
+    "linux-x86_64": "none",
+    "linux-aarch64": "none",
+    "musl-x86_64": "none",
+    "musl-aarch64": "none",
+    "macos-arm64": "none",
+    "macos-x86_64": "none",
+    "win-amd64": "none",
+    "win-arm64": "none"
+   },
+   "uploaded": null
+  },
+  {
+   "rank": 491,
+   "name": "triton",
+   "version": "3.9.0",
+   "results": {
+    "linux-x86_64": "abi3",
+    "linux-aarch64": "abi3",
+    "musl-x86_64": "none",
+    "musl-aarch64": "none",
+    "macos-arm64": "none",
+    "macos-x86_64": "none",
+    "win-amd64": "none",
+    "win-arm64": "none"
+   },
+   "uploaded": null
+  },
+  {
+   "rank": 496,
+   "name": "zopfli",
+   "version": "0.4.3",
+   "results": {
+    "linux-x86_64": "abi3",
+    "linux-aarch64": "abi3",
+    "musl-x86_64": "abi3",
+    "musl-aarch64": "abi3",
+    "macos-arm64": "abi3",
+    "macos-x86_64": "abi3",
+    "win-amd64": "abi3",
+    "win-arm64": "abi3"
+   },
+   "uploaded": null
+  },
+  {
+   "rank": 497,
+   "name": "nodejs-wheel-binaries",
+   "version": "24.19.0",
+   "results": {
+    "linux-x86_64": "any",
+    "linux-aarch64": "any",
+    "musl-x86_64": "any",
+    "musl-aarch64": "any",
+    "macos-arm64": "any",
+    "macos-x86_64": "any",
+    "win-amd64": "any",
+    "win-arm64": "any"
+   },
+   "uploaded": null
+  },
+  {
+   "rank": 499,
+   "name": "nh3",
+   "version": "0.3.8",
+   "results": {
+    "linux-x86_64": "abi3",
+    "linux-aarch64": "abi3",
+    "musl-x86_64": "abi3",
+    "musl-aarch64": "abi3",
+    "macos-arm64": "abi3",
+    "macos-x86_64": "abi3",
+    "win-amd64": "abi3",
+    "win-arm64": "abi3"
+   },
+   "uploaded": null
+  },
+  {
+   "rank": 509,
+   "name": "zope-interface",
+   "version": "8.7",
+   "results": {
+    "linux-x86_64": "none",
+    "linux-aarch64": "none",
+    "musl-x86_64": "none",
+    "musl-aarch64": "none",
+    "macos-arm64": "none",
+    "macos-x86_64": "none",
+    "win-amd64": "none",
+    "win-arm64": "none"
+   },
+   "uploaded": null
+  },
+  {
+   "rank": 512,
+   "name": "pyspark",
+   "version": "4.3.0",
+   "results": {
+    "linux-x86_64": "none",
+    "linux-aarch64": "none",
+    "musl-x86_64": "none",
+    "musl-aarch64": "none",
+    "macos-arm64": "none",
+    "macos-x86_64": "none",
+    "win-amd64": "none",
+    "win-arm64": "none"
+   },
+   "uploaded": null
+  },
+  {
+   "rank": 519,
+   "name": "confluent-kafka",
+   "version": "2.16.2",
+   "results": {
+    "linux-x86_64": "none",
+    "linux-aarch64": "none",
+    "musl-x86_64": "none",
+    "musl-aarch64": "none",
+    "macos-arm64": "none",
+    "macos-x86_64": "none",
+    "win-amd64": "none",
+    "win-arm64": "none"
+   },
+   "uploaded": null
+  },
+  {
+   "rank": 523,
+   "name": "statsmodels",
+   "version": "0.15.0",
+   "results": {
+    "linux-x86_64": "none",
+    "linux-aarch64": "none",
+    "musl-x86_64": "none",
+    "musl-aarch64": "none",
+    "macos-arm64": "none",
+    "macos-x86_64": "none",
+    "win-amd64": "none",
+    "win-arm64": "none"
+   },
+   "uploaded": null
+  },
+  {
+   "rank": 528,
    "name": "msgspec",
    "version": "0.23.0",
    "results": {
@@ -1521,7 +1521,87 @@
    "uploaded": null
   },
   {
-   "rank": 557,
+   "rank": 533,
+   "name": "curl-cffi",
+   "version": "0.18.0",
+   "results": {
+    "linux-x86_64": "abi3",
+    "linux-aarch64": "abi3",
+    "musl-x86_64": "abi3",
+    "musl-aarch64": "abi3",
+    "macos-arm64": "abi3",
+    "macos-x86_64": "abi3",
+    "win-amd64": "abi3",
+    "win-arm64": "abi3"
+   },
+   "uploaded": null
+  },
+  {
+   "rank": 536,
+   "name": "thrift",
+   "version": "0.25.0",
+   "results": {
+    "linux-x86_64": "none",
+    "linux-aarch64": "none",
+    "musl-x86_64": "none",
+    "musl-aarch64": "none",
+    "macos-arm64": "none",
+    "macos-x86_64": "none",
+    "win-amd64": "none",
+    "win-arm64": "none"
+   },
+   "uploaded": null
+  },
+  {
+   "rank": 538,
+   "name": "amazon-ion",
+   "version": "0.16.1",
+   "results": {
+    "linux-x86_64": "none",
+    "linux-aarch64": "none",
+    "musl-x86_64": "none",
+    "musl-aarch64": "none",
+    "macos-arm64": "none",
+    "macos-x86_64": "none",
+    "win-amd64": "none",
+    "win-arm64": "none"
+   },
+   "uploaded": null
+  },
+  {
+   "rank": 541,
+   "name": "ddtrace",
+   "version": "4.18.0",
+   "results": {
+    "linux-x86_64": "none",
+    "linux-aarch64": "none",
+    "musl-x86_64": "none",
+    "musl-aarch64": "none",
+    "macos-arm64": "none",
+    "macos-x86_64": "none",
+    "win-amd64": "none",
+    "win-arm64": "none"
+   },
+   "uploaded": null
+  },
+  {
+   "rank": 564,
+   "name": "pillow-heif",
+   "version": "1.9.0",
+   "results": {
+    "linux-x86_64": "none",
+    "linux-aarch64": "none",
+    "musl-x86_64": "none",
+    "musl-aarch64": "none",
+    "macos-arm64": "none",
+    "macos-x86_64": "none",
+    "win-amd64": "none",
+    "win-arm64": "none"
+   },
+   "uploaded": null
+  },
+  {
+   "rank": 569,
    "name": "claude-agent-sdk",
    "version": "0.2.205",
    "results": {
@@ -1538,88 +1618,8 @@
   },
   {
    "rank": 570,
-   "name": "hiredis",
-   "version": "3.5.0",
-   "results": {
-    "linux-x86_64": "none",
-    "linux-aarch64": "none",
-    "musl-x86_64": "none",
-    "musl-aarch64": "none",
-    "macos-arm64": "none",
-    "macos-x86_64": "none",
-    "win-amd64": "none",
-    "win-arm64": "none"
-   },
-   "uploaded": null
-  },
-  {
-   "rank": 574,
-   "name": "pymssql",
-   "version": "2.6.1",
-   "results": {
-    "linux-x86_64": "none",
-    "linux-aarch64": "none",
-    "musl-x86_64": "none",
-    "musl-aarch64": "none",
-    "macos-arm64": "none",
-    "macos-x86_64": "none",
-    "win-amd64": "none",
-    "win-arm64": "none"
-   },
-   "uploaded": null
-  },
-  {
-   "rank": 576,
-   "name": "ml-dtypes",
-   "version": "0.7.0",
-   "results": {
-    "linux-x86_64": "none",
-    "linux-aarch64": "none",
-    "musl-x86_64": "none",
-    "musl-aarch64": "none",
-    "macos-arm64": "none",
-    "macos-x86_64": "none",
-    "win-amd64": "none",
-    "win-arm64": "none"
-   },
-   "uploaded": null
-  },
-  {
-   "rank": 582,
    "name": "lazy-object-proxy",
    "version": "1.13.1",
-   "results": {
-    "linux-x86_64": "none",
-    "linux-aarch64": "none",
-    "musl-x86_64": "none",
-    "musl-aarch64": "none",
-    "macos-arm64": "none",
-    "macos-x86_64": "none",
-    "win-amd64": "none",
-    "win-arm64": "none"
-   },
-   "uploaded": null
-  },
-  {
-   "rank": 586,
-   "name": "setproctitle",
-   "version": "1.3.8",
-   "results": {
-    "linux-x86_64": "none",
-    "linux-aarch64": "none",
-    "musl-x86_64": "none",
-    "musl-aarch64": "none",
-    "macos-arm64": "none",
-    "macos-x86_64": "none",
-    "win-amd64": "none",
-    "win-arm64": "none"
-   },
-   "uploaded": null
-  },
-  {
-   "rank": 592,
-   "name": "rignore",
-   "version": "0.8.1",
    "results": {
     "linux-x86_64": "none",
     "linux-aarch64": "none",
